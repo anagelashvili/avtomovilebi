@@ -25,12 +25,15 @@ class Organization(models.Model):
     email = models.EmailField("ელ-ფოსტა", blank=True)
     address = models.CharField("მისამართი", max_length=300, blank=True)
     logo = models.ImageField("ლოგო", upload_to="logos/", blank=True)
+    # Shown on the company's page; empty until the company gives us the text.
+    description = models.TextField("მოკლე აღწერა", blank=True)
+    financing_terms = models.TextField("დაფინანსების ძირითადი პირობები", blank=True)
 
     # How commission is charged is still open in the plan (§8), so it's set
     # per leasing company in the admin rather than hard-coded.
     class Commission(models.TextChoices):
         FIXED = "fixed", "ფიქსირებული თანხა, ლ"
-        PERCENT = "percent", "პროცენტი მანქანის ფასიდან"
+        PERCENT = "percent", "პროცენტი ავტომობილის ფასიდან"
 
     commission_type = models.CharField(
         "საკომისიოს ტიპი", max_length=10, choices=Commission.choices, default=Commission.FIXED
@@ -50,6 +53,9 @@ class Organization(models.Model):
 
     def commission_for(self, application):
         if self.commission_type == self.Commission.PERCENT:
+            # A general or company request has no car to take a percentage of.
+            if not application.car_id:
+                return Decimal("0.00")
             return (Decimal(application.car.price_gel) * self.commission_value / 100).quantize(Decimal("0.01"))
         return self.commission_value
 
@@ -144,6 +150,7 @@ class Car(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "დრაფტი"
         ACTIVE = "active", "აქტიური"
+        SOLD = "sold", "გაყიდული"
         ARCHIVED = "archived", "დაარქივებული"
 
     organization = models.ForeignKey(
@@ -162,6 +169,8 @@ class Car(models.Model):
     mileage_km = models.PositiveIntegerField("გარბენი, კმ")
     price_gel = models.PositiveIntegerField("ფასი, ლ")
     city = models.CharField("ქალაქი", max_length=60)
+    # Especially for returned cars: what exactly is wrong or was repaired.
+    condition = models.TextField("მდგომარეობა", blank=True)
     description = models.TextField("აღწერა", blank=True)
     status = models.CharField(
         "სტატუსი", max_length=20, choices=Status.choices, default=Status.DRAFT
@@ -170,8 +179,8 @@ class Car(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = "მანქანა"
-        verbose_name_plural = "მანქანები"
+        verbose_name = "ავტომობილი"
+        verbose_name_plural = "ავტომობილები"
         ordering = ["-updated_at"]
         constraints = [
             models.UniqueConstraint(
@@ -185,7 +194,7 @@ class Car(models.Model):
     def publish(self):
         """Cars without photos stay drafts (plan §8 may still change this)."""
         if not self.photos.exists():
-            raise ValidationError("ფოტოს გარეშე მანქანა ვერ გამოქვეყნდება.")
+            raise ValidationError("ფოტოს გარეშე ავტომობილი ვერ გამოქვეყნდება.")
         self.status = self.Status.ACTIVE
         self.save(update_fields=["status", "updated_at"])
 
@@ -248,15 +257,24 @@ class Application(models.Model):
         Status.REJECTED: set(),
     }
 
+    class Kind(models.TextChoices):
+        GENERAL = "general", "ზოგადი"
+        COMPANY = "company", "კომპანიის"
+        CAR = "car", "ავტომობილის"
+
     code = models.CharField("კოდი", max_length=12, unique=True, editable=False)
-    car = models.ForeignKey(Car, on_delete=models.PROTECT, related_name="applications")
-    offer = models.ForeignKey(LeaseOffer, on_delete=models.PROTECT, related_name="applications")
-    leasing_company = models.ForeignKey(
-        Organization, on_delete=models.PROTECT, related_name="applications", editable=False
+    kind = models.CharField("ტიპი", max_length=10, choices=Kind.choices, default=Kind.CAR)
+    # Only a car application has a car (and the offer shown with it).
+    car = models.ForeignKey(Car, on_delete=models.PROTECT, related_name="applications", null=True, blank=True)
+    offer = models.ForeignKey(
+        LeaseOffer, on_delete=models.PROTECT, related_name="applications", null=True, blank=True
     )
+    leasing_company = models.ForeignKey(Organization, on_delete=models.PROTECT, related_name="applications")
     first_name = models.CharField("სახელი", max_length=80)
-    last_name = models.CharField("გვარი", max_length=80)
-    personal_id = EncryptedCharField("პირადი ნომერი")
+    last_name = models.CharField("გვარი", max_length=80, blank=True)
+    # The public forms no longer ask for it; kept for older applications.
+    personal_id = EncryptedCharField("პირადი ნომერი", blank=True)
+    budget_gel = models.PositiveIntegerField("სასურველი ბიუჯეტი, ₾ თვეში", null=True, blank=True)
     phone = EncryptedCharField("ტელეფონი")
     # Lets a buyer find their applications by phone (see core/fields.py).
     phone_hash = models.CharField(max_length=64, db_index=True, blank=True, editable=False)

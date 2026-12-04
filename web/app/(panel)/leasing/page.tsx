@@ -81,7 +81,7 @@ export default function LeasingHome() {
                 <th className={th}>კოდი</th>
                 <th className={th}>კლიენტი</th>
                 <th className={th}>ტელეფონი</th>
-                <th className={th}>მანქანა</th>
+                <th className={th}>ავტომობილი</th>
                 <th className={th}>თარიღი</th>
                 <th className={th}>სტატუსი</th>
               </tr>

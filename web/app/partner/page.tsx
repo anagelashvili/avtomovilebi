@@ -4,7 +4,7 @@ import { PartnerForm } from "./partner-form";
 
 export const metadata: Metadata = {
   title: "გახდით პარტნიორი",
-  description: "დილერებისა და ლიზინგ კომპანიებისთვის: განათავსეთ მანქანები და შეთავაზებები avtomobilebi.ge-ზე.",
+  description: "დილერებისა და ლიზინგ კომპანიებისთვის: განათავსეთ ავტომობილები და შეთავაზებები avtomobilebi.ge-ზე.",
 };
 
 export default function PartnerPage() {

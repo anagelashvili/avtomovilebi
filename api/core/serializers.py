@@ -52,7 +52,7 @@ class CarSerializer(serializers.ModelSerializer):
         model = Car
         fields = [
             "id", "external_id", "make", "model", "year", "body", "fuel", "engine",
-            "transmission", "mileage_km", "price_gel", "city", "description",
+            "transmission", "mileage_km", "price_gel", "city", "condition", "description",
             "status", "photos", "updated_at",
         ]
 
@@ -62,5 +62,5 @@ class CarSerializer(serializers.ModelSerializer):
         if self.instance:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise serializers.ValidationError("ამ ID-ით მანქანა უკვე გაქვთ.")
+            raise serializers.ValidationError("ამ ID-ით ავტომობილი უკვე გაქვთ.")
         return value

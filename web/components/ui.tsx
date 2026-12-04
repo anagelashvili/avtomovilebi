@@ -28,6 +28,7 @@ export const STATUS_COLOR: Record<string, keyof typeof PILL> = {
   rejected: "red",
   draft: "purple",
   active: "green",
+  sold: "blue",
   archived: "red",
   sent: "yellow",
   paid: "green",

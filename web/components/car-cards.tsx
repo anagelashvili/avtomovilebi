@@ -1,68 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CarCard as Car } from "@/lib/api";
-import { gel, n } from "@/lib/format";
+import { gel } from "@/lib/format";
 
-// The photo grows inside its frame when the card (a `group`) is hovered or
-// focused; skipped for people who ask their system for less motion.
-export const photoZoom =
-  "object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105";
-
-function meta(car: Car) {
-  return [car.mileage_km ? `${n(car.mileage_km)} კმ` : "", car.fuel_label, car.city].filter(Boolean).join(" · ");
-}
-
-/** Catalog and home card: the monthly payment is the big number, with every
- * company's offer underneath (cheapest first). */
-export function CarCard({ car, sizes = "(max-width: 640px) 100vw, 400px" }: { car: Car; sizes?: string }) {
-  const best = car.offers[0];
+/** Photo, model, year, price, monthly payment and company. Photos are all
+ * the same size; the whole card is the link. */
+export function CarCard({ car, more = false }: { car: Car; more?: boolean }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[18px] border border-line bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,42,61,.12)] focus-within:shadow-[0_14px_34px_rgba(15,42,61,.12)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-[14px] border border-line bg-white transition-shadow hover:shadow-[0_10px_28px_rgba(20,36,59,.10)] focus-within:shadow-[0_10px_28px_rgba(20,36,59,.10)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-photo">
-        {car.photo && <Image src={car.photo} alt="" fill sizes={sizes} className={photoZoom} />}
-        {car.offers.length > 1 && (
-          <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-[12.5px] font-bold">
-            {car.offers.length} შეთავაზება
-          </span>
+        {car.photo && (
+          <Image
+            src={car.photo}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 400px"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+          />
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-4 pt-3.5">
-        <h3 className="text-[17px] font-bold">
+      <div className="flex flex-1 flex-col gap-1 px-[18px] pb-[18px] pt-4">
+        <h3 className="text-[17px] font-semibold">
           {/* The whole card is clickable through this link's ::after. */}
-          <Link href={`/cars/${car.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-            {car.make} {car.model} <span className="font-semibold text-muted">{car.year}</span>
+          <Link href={`/cars/${car.id}`} className="text-ink after:absolute after:inset-0 hover:text-ink focus-visible:outline-none">
+            {car.make} {car.model} <span className="font-medium text-muted">{car.year}</span>
           </Link>
         </h3>
-        <div className="text-[13.5px] text-muted">{meta(car)}</div>
-        <div className="mt-2.5 flex items-baseline gap-1.5">
-          <span className="text-[28px] font-extrabold leading-tight tracking-tight text-brand">{gel(car.monthly_from)}</span>
-          <span className="text-sm text-muted">/ თვეში-დან</span>
+        <span className="mb-3 text-sm text-muted">{car.seller}</span>
+        <div className="mt-auto flex items-baseline justify-between gap-3 border-t border-line pt-3">
+          <span>
+            <b className="text-xl">{gel(car.monthly_from)}</b>
+            <span className="text-[13.5px] text-muted">-დან თვეში</span>
+          </span>
+          <span className="text-sm text-muted">{gel(car.price_gel)}</span>
         </div>
-        <div className="text-[13.5px] text-muted">
-          ფასი {gel(car.price_gel)}
-          {best ? ` · შენატანი ${gel(best.down_payment_gel)}` : ""}
-        </div>
-        {car.offers.length > 0 && (
-          <ul className="mt-2.5 rounded-xl bg-page px-3 py-1">
-            {car.offers.map((o) => (
-              <li key={o.id} className="flex justify-between gap-2 border-t border-dashed border-line py-1.5 text-[13.5px] first:border-0">
-                <span className="truncate">{o.company}</span>
-                <b className="whitespace-nowrap">
-                  {gel(o.monthly_gel)} <span className="font-normal text-muted">· {o.term_months} თვე</span>
-                </b>
-              </li>
-            ))}
-          </ul>
-        )}
+        {more && <span className="mt-2 text-sm font-semibold text-brand">დეტალურად →</span>}
       </div>
     </article>
   );
 }
 
-export function CarGrid({ cars, className = "" }: { cars: Car[]; className?: string }) {
+/** Three cards a row on a computer, one on a phone. */
+export function CarGrid({ cars, more = false }: { cars: Car[]; more?: boolean }) {
   return (
-    <div className={`grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5 ${className}`}>
-      {cars.map((car) => <CarCard key={car.id} car={car} />)}
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {cars.map((car) => <CarCard key={car.id} car={car} more={more} />)}
     </div>
   );
 }

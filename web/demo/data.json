@@ -146,10 +146,6 @@
     "label": "შპს მისო ლიდერ კრედიტი"
    },
    {
-    "value": "org-404999888",
-    "label": "შპს ტესტ ლიზინგი"
-   },
-   {
     "value": "demo-centrali",
     "label": "ცენტრალი"
    }
@@ -166,7 +162,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 16900,
+   "price_max": 39000,
+   "monthly_min": 115
   },
   {
    "code": "demo-mogo",
@@ -178,7 +179,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 4800,
+   "price_max": 18500,
+   "monthly_min": 139
   },
   {
    "code": "demo-tera",
@@ -190,7 +196,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 5720,
+   "price_max": 8830,
+   "monthly_min": 39
   },
   {
    "code": "demo-tbc-leasing",
@@ -202,7 +213,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 14900,
+   "price_max": 161800,
+   "monthly_min": 113
   },
   {
    "code": "demo-credo",
@@ -214,7 +230,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 5800,
+   "price_max": 14000,
+   "monthly_min": 168
   },
   {
    "code": "demo-miso-euro",
@@ -226,7 +247,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 7900,
+   "price_max": 17200,
+   "monthly_min": 103
   },
   {
    "code": "demo-silk",
@@ -238,7 +264,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 6490,
+   "price_max": 28600,
+   "monthly_min": 188
   },
   {
    "code": "demo-skapi",
@@ -250,7 +281,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 1950,
+   "price_max": 17100,
+   "monthly_min": 56
   },
   {
    "code": "demo-dizi",
@@ -262,7 +298,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 7530,
+   "price_max": 22100,
+   "monthly_min": 95
   },
   {
    "code": "demo-miso-leader",
@@ -274,7 +315,12 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 5200,
+   "price_max": 18200,
+   "monthly_min": 129
   },
   {
    "code": "demo-centrali",
@@ -286,12 +332,17 @@
    "offers_count": 6,
    "phone": "[ტელეფონი]",
    "email": "",
-   "address": "[მისამართი]"
+   "address": "[მისამართი]",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 5720,
+   "price_max": 32500,
+   "monthly_min": 149
   }
  ],
  "cars": [
   {
-   "id": 81,
+   "id": 33,
    "make": "Volkswagen",
    "model": "Jetta",
    "year": 2010,
@@ -303,8 +354,8 @@
    "mileage_km": 248000,
    "price_gel": 8830,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.737811+04:00",
-   "photo": "/demo/media/cars/42/81/7c8de23d24d0aa44.jpg",
+   "updated_at": "2026-12-04T12:00:37.616103+04:00",
+   "photo": "/demo/media/cars/11/33/12645c66f8e860e2.jpg",
    "monthly_from": 175,
    "companies": [
     "Tera Auto",
@@ -312,34 +363,36 @@
    ],
    "offers": [
     {
-     "id": 156,
+     "id": 66,
      "company": "თიბისი ლიზინგი",
      "term_months": 48,
      "down_payment_gel": 2649,
      "monthly_gel": 175
     },
     {
-     "id": 155,
+     "id": 65,
      "company": "Tera Auto",
      "term_months": 36,
      "down_payment_gel": 1766,
      "monthly_gel": 255
     }
    ],
+   "seller": "demo-tera",
+   "seller_code": "demo-tera",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/42/81/7c8de23d24d0aa44.jpg"
+    "/demo/media/cars/11/33/12645c66f8e860e2.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-tera",
    "offer_companies": [
     "demo-tera",
     "demo-tbc-leasing"
    ]
   },
   {
-   "id": 80,
+   "id": 32,
    "make": "Nissan",
    "model": "Juke",
    "year": 2012,
@@ -351,8 +404,8 @@
    "mileage_km": 227200,
    "price_gel": 8310,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.723490+04:00",
-   "photo": "/demo/media/cars/42/80/7989572332ac4504.jpg",
+   "updated_at": "2026-12-04T12:00:37.605505+04:00",
+   "photo": "/demo/media/cars/11/32/67dc34c3fbc38bbe.jpg",
    "monthly_from": 165,
    "companies": [
     "Tera Auto",
@@ -360,34 +413,36 @@
    ],
    "offers": [
     {
-     "id": 154,
+     "id": 64,
      "company": "თიბისი ლიზინგი",
      "term_months": 48,
      "down_payment_gel": 2493,
      "monthly_gel": 165
     },
     {
-     "id": 153,
+     "id": 63,
      "company": "Tera Auto",
      "term_months": 36,
      "down_payment_gel": 1662,
      "monthly_gel": 240
     }
    ],
+   "seller": "demo-tera",
+   "seller_code": "demo-tera",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/42/80/7989572332ac4504.jpg"
+    "/demo/media/cars/11/32/67dc34c3fbc38bbe.jpg"
    ],
    "photo_credit": "Damian B Oh · CC BY-SA 4.0",
-   "seller": "demo-tera",
    "offer_companies": [
     "demo-tera",
     "demo-tbc-leasing"
    ]
   },
   {
-   "id": 79,
+   "id": 31,
    "make": "Nissan",
    "model": "Tiida",
    "year": 2004,
@@ -399,8 +454,8 @@
    "mileage_km": 209000,
    "price_gel": 5720,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.711654+04:00",
-   "photo": "/demo/media/cars/42/79/74e6ef72f30cc242.jpg",
+   "updated_at": "2026-12-04T12:00:37.594987+04:00",
+   "photo": "/demo/media/cars/11/31/67d3a3ada5776489.jpg",
    "monthly_from": 113,
    "companies": [
     "Tera Auto",
@@ -408,34 +463,36 @@
    ],
    "offers": [
     {
-     "id": 152,
+     "id": 62,
      "company": "თიბისი ლიზინგი",
      "term_months": 48,
      "down_payment_gel": 1716,
      "monthly_gel": 113
     },
     {
-     "id": 151,
+     "id": 61,
      "company": "Tera Auto",
      "term_months": 36,
      "down_payment_gel": 1144,
      "monthly_gel": 165
     }
    ],
+   "seller": "demo-tera",
+   "seller_code": "demo-tera",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/42/79/74e6ef72f30cc242.jpg"
+    "/demo/media/cars/11/31/67d3a3ada5776489.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-tera",
    "offer_companies": [
     "demo-tera",
     "demo-tbc-leasing"
    ]
   },
   {
-   "id": 78,
+   "id": 30,
    "make": "Ford",
    "model": "Transit",
    "year": 2003,
@@ -447,8 +504,8 @@
    "mileage_km": 0,
    "price_gel": 10500,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.699723+04:00",
-   "photo": "/demo/media/cars/41/78/0ed9f55a734a2ece.jpg",
+   "updated_at": "2026-12-04T12:00:37.585272+04:00",
+   "photo": "/demo/media/cars/10/30/121d9bc099b4aff5.jpg",
    "monthly_from": 208,
    "companies": [
     "Tera Auto",
@@ -456,34 +513,36 @@
    ],
    "offers": [
     {
-     "id": 150,
+     "id": 60,
      "company": "Tera Auto",
      "term_months": 48,
      "down_payment_gel": 3150,
      "monthly_gel": 208
     },
     {
-     "id": 149,
+     "id": 59,
      "company": "სკაპი",
      "term_months": 36,
      "down_payment_gel": 2100,
      "monthly_gel": 304
     }
    ],
+   "seller": "demo-skapi",
+   "seller_code": "demo-skapi",
    "body_label": "მინივენი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/41/78/0ed9f55a734a2ece.jpg"
+    "/demo/media/cars/10/30/121d9bc099b4aff5.jpg"
    ],
    "photo_credit": "RL GNZLZ from Chile · CC BY-SA 2.0",
-   "seller": "demo-skapi",
    "offer_companies": [
     "demo-tera",
     "demo-skapi"
    ]
   },
   {
-   "id": 77,
+   "id": 29,
    "make": "Nissan",
    "model": "Serena",
    "year": 2016,
@@ -495,8 +554,8 @@
    "mileage_km": 0,
    "price_gel": 17100,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.686640+04:00",
-   "photo": "/demo/media/cars/41/77/858fcf289de58cf8.jpg",
+   "updated_at": "2026-12-04T12:00:37.575491+04:00",
+   "photo": "/demo/media/cars/10/29/64398b395de181ba.jpg",
    "monthly_from": 339,
    "companies": [
     "Tera Auto",
@@ -504,34 +563,36 @@
    ],
    "offers": [
     {
-     "id": 148,
+     "id": 58,
      "company": "Tera Auto",
      "term_months": 48,
      "down_payment_gel": 5130,
      "monthly_gel": 339
     },
     {
-     "id": 147,
+     "id": 57,
      "company": "სკაპი",
      "term_months": 36,
      "down_payment_gel": 3420,
      "monthly_gel": 495
     }
    ],
+   "seller": "demo-skapi",
+   "seller_code": "demo-skapi",
    "body_label": "მინივენი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/41/77/858fcf289de58cf8.jpg"
+    "/demo/media/cars/10/29/64398b395de181ba.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-skapi",
    "offer_companies": [
     "demo-tera",
     "demo-skapi"
    ]
   },
   {
-   "id": 76,
+   "id": 28,
    "make": "Opel",
    "model": "Astra",
    "year": 2006,
@@ -543,8 +604,8 @@
    "mileage_km": 0,
    "price_gel": 1950,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.666603+04:00",
-   "photo": "/demo/media/cars/41/76/4708f5c76646a5ec.jpg",
+   "updated_at": "2026-12-04T12:00:37.564565+04:00",
+   "photo": "/demo/media/cars/10/28/9c1902630e5a34df.jpg",
    "monthly_from": 39,
    "companies": [
     "Tera Auto",
@@ -552,34 +613,36 @@
    ],
    "offers": [
     {
-     "id": 146,
+     "id": 56,
      "company": "Tera Auto",
      "term_months": 48,
      "down_payment_gel": 585,
      "monthly_gel": 39
     },
     {
-     "id": 145,
+     "id": 55,
      "company": "სკაპი",
      "term_months": 36,
      "down_payment_gel": 390,
      "monthly_gel": 56
     }
    ],
+   "seller": "demo-skapi",
+   "seller_code": "demo-skapi",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/41/76/4708f5c76646a5ec.jpg"
+    "/demo/media/cars/10/28/9c1902630e5a34df.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-skapi",
    "offer_companies": [
     "demo-tera",
     "demo-skapi"
    ]
   },
   {
-   "id": 75,
+   "id": 27,
    "make": "Toyota",
    "model": "RAV 4",
    "year": 2015,
@@ -591,8 +654,8 @@
    "mileage_km": 209000,
    "price_gel": 32500,
    "city": "ბათუმი",
-   "updated_at": "2026-10-21T16:03:31.653476+04:00",
-   "photo": "/demo/media/cars/40/75/fc7a4eb20b8c9bba.jpg",
+   "updated_at": "2026-12-04T12:00:37.554668+04:00",
+   "photo": "/demo/media/cars/9/27/f621bafc97544ec6.jpg",
    "monthly_from": 645,
    "companies": [
     "სკაპი",
@@ -600,34 +663,36 @@
    ],
    "offers": [
     {
-     "id": 144,
+     "id": 54,
      "company": "სკაპი",
      "term_months": 48,
      "down_payment_gel": 9750,
      "monthly_gel": 645
     },
     {
-     "id": 143,
+     "id": 53,
      "company": "ცენტრალი",
      "term_months": 36,
      "down_payment_gel": 6500,
      "monthly_gel": 940
     }
    ],
+   "seller": "demo-centrali",
+   "seller_code": "demo-centrali",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/40/75/fc7a4eb20b8c9bba.jpg"
+    "/demo/media/cars/9/27/f621bafc97544ec6.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-centrali",
    "offer_companies": [
     "demo-skapi",
     "demo-centrali"
    ]
   },
   {
-   "id": 74,
+   "id": 26,
    "make": "Lexus",
    "model": "IS 250",
    "year": 2014,
@@ -639,8 +704,8 @@
    "mileage_km": 178811,
    "price_gel": 24700,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.637111+04:00",
-   "photo": "/demo/media/cars/40/74/23ef06aaa73dd0ff.jpg",
+   "updated_at": "2026-12-04T12:00:37.544598+04:00",
+   "photo": "/demo/media/cars/9/26/070de04f6ca0990f.jpg",
    "monthly_from": 490,
    "companies": [
     "სკაპი",
@@ -648,34 +713,36 @@
    ],
    "offers": [
     {
-     "id": 142,
+     "id": 52,
      "company": "სკაპი",
      "term_months": 48,
      "down_payment_gel": 7410,
      "monthly_gel": 490
     },
     {
-     "id": 141,
+     "id": 51,
      "company": "ცენტრალი",
      "term_months": 36,
      "down_payment_gel": 4940,
      "monthly_gel": 714
     }
    ],
+   "seller": "demo-centrali",
+   "seller_code": "demo-centrali",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/40/74/23ef06aaa73dd0ff.jpg"
+    "/demo/media/cars/9/26/070de04f6ca0990f.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-centrali",
    "offer_companies": [
     "demo-skapi",
     "demo-centrali"
    ]
   },
   {
-   "id": 73,
+   "id": 25,
    "make": "Fiat",
    "model": "Doblo",
    "year": 2011,
@@ -687,8 +754,8 @@
    "mileage_km": 0,
    "price_gel": 5720,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.618743+04:00",
-   "photo": "/demo/media/cars/40/73/aa528d823b829d0f.jpg",
+   "updated_at": "2026-12-04T12:00:37.534872+04:00",
+   "photo": "/demo/media/cars/9/25/38602b41cc72d24f.jpg",
    "monthly_from": 113,
    "companies": [
     "სკაპი",
@@ -696,34 +763,36 @@
    ],
    "offers": [
     {
-     "id": 140,
+     "id": 50,
      "company": "სკაპი",
      "term_months": 48,
      "down_payment_gel": 1716,
      "monthly_gel": 113
     },
     {
-     "id": 139,
+     "id": 49,
      "company": "ცენტრალი",
      "term_months": 36,
      "down_payment_gel": 1144,
      "monthly_gel": 165
     }
    ],
+   "seller": "demo-centrali",
+   "seller_code": "demo-centrali",
    "body_label": "მინივენი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/40/73/aa528d823b829d0f.jpg"
+    "/demo/media/cars/9/25/38602b41cc72d24f.jpg"
    ],
    "photo_credit": "order_242 from Chile · CC BY-SA 2.0",
-   "seller": "demo-centrali",
    "offer_companies": [
     "demo-skapi",
     "demo-centrali"
    ]
   },
   {
-   "id": 72,
+   "id": 24,
    "make": "Jeep",
    "model": "Grand Cherokee",
    "year": 2015,
@@ -735,8 +804,8 @@
    "mileage_km": 282193,
    "price_gel": 22100,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.603298+04:00",
-   "photo": "/demo/media/cars/39/72/3f7d1c9baf354d6e.jpg",
+   "updated_at": "2026-12-04T12:00:37.523040+04:00",
+   "photo": "/demo/media/cars/8/24/2eee90dd3ca881b6.jpg",
    "monthly_from": 438,
    "companies": [
     "შპს დიზი",
@@ -744,34 +813,36 @@
    ],
    "offers": [
     {
-     "id": 138,
+     "id": 48,
      "company": "ცენტრალი",
      "term_months": 48,
      "down_payment_gel": 6630,
      "monthly_gel": 438
     },
     {
-     "id": 137,
+     "id": 47,
      "company": "შპს დიზი",
      "term_months": 36,
      "down_payment_gel": 4420,
      "monthly_gel": 639
     }
    ],
+   "seller": "demo-dizi",
+   "seller_code": "demo-dizi",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/39/72/3f7d1c9baf354d6e.jpg"
+    "/demo/media/cars/8/24/2eee90dd3ca881b6.jpg"
    ],
    "photo_credit": "Alexander Migl · CC BY-SA 4.0",
-   "seller": "demo-dizi",
    "offer_companies": [
     "demo-dizi",
     "demo-centrali"
    ]
   },
   {
-   "id": 71,
+   "id": 23,
    "make": "Volkswagen",
    "model": "Jetta",
    "year": 2015,
@@ -783,8 +854,8 @@
    "mileage_km": 205602,
    "price_gel": 12500,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.589009+04:00",
-   "photo": "/demo/media/cars/39/71/6745fe85faccf0df.jpg",
+   "updated_at": "2026-12-04T12:00:37.513075+04:00",
+   "photo": "/demo/media/cars/8/23/a584d496b1202433.jpg",
    "monthly_from": 248,
    "companies": [
     "შპს დიზი",
@@ -792,34 +863,36 @@
    ],
    "offers": [
     {
-     "id": 136,
+     "id": 46,
      "company": "ცენტრალი",
      "term_months": 48,
      "down_payment_gel": 3750,
      "monthly_gel": 248
     },
     {
-     "id": 135,
+     "id": 45,
      "company": "შპს დიზი",
      "term_months": 36,
      "down_payment_gel": 2500,
      "monthly_gel": 362
     }
    ],
+   "seller": "demo-dizi",
+   "seller_code": "demo-dizi",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/39/71/6745fe85faccf0df.jpg"
+    "/demo/media/cars/8/23/a584d496b1202433.jpg"
    ],
    "photo_credit": "M 93 · CC BY-SA 3.0 de",
-   "seller": "demo-dizi",
    "offer_companies": [
     "demo-dizi",
     "demo-centrali"
    ]
   },
   {
-   "id": 70,
+   "id": 22,
    "make": "Mercedes-Benz",
    "model": "ML 350",
    "year": 2006,
@@ -831,8 +904,8 @@
    "mileage_km": 284663,
    "price_gel": 7530,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.572977+04:00",
-   "photo": "/demo/media/cars/39/70/ccb4c6630cfda957.jpg",
+   "updated_at": "2026-12-04T12:00:37.503249+04:00",
+   "photo": "/demo/media/cars/8/22/f778e0bc19f24c02.jpg",
    "monthly_from": 149,
    "companies": [
     "შპს დიზი",
@@ -840,34 +913,36 @@
    ],
    "offers": [
     {
-     "id": 134,
+     "id": 44,
      "company": "ცენტრალი",
      "term_months": 48,
      "down_payment_gel": 2259,
      "monthly_gel": 149
     },
     {
-     "id": 133,
+     "id": 43,
      "company": "შპს დიზი",
      "term_months": 36,
      "down_payment_gel": 1506,
      "monthly_gel": 218
     }
    ],
+   "seller": "demo-dizi",
+   "seller_code": "demo-dizi",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/39/70/ccb4c6630cfda957.jpg"
+    "/demo/media/cars/8/22/f778e0bc19f24c02.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-dizi",
    "offer_companies": [
     "demo-dizi",
     "demo-centrali"
    ]
   },
   {
-   "id": 69,
+   "id": 21,
    "make": "Lexus",
    "model": "CT 200h",
    "year": 2014,
@@ -879,8 +954,8 @@
    "mileage_km": 172643,
    "price_gel": 18500,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.558064+04:00",
-   "photo": "/demo/media/cars/38/69/993208a3b355cd6f.jpg",
+   "updated_at": "2026-12-04T12:00:37.491978+04:00",
+   "photo": "/demo/media/cars/7/21/40581fbe75805f98.jpg",
    "monthly_from": 367,
    "companies": [
     "MOGO",
@@ -888,34 +963,36 @@
    ],
    "offers": [
     {
-     "id": 132,
+     "id": 42,
      "company": "შპს დიზი",
      "term_months": 48,
      "down_payment_gel": 5550,
      "monthly_gel": 367
     },
     {
-     "id": 131,
+     "id": 41,
      "company": "MOGO",
      "term_months": 36,
      "down_payment_gel": 3700,
      "monthly_gel": 535
     }
    ],
+   "seller": "demo-mogo",
+   "seller_code": "demo-mogo",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/38/69/993208a3b355cd6f.jpg"
+    "/demo/media/cars/7/21/40581fbe75805f98.jpg"
    ],
    "photo_credit": "Alexander Migl · CC BY-SA 4.0",
-   "seller": "demo-mogo",
    "offer_companies": [
     "demo-mogo",
     "demo-dizi"
    ]
   },
   {
-   "id": 68,
+   "id": 20,
    "make": "Ford",
    "model": "Focus",
    "year": 2012,
@@ -927,8 +1004,8 @@
    "mileage_km": 356413,
    "price_gel": 6000,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.542965+04:00",
-   "photo": "/demo/media/cars/38/68/13151fb6fdce88e9.jpg",
+   "updated_at": "2026-12-04T12:00:37.481295+04:00",
+   "photo": "/demo/media/cars/7/20/705b522b0ed1d3a1.jpg",
    "monthly_from": 119,
    "companies": [
     "MOGO",
@@ -936,34 +1013,36 @@
    ],
    "offers": [
     {
-     "id": 130,
+     "id": 40,
      "company": "შპს დიზი",
      "term_months": 48,
      "down_payment_gel": 1800,
      "monthly_gel": 119
     },
     {
-     "id": 129,
+     "id": 39,
      "company": "MOGO",
      "term_months": 36,
      "down_payment_gel": 1200,
      "monthly_gel": 174
     }
    ],
+   "seller": "demo-mogo",
+   "seller_code": "demo-mogo",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/38/68/13151fb6fdce88e9.jpg"
+    "/demo/media/cars/7/20/705b522b0ed1d3a1.jpg"
    ],
    "photo_credit": "Ezarate · CC BY-SA 4.0",
-   "seller": "demo-mogo",
    "offer_companies": [
     "demo-mogo",
     "demo-dizi"
    ]
   },
   {
-   "id": 67,
+   "id": 19,
    "make": "Mercedes-Benz",
    "model": "E 320",
    "year": 2004,
@@ -975,8 +1054,8 @@
    "mileage_km": 287676,
    "price_gel": 4800,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.530642+04:00",
-   "photo": "/demo/media/cars/38/67/5626540e42adf5f3.jpg",
+   "updated_at": "2026-12-04T12:00:37.471152+04:00",
+   "photo": "/demo/media/cars/7/19/fc767ff783463b65.jpg",
    "monthly_from": 95,
    "companies": [
     "MOGO",
@@ -984,34 +1063,36 @@
    ],
    "offers": [
     {
-     "id": 128,
+     "id": 38,
      "company": "შპს დიზი",
      "term_months": 48,
      "down_payment_gel": 1440,
      "monthly_gel": 95
     },
     {
-     "id": 127,
+     "id": 37,
      "company": "MOGO",
      "term_months": 36,
      "down_payment_gel": 960,
      "monthly_gel": 139
     }
    ],
+   "seller": "demo-mogo",
+   "seller_code": "demo-mogo",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/38/67/5626540e42adf5f3.jpg"
+    "/demo/media/cars/7/19/fc767ff783463b65.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-mogo",
    "offer_companies": [
     "demo-mogo",
     "demo-dizi"
    ]
   },
   {
-   "id": 66,
+   "id": 18,
    "make": "Volkswagen",
    "model": "CC",
    "year": 2010,
@@ -1023,8 +1104,8 @@
    "mileage_km": 197866,
    "price_gel": 7900,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.519148+04:00",
-   "photo": "/demo/media/cars/37/66/1d1add6db6a12306.jpg",
+   "updated_at": "2026-12-04T12:00:37.459965+04:00",
+   "photo": "/demo/media/cars/6/18/0191053a2219a684.jpg",
    "monthly_from": 157,
    "companies": [
     "MOGO",
@@ -1032,34 +1113,36 @@
    ],
    "offers": [
     {
-     "id": 126,
+     "id": 36,
      "company": "MOGO",
      "term_months": 48,
      "down_payment_gel": 2370,
      "monthly_gel": 157
     },
     {
-     "id": 125,
+     "id": 35,
      "company": "მისო ევრო კრედიტი",
      "term_months": 36,
      "down_payment_gel": 1580,
      "monthly_gel": 228
     }
    ],
+   "seller": "demo-miso-euro",
+   "seller_code": "demo-miso-euro",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/37/66/1d1add6db6a12306.jpg"
+    "/demo/media/cars/6/18/0191053a2219a684.jpg"
    ],
    "photo_credit": "order_242 from Chile · CC BY-SA 2.0",
-   "seller": "demo-miso-euro",
    "offer_companies": [
     "demo-mogo",
     "demo-miso-euro"
    ]
   },
   {
-   "id": 65,
+   "id": 17,
    "make": "Chevrolet",
    "model": "Cruze",
    "year": 2015,
@@ -1071,8 +1154,8 @@
    "mileage_km": 206985,
    "price_gel": 8800,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.506533+04:00",
-   "photo": "/demo/media/cars/37/65/fb91b4202f7cb249.jpg",
+   "updated_at": "2026-12-04T12:00:37.449384+04:00",
+   "photo": "/demo/media/cars/6/17/45d5b340258e2c4d.jpg",
    "monthly_from": 175,
    "companies": [
     "MOGO",
@@ -1080,34 +1163,36 @@
    ],
    "offers": [
     {
-     "id": 124,
+     "id": 34,
      "company": "MOGO",
      "term_months": 48,
      "down_payment_gel": 2640,
      "monthly_gel": 175
     },
     {
-     "id": 123,
+     "id": 33,
      "company": "მისო ევრო კრედიტი",
      "term_months": 36,
      "down_payment_gel": 1760,
      "monthly_gel": 255
     }
    ],
+   "seller": "demo-miso-euro",
+   "seller_code": "demo-miso-euro",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/37/65/fb91b4202f7cb249.jpg"
+    "/demo/media/cars/6/17/45d5b340258e2c4d.jpg"
    ],
    "photo_credit": "EurovisionNim · CC BY-SA 4.0",
-   "seller": "demo-miso-euro",
    "offer_companies": [
     "demo-mogo",
     "demo-miso-euro"
    ]
   },
   {
-   "id": 64,
+   "id": 16,
    "make": "Hyundai",
    "model": "Tucson",
    "year": 2016,
@@ -1119,8 +1204,8 @@
    "mileage_km": 168634,
    "price_gel": 17200,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.493437+04:00",
-   "photo": "/demo/media/cars/37/64/ef663fcda037ffa4.jpg",
+   "updated_at": "2026-12-04T12:00:37.438966+04:00",
+   "photo": "/demo/media/cars/6/16/065abba72a47141a.jpg",
    "monthly_from": 341,
    "companies": [
     "MOGO",
@@ -1128,34 +1213,36 @@
    ],
    "offers": [
     {
-     "id": 122,
+     "id": 32,
      "company": "MOGO",
      "term_months": 48,
      "down_payment_gel": 5160,
      "monthly_gel": 341
     },
     {
-     "id": 121,
+     "id": 31,
      "company": "მისო ევრო კრედიტი",
      "term_months": 36,
      "down_payment_gel": 3440,
      "monthly_gel": 497
     }
    ],
+   "seller": "demo-miso-euro",
+   "seller_code": "demo-miso-euro",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/37/64/ef663fcda037ffa4.jpg"
+    "/demo/media/cars/6/16/065abba72a47141a.jpg"
    ],
    "photo_credit": "JustAnotherCarDesigner · CC BY-SA 4.0",
-   "seller": "demo-miso-euro",
    "offer_companies": [
     "demo-mogo",
     "demo-miso-euro"
    ]
   },
   {
-   "id": 63,
+   "id": 15,
    "make": "Ford",
    "model": "Fusion",
    "year": 2014,
@@ -1167,8 +1254,8 @@
    "mileage_km": 378720,
    "price_gel": 10000,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.480334+04:00",
-   "photo": "/demo/media/cars/36/63/dc2dcdface6ee275.jpg",
+   "updated_at": "2026-12-04T12:00:37.428604+04:00",
+   "photo": "/demo/media/cars/5/15/a81c4e195586a15a.jpg",
    "monthly_from": 198,
    "companies": [
     "მისო ევრო კრედიტი",
@@ -1176,34 +1263,36 @@
    ],
    "offers": [
     {
-     "id": 120,
+     "id": 30,
      "company": "მისო ევრო კრედიტი",
      "term_months": 48,
      "down_payment_gel": 3000,
      "monthly_gel": 198
     },
     {
-     "id": 119,
+     "id": 29,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 36,
      "down_payment_gel": 2000,
      "monthly_gel": 289
     }
    ],
+   "seller": "demo-miso-leader",
+   "seller_code": "demo-miso-leader",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/36/63/dc2dcdface6ee275.jpg"
+    "/demo/media/cars/5/15/a81c4e195586a15a.jpg"
    ],
    "photo_credit": "2013_Ford_Fusion_Hybrid.jpg: Stradablog (Tino Rossini)\nderivative work: Mariordo · CC BY 2.0",
-   "seller": "demo-miso-leader",
    "offer_companies": [
     "demo-miso-euro",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 62,
+   "id": 14,
    "make": "Ford",
    "model": "Focus",
    "year": 2015,
@@ -1215,8 +1304,8 @@
    "mileage_km": 204400,
    "price_gel": 5200,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.465925+04:00",
-   "photo": "/demo/media/cars/36/62/4e4f2e188bed1fb2.jpg",
+   "updated_at": "2026-12-04T12:00:37.417225+04:00",
+   "photo": "/demo/media/cars/5/14/6b4df7be84e5ec26.jpg",
    "monthly_from": 103,
    "companies": [
     "მისო ევრო კრედიტი",
@@ -1224,34 +1313,36 @@
    ],
    "offers": [
     {
-     "id": 118,
+     "id": 28,
      "company": "მისო ევრო კრედიტი",
      "term_months": 48,
      "down_payment_gel": 1560,
      "monthly_gel": 103
     },
     {
-     "id": 117,
+     "id": 27,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 36,
      "down_payment_gel": 1040,
      "monthly_gel": 150
     }
    ],
+   "seller": "demo-miso-leader",
+   "seller_code": "demo-miso-leader",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/36/62/4e4f2e188bed1fb2.jpg"
+    "/demo/media/cars/5/14/6b4df7be84e5ec26.jpg"
    ],
    "photo_credit": "JamesYoung8167 · CC BY-SA 4.0",
-   "seller": "demo-miso-leader",
    "offer_companies": [
     "demo-miso-euro",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 61,
+   "id": 13,
    "make": "BMW",
    "model": "528",
    "year": 2014,
@@ -1263,8 +1354,8 @@
    "mileage_km": 214200,
    "price_gel": 18200,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.449953+04:00",
-   "photo": "/demo/media/cars/36/61/a55ad5d11726c2e2.jpg",
+   "updated_at": "2026-12-04T12:00:37.407833+04:00",
+   "photo": "/demo/media/cars/5/13/3e0a42c0e149e388.jpg",
    "monthly_from": 361,
    "companies": [
     "მისო ევრო კრედიტი",
@@ -1272,34 +1363,36 @@
    ],
    "offers": [
     {
-     "id": 116,
+     "id": 26,
      "company": "მისო ევრო კრედიტი",
      "term_months": 48,
      "down_payment_gel": 5460,
      "monthly_gel": 361
     },
     {
-     "id": 115,
+     "id": 25,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 36,
      "down_payment_gel": 3640,
      "monthly_gel": 526
     }
    ],
+   "seller": "demo-miso-leader",
+   "seller_code": "demo-miso-leader",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/36/61/a55ad5d11726c2e2.jpg"
+    "/demo/media/cars/5/13/3e0a42c0e149e388.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-miso-leader",
    "offer_companies": [
     "demo-miso-euro",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 60,
+   "id": 12,
    "make": "Kia",
    "model": "Cadenza",
    "year": 2010,
@@ -1311,8 +1404,8 @@
    "mileage_km": 332692,
    "price_gel": 6490,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.437084+04:00",
-   "photo": "/demo/media/cars/35/60/930d78253ec62364.jpg",
+   "updated_at": "2026-12-04T12:00:37.398361+04:00",
+   "photo": "/demo/media/cars/4/12/03732020d2e216aa.jpg",
    "monthly_from": 129,
    "companies": [
     "სილქ ბანკი",
@@ -1320,34 +1413,36 @@
    ],
    "offers": [
     {
-     "id": 114,
+     "id": 24,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 48,
      "down_payment_gel": 1947,
      "monthly_gel": 129
     },
     {
-     "id": 113,
+     "id": 23,
      "company": "სილქ ბანკი",
      "term_months": 36,
      "down_payment_gel": 1298,
      "monthly_gel": 188
     }
    ],
+   "seller": "demo-silk",
+   "seller_code": "demo-silk",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/35/60/930d78253ec62364.jpg"
+    "/demo/media/cars/4/12/03732020d2e216aa.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-silk",
    "offer_companies": [
     "demo-silk",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 59,
+   "id": 11,
    "make": "Porsche",
    "model": "Macan",
    "year": 2015,
@@ -1359,8 +1454,8 @@
    "mileage_km": 244369,
    "price_gel": 28600,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.422902+04:00",
-   "photo": "/demo/media/cars/35/59/1b311306f4c7da85.jpg",
+   "updated_at": "2026-12-04T12:00:37.388743+04:00",
+   "photo": "/demo/media/cars/4/11/6c3363928595cc68.jpg",
    "monthly_from": 567,
    "companies": [
     "სილქ ბანკი",
@@ -1368,34 +1463,36 @@
    ],
    "offers": [
     {
-     "id": 112,
+     "id": 22,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 48,
      "down_payment_gel": 8580,
      "monthly_gel": 567
     },
     {
-     "id": 111,
+     "id": 21,
      "company": "სილქ ბანკი",
      "term_months": 36,
      "down_payment_gel": 5720,
      "monthly_gel": 827
     }
    ],
+   "seller": "demo-silk",
+   "seller_code": "demo-silk",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/35/59/1b311306f4c7da85.jpg"
+    "/demo/media/cars/4/11/6c3363928595cc68.jpg"
    ],
    "photo_credit": "Calreyn88 · CC BY-SA 4.0",
-   "seller": "demo-silk",
    "offer_companies": [
     "demo-silk",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 58,
+   "id": 10,
    "make": "Toyota",
    "model": "Camry",
    "year": 2019,
@@ -1407,8 +1504,8 @@
    "mileage_km": 206339,
    "price_gel": 26800,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.407436+04:00",
-   "photo": "/demo/media/cars/35/58/57163fe08780c457.jpg",
+   "updated_at": "2026-12-04T12:00:37.378026+04:00",
+   "photo": "/demo/media/cars/4/10/baa4ef8fcc565bd0.jpg",
    "monthly_from": 532,
    "companies": [
     "სილქ ბანკი",
@@ -1416,34 +1513,36 @@
    ],
    "offers": [
     {
-     "id": 110,
+     "id": 20,
      "company": "შპს მისო ლიდერ კრედიტი",
      "term_months": 48,
      "down_payment_gel": 8040,
      "monthly_gel": 532
     },
     {
-     "id": 109,
+     "id": 19,
      "company": "სილქ ბანკი",
      "term_months": 36,
      "down_payment_gel": 5360,
      "monthly_gel": 775
     }
    ],
+   "seller": "demo-silk",
+   "seller_code": "demo-silk",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/35/58/57163fe08780c457.jpg"
+    "/demo/media/cars/4/10/baa4ef8fcc565bd0.jpg"
    ],
    "photo_credit": "Alexander-93 · CC BY-SA 4.0",
-   "seller": "demo-silk",
    "offer_companies": [
     "demo-silk",
     "demo-miso-leader"
    ]
   },
   {
-   "id": 57,
+   "id": 9,
    "make": "Toyota",
    "model": "Avalon",
    "year": 2015,
@@ -1455,8 +1554,8 @@
    "mileage_km": 365994,
    "price_gel": 16900,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.394852+04:00",
-   "photo": "/demo/media/cars/34/57/2accfa7938850c10.jpg",
+   "updated_at": "2026-12-04T12:00:37.368332+04:00",
+   "photo": "/demo/media/cars/3/9/59084aa69683ef8a.jpg",
    "monthly_from": 335,
    "companies": [
     "Liberty Bank",
@@ -1464,34 +1563,36 @@
    ],
    "offers": [
     {
-     "id": 108,
+     "id": 18,
      "company": "სილქ ბანკი",
      "term_months": 48,
      "down_payment_gel": 5070,
      "monthly_gel": 335
     },
     {
-     "id": 107,
+     "id": 17,
      "company": "Liberty Bank",
      "term_months": 36,
      "down_payment_gel": 3380,
      "monthly_gel": 489
     }
    ],
+   "seller": "demo-liberty",
+   "seller_code": "demo-liberty",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/34/57/2accfa7938850c10.jpg"
+    "/demo/media/cars/3/9/59084aa69683ef8a.jpg"
    ],
    "photo_credit": "Alexander Migl · CC BY-SA 4.0",
-   "seller": "demo-liberty",
    "offer_companies": [
     "demo-liberty",
     "demo-silk"
    ]
   },
   {
-   "id": 56,
+   "id": 8,
    "make": "Land Rover",
    "model": "Range Rover Sport",
    "year": 2016,
@@ -1503,8 +1604,8 @@
    "mileage_km": 0,
    "price_gel": 39000,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.382732+04:00",
-   "photo": "/demo/media/cars/34/56/03424c5751c8dd9c.jpg",
+   "updated_at": "2026-12-04T12:00:37.358791+04:00",
+   "photo": "/demo/media/cars/3/8/42bac011f75ca93c.jpg",
    "monthly_from": 774,
    "companies": [
     "Liberty Bank",
@@ -1512,34 +1613,36 @@
    ],
    "offers": [
     {
-     "id": 106,
+     "id": 16,
      "company": "სილქ ბანკი",
      "term_months": 48,
      "down_payment_gel": 11700,
      "monthly_gel": 774
     },
     {
-     "id": 105,
+     "id": 15,
      "company": "Liberty Bank",
      "term_months": 36,
      "down_payment_gel": 7800,
      "monthly_gel": 1128
     }
    ],
+   "seller": "demo-liberty",
+   "seller_code": "demo-liberty",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/34/56/03424c5751c8dd9c.jpg"
+    "/demo/media/cars/3/8/42bac011f75ca93c.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-liberty",
    "offer_companies": [
     "demo-liberty",
     "demo-silk"
    ]
   },
   {
-   "id": 55,
+   "id": 7,
    "make": "Mercedes-Benz",
    "model": "E 350",
    "year": 2013,
@@ -1551,8 +1654,8 @@
    "mileage_km": 265188,
    "price_gel": 20800,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.369723+04:00",
-   "photo": "/demo/media/cars/34/55/4b96806ef85c5ebe.jpg",
+   "updated_at": "2026-12-04T12:00:37.347293+04:00",
+   "photo": "/demo/media/cars/3/7/70f5226976c47364.jpg",
    "monthly_from": 413,
    "companies": [
     "Liberty Bank",
@@ -1560,34 +1663,36 @@
    ],
    "offers": [
     {
-     "id": 104,
+     "id": 14,
      "company": "სილქ ბანკი",
      "term_months": 48,
      "down_payment_gel": 6240,
      "monthly_gel": 413
     },
     {
-     "id": 103,
+     "id": 13,
      "company": "Liberty Bank",
      "term_months": 36,
      "down_payment_gel": 4160,
      "monthly_gel": 602
     }
    ],
+   "seller": "demo-liberty",
+   "seller_code": "demo-liberty",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/34/55/4b96806ef85c5ebe.jpg"
+    "/demo/media/cars/3/7/70f5226976c47364.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-liberty",
    "offer_companies": [
     "demo-liberty",
     "demo-silk"
    ]
   },
   {
-   "id": 54,
+   "id": 6,
    "make": "Hyundai",
    "model": "Elantra",
    "year": 2020,
@@ -1599,8 +1704,8 @@
    "mileage_km": 154000,
    "price_gel": 14000,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.357815+04:00",
-   "photo": "/demo/media/cars/33/54/a0fa12db3655489c.jpg",
+   "updated_at": "2026-12-04T12:00:37.336394+04:00",
+   "photo": "/demo/media/cars/2/6/2664b93ba78cce8d.jpg",
    "monthly_from": 278,
    "companies": [
     "Liberty Bank",
@@ -1608,34 +1713,36 @@
    ],
    "offers": [
     {
-     "id": 102,
+     "id": 12,
      "company": "Liberty Bank",
      "term_months": 48,
      "down_payment_gel": 4200,
      "monthly_gel": 278
     },
     {
-     "id": 101,
+     "id": 11,
      "company": "კრედო ბანკი",
      "term_months": 36,
      "down_payment_gel": 2800,
      "monthly_gel": 405
     }
    ],
+   "seller": "demo-credo",
+   "seller_code": "demo-credo",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/33/54/a0fa12db3655489c.jpg"
+    "/demo/media/cars/2/6/2664b93ba78cce8d.jpg"
    ],
    "photo_credit": "Kevauto · CC BY-SA 4.0",
-   "seller": "demo-credo",
    "offer_companies": [
     "demo-liberty",
     "demo-credo"
    ]
   },
   {
-   "id": 53,
+   "id": 5,
    "make": "Toyota",
    "model": "Prius",
    "year": 2014,
@@ -1647,8 +1754,8 @@
    "mileage_km": 0,
    "price_gel": 5800,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.345688+04:00",
-   "photo": "/demo/media/cars/33/53/feceaa9758c329a4.jpg",
+   "updated_at": "2026-12-04T12:00:37.327048+04:00",
+   "photo": "/demo/media/cars/2/5/1edc76910f9dbdc6.jpg",
    "monthly_from": 115,
    "companies": [
     "Liberty Bank",
@@ -1656,34 +1763,36 @@
    ],
    "offers": [
     {
-     "id": 100,
+     "id": 10,
      "company": "Liberty Bank",
      "term_months": 48,
      "down_payment_gel": 1740,
      "monthly_gel": 115
     },
     {
-     "id": 99,
+     "id": 9,
      "company": "კრედო ბანკი",
      "term_months": 36,
      "down_payment_gel": 1160,
      "monthly_gel": 168
     }
    ],
+   "seller": "demo-credo",
+   "seller_code": "demo-credo",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/33/53/feceaa9758c329a4.jpg"
+    "/demo/media/cars/2/5/1edc76910f9dbdc6.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-credo",
    "offer_companies": [
     "demo-liberty",
     "demo-credo"
    ]
   },
   {
-   "id": 52,
+   "id": 4,
    "make": "Toyota",
    "model": "Prius C",
    "year": 2014,
@@ -1695,8 +1804,8 @@
    "mileage_km": 0,
    "price_gel": 6500,
    "city": "რუსთავი",
-   "updated_at": "2026-10-21T16:03:31.334260+04:00",
-   "photo": "/demo/media/cars/33/52/2d3f14c407252657.jpg",
+   "updated_at": "2026-12-04T12:00:37.314012+04:00",
+   "photo": "/demo/media/cars/2/4/0ece4781cafe771f.jpg",
    "monthly_from": 129,
    "companies": [
     "Liberty Bank",
@@ -1704,34 +1813,36 @@
    ],
    "offers": [
     {
-     "id": 98,
+     "id": 8,
      "company": "Liberty Bank",
      "term_months": 48,
      "down_payment_gel": 1950,
      "monthly_gel": 129
     },
     {
-     "id": 97,
+     "id": 7,
      "company": "კრედო ბანკი",
      "term_months": 36,
      "down_payment_gel": 1300,
      "monthly_gel": 188
     }
    ],
+   "seller": "demo-credo",
+   "seller_code": "demo-credo",
    "body_label": "ჰეჩბეკი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/33/52/2d3f14c407252657.jpg"
+    "/demo/media/cars/2/4/0ece4781cafe771f.jpg"
    ],
    "photo_credit": "Alexander-93 · CC BY-SA 4.0",
-   "seller": "demo-credo",
    "offer_companies": [
     "demo-liberty",
     "demo-credo"
    ]
   },
   {
-   "id": 51,
+   "id": 3,
    "make": "Ford",
    "model": "Fusion",
    "year": 2017,
@@ -1743,8 +1854,8 @@
    "mileage_km": 246343,
    "price_gel": 14900,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.323724+04:00",
-   "photo": "/demo/media/cars/32/51/93f59ca5eda47ed3.jpg",
+   "updated_at": "2026-12-04T12:00:37.301162+04:00",
+   "photo": "/demo/media/cars/1/3/259d42a5aa972cdb.jpg",
    "monthly_from": 296,
    "companies": [
     "თიბისი ლიზინგი",
@@ -1752,34 +1863,36 @@
    ],
    "offers": [
     {
-     "id": 96,
+     "id": 6,
      "company": "კრედო ბანკი",
      "term_months": 48,
      "down_payment_gel": 4470,
      "monthly_gel": 296
     },
     {
-     "id": 95,
+     "id": 5,
      "company": "თიბისი ლიზინგი",
      "term_months": 36,
      "down_payment_gel": 2980,
      "monthly_gel": 431
     }
    ],
+   "seller": "demo-tbc-leasing",
+   "seller_code": "demo-tbc-leasing",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/32/51/93f59ca5eda47ed3.jpg"
+    "/demo/media/cars/1/3/259d42a5aa972cdb.jpg"
    ],
    "photo_credit": "Yahya S. · CC BY 2.0",
-   "seller": "demo-tbc-leasing",
    "offer_companies": [
     "demo-tbc-leasing",
     "demo-credo"
    ]
   },
   {
-   "id": 50,
+   "id": 2,
    "make": "BMW",
    "model": "X3 M",
    "year": 2025,
@@ -1791,8 +1904,8 @@
    "mileage_km": 23564,
    "price_gel": 161800,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.312313+04:00",
-   "photo": "/demo/media/cars/32/50/b49c9c6080137f90.jpg",
+   "updated_at": "2026-12-04T12:00:37.290123+04:00",
+   "photo": "/demo/media/cars/1/2/e472680fe4ac7881.jpg",
    "monthly_from": 3210,
    "companies": [
     "თიბისი ლიზინგი",
@@ -1800,34 +1913,36 @@
    ],
    "offers": [
     {
-     "id": 94,
+     "id": 4,
      "company": "კრედო ბანკი",
      "term_months": 48,
      "down_payment_gel": 48540,
      "monthly_gel": 3210
     },
     {
-     "id": 93,
+     "id": 3,
      "company": "თიბისი ლიზინგი",
      "term_months": 36,
      "down_payment_gel": 32360,
      "monthly_gel": 4680
     }
    ],
+   "seller": "demo-tbc-leasing",
+   "seller_code": "demo-tbc-leasing",
    "body_label": "ჯიპი / SUV",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/32/50/b49c9c6080137f90.jpg"
+    "/demo/media/cars/1/2/e472680fe4ac7881.jpg"
    ],
    "photo_credit": "Alexander-93 · CC BY-SA 4.0",
-   "seller": "demo-tbc-leasing",
    "offer_companies": [
     "demo-tbc-leasing",
     "demo-credo"
    ]
   },
   {
-   "id": 49,
+   "id": 1,
    "make": "Mercedes-Benz",
    "model": "S 350",
    "year": 2014,
@@ -1839,8 +1954,8 @@
    "mileage_km": 129276,
    "price_gel": 57900,
    "city": "თბილისი",
-   "updated_at": "2026-10-21T16:03:31.301383+04:00",
-   "photo": "/demo/media/cars/32/49/60b9600b74bab08c.jpg",
+   "updated_at": "2026-12-04T12:00:37.278959+04:00",
+   "photo": "/demo/media/cars/1/1/a7ed2d454290405c.jpg",
    "monthly_from": 1149,
    "companies": [
     "თიბისი ლიზინგი",
@@ -1848,27 +1963,29 @@
    ],
    "offers": [
     {
-     "id": 92,
+     "id": 2,
      "company": "კრედო ბანკი",
      "term_months": 48,
      "down_payment_gel": 17370,
      "monthly_gel": 1149
     },
     {
-     "id": 91,
+     "id": 1,
      "company": "თიბისი ლიზინგი",
      "term_months": 36,
      "down_payment_gel": 11580,
      "monthly_gel": 1675
     }
    ],
+   "seller": "demo-tbc-leasing",
+   "seller_code": "demo-tbc-leasing",
    "body_label": "სედანი",
+   "condition": "",
    "description": "",
    "photos": [
-    "/demo/media/cars/32/49/60b9600b74bab08c.jpg"
+    "/demo/media/cars/1/1/a7ed2d454290405c.jpg"
    ],
    "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
-   "seller": "demo-tbc-leasing",
    "offer_companies": [
     "demo-tbc-leasing",
     "demo-credo"

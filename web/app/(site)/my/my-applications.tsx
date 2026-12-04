@@ -10,13 +10,16 @@ import { dateTime } from "@/lib/leasing";
 
 type MyApp = {
   code: string;
+  /** Empty for a general or company request (no car). */
   car: string;
-  car_id: number;
+  car_id: number | null;
+  kind: "general" | "company" | "car";
+  budget_gel: number | null;
   company: string;
   company_address: string;
   company_phone: string;
-  monthly_gel: number;
-  term_months: number;
+  monthly_gel: number | null;
+  term_months: number | null;
   status: "new" | "arrived" | "signed" | "rejected";
   status_label: string;
   created_at: string;
@@ -100,7 +103,7 @@ export function MyApplications() {
         {apps.length === 0 && <p className="rounded-lg border border-line bg-white p-6 text-muted">ამ ნომრით განაცხადები არ მოიძებნა.</p>}
         {apps.map((a) => <ApplicationCard key={a.code} app={a} />)}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/cars" className="font-semibold text-brand">← მანქანების ნახვა</Link>
+          <Link href="/cars" className="font-semibold text-brand">← ავტომობილების ნახვა</Link>
           <button type="button" onClick={leave} disabled={busy} className="min-h-11 rounded-md px-3 font-semibold text-brand hover:bg-brand-soft">
             გასვლა
           </button>
@@ -156,10 +159,20 @@ function ApplicationCard({ app }: { app: MyApp }) {
     <article className="rounded-lg border border-line bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href={`/cars/${app.car_id}`} className="text-lg font-bold hover:text-brand">{app.car}</Link>
-          <div className="text-muted">{app.company} · {gel(app.monthly_gel)}/თვე · {app.term_months} თვე</div>
+          {app.car_id ? (
+            <Link href={`/cars/${app.car_id}`} className="text-lg font-bold text-ink hover:text-brand">{app.car}</Link>
+          ) : (
+            <b className="text-lg">დაფინანსების მოთხოვნა</b>
+          )}
+          <div className="text-muted">
+            {[
+              app.company,
+              app.monthly_gel != null ? `${gel(app.monthly_gel)}/თვე · ${app.term_months} თვე` : "",
+              app.budget_gel != null && app.monthly_gel == null ? `ბიუჯეტი ${gel(app.budget_gel)}/თვე` : "",
+            ].filter(Boolean).join(" · ")}
+          </div>
         </div>
-        <div className="rounded-lg border-2 border-dashed border-cta bg-sun-soft px-3 py-1.5 text-lg font-bold tracking-[2px]">{app.code}</div>
+        <div className="rounded-[10px] border border-line bg-block px-3 py-1.5 text-lg font-bold tracking-[2px]">{app.code}</div>
       </div>
 
       <ol className="mt-5 grid grid-cols-3 gap-2" aria-label="განაცხადის ეტაპები">

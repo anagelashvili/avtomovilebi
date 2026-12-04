@@ -52,7 +52,7 @@ export default function ImportPage() {
         <div>
           <b>{file ? file.name : "აირჩიეთ დღევანდელი ფაილი (.xlsx)"}</b>
           <div className="text-muted">
-            {busy ? "მოწმდება…" : file ? (result ? "ფაილი ატვირთულია და შემოწმდა" : "") : "ერთი სტრიქონი = ერთი მანქანა. შეცდომის შემთხვევაში ვაჩვენებთ, რომელ სტრიქონშია პრობლემა."}
+            {busy ? "მოწმდება…" : file ? (result ? "ფაილი ატვირთულია და შემოწმდა" : "") : "ერთი სტრიქონი = ერთი ავტომობილი. შეცდომის შემთხვევაში ვაჩვენებთ, რომელ სტრიქონშია პრობლემა."}
           </div>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -89,7 +89,7 @@ export default function ImportPage() {
                 <tr>
                   <th className={th}>სტრიქონი</th>
                   <th className={th}>ID</th>
-                  <th className={th}>მანქანა</th>
+                  <th className={th}>ავტომობილი</th>
                   <th className={th}>შემოწმება</th>
                 </tr>
               </thead>
@@ -118,7 +118,7 @@ export default function ImportPage() {
             <div>
               <b>შემდეგი ნაბიჯი: ფოტოები</b>
               <div className="mt-1">
-                {savable} მანქანა შეინახება{result.counts.error ? `, შეცდომიანი ${result.counts.error} სტრიქონი გამოტოვდება` : ""}. შემდეგ ყოველ ახალ მანქანას ფოტოებს დაამატებთ.
+                {savable} ავტომობილი შეინახება{result.counts.error ? `, შეცდომიანი ${result.counts.error} სტრიქონი გამოტოვდება` : ""}. შემდეგ ყოველ ახალ ავტომობილს ფოტოებს დაამატებთ.
               </div>
             </div>
             <button type="button" disabled={busy || savable === 0} onClick={() => file && send(file, true)} className={btn}>

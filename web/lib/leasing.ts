@@ -4,7 +4,9 @@ export type AppRow = {
   first_name: string;
   last_name: string;
   phone: string;
+  /** The car, or "ზოგადი / კომპანიის განაცხადი" when there is none. */
   car: string;
+  budget_gel: number | null;
   created_at: string;
   status: string;
   status_label: string;
@@ -13,6 +15,9 @@ export type AppRow = {
 
 export type AppDetail = {
   code: string;
+  kind: "general" | "company" | "car";
+  kind_label: string;
+  budget_gel: number | null;
   status: string;
   status_label: string;
   next_statuses: { value: string; label: string }[];
@@ -22,12 +27,13 @@ export type AppDetail = {
   phone: string;
   email: string;
   car: string;
-  car_price_gel: number;
-  car_external_id: string;
-  dealer: string;
-  term_months: number;
-  down_payment_gel: number;
-  monthly_gel: number;
+  // These are null for a general or company request (no car).
+  car_price_gel: number | null;
+  car_external_id: string | null;
+  dealer: string | null;
+  term_months: number | null;
+  down_payment_gel: number | null;
+  monthly_gel: number | null;
   contract_number: string;
   created_at: string;
   opened_at: string | null;

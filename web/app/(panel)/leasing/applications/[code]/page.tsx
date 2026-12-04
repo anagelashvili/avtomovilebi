@@ -42,17 +42,23 @@ export default function ApplicationPage() {
   if (error) return <ErrorNote>{error}</ErrorNote>;
   if (!app) return <p className="text-muted">იტვირთება…</p>;
 
-  const rows: [string, string][] = [
-    ["სახელი, გვარი", `${app.first_name} ${app.last_name}`],
+  const rows = ([
+    ["სახელი, გვარი", `${app.first_name} ${app.last_name}`.trim()],
+    // Only older applications have it: the forms no longer ask for it.
     ["პირადი ნომერი", app.personal_id],
     ["ტელეფონი", app.phone],
-    ["ელ-ფოსტა", app.email || "—"],
-    ["მანქანა", app.car],
-    ["დილერი · ID", `${app.dealer} · ${app.car_external_id}`],
-    ["ფასი", gel(app.car_price_gel)],
-    ["შეთავაზება", `${gel(app.monthly_gel)}/თვე · ${app.term_months} თვე · შენატანი ${gel(app.down_payment_gel)}`],
+    ["ელ-ფოსტა", app.email],
+    ["განაცხადის ტიპი", app.kind_label],
+    ["სასურველი ბიუჯეტი", app.budget_gel != null ? `${gel(app.budget_gel)}/თვე` : ""],
+    ["ავტომობილი", app.car_price_gel != null ? app.car : ""],
+    ["დილერი · ID", app.dealer ? `${app.dealer} · ${app.car_external_id}` : ""],
+    ["ფასი", app.car_price_gel != null ? gel(app.car_price_gel) : ""],
+    [
+      "შეთავაზება",
+      app.monthly_gel != null ? `${gel(app.monthly_gel)}/თვე · ${app.term_months} თვე · შენატანი ${gel(app.down_payment_gel ?? 0)}` : "",
+    ],
     ["განაცხადი გაიგზავნა", dateTime(app.created_at)],
-  ];
+  ] as [string, string][]).filter(([, v]) => v);
   const canSign = app.next_statuses.some((s) => s.value === "signed");
   const canReject = app.next_statuses.some((s) => s.value === "rejected");
 

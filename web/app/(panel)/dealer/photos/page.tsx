@@ -32,7 +32,7 @@ export default function PhotosPage() {
     setError("");
     try {
       for (const car of withPhotos) await api(`dealer/cars/${car.id}/publish/`, { method: "POST" });
-      setDone(`გამოქვეყნდა ${withPhotos.length} მანქანა.`);
+      setDone(`გამოქვეყნდა ${withPhotos.length} ავტომობილი.`);
       setCars((cs) => cs!.filter((c) => c.photos.length === 0));
     } catch (e) {
       setError((e as Error).message);
@@ -45,21 +45,21 @@ export default function PhotosPage() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-3xl font-bold">ფოტოების დამატება</h1>
-        <p className="mt-1 text-muted">ფოტოებს ყველა მანქანას ცალ-ცალკე ამატებთ. პირველი ფოტო მთავარი იქნება.</p>
+        <p className="mt-1 text-muted">ფოტოებს ყველა ავტომობილს ცალ-ცალკე ამატებთ. პირველი ფოტო მთავარი იქნება.</p>
       </div>
 
       {done && <p role="status" className="font-semibold text-ok">{done}</p>}
 
       {cars.length === 0 ? (
         <div className={`${card} p-8 text-center`}>
-          <b>დრაფტად დარჩენილი მანქანები არ არის.</b>
-          <div className="mt-3"><Link href="/dealer/cars" className={btn2}>ჩემი მანქანები</Link></div>
+          <b>დრაფტად დარჩენილი ავტომობილები არ არის.</b>
+          <div className="mt-3"><Link href="/dealer/cars" className={btn2}>ჩემი ავტომობილები</Link></div>
         </div>
       ) : (
         <>
           <div className={`${card} p-[18px]`}>
             <div className="mb-2 flex justify-between">
-              <b>ფოტო დაემატა {withPhotos.length} მანქანას {cars.length}-დან</b>
+              <b>ფოტო დაემატა {withPhotos.length} ავტომობილს {cars.length}-დან</b>
               <span className="text-muted">{withPhotos.length}/{cars.length}</span>
             </div>
             <div className="h-2.5 rounded-full bg-photo" role="progressbar" aria-valuemin={0} aria-valuemax={cars.length} aria-valuenow={withPhotos.length}>
@@ -85,11 +85,11 @@ export default function PhotosPage() {
           <ErrorNote>{error}</ErrorNote>
           <div className="flex flex-wrap gap-2.5">
             <button type="button" onClick={publishAll} disabled={busy || withPhotos.length === 0} className={btn}>
-              გამოქვეყნება ფოტოიანი მანქანების ({withPhotos.length})
+              გამოქვეყნება ფოტოიანი ავტომობილების ({withPhotos.length})
             </button>
             <Link href="/dealer/cars" className={btn2}>მოგვიანებით</Link>
           </div>
-          <p className="text-[13px] text-muted">ფოტოს გარეშე მანქანა დრაფტად რჩება და საიტზე არ ჩანს.</p>
+          <p className="text-[13px] text-muted">ფოტოს გარეშე ავტომობილი დრაფტად რჩება და საიტზე არ ჩანს.</p>
         </>
       )}
     </div>

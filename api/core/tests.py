@@ -295,46 +295,78 @@ class PublicApiTests(TestCase):
         self.assertEqual(self.client.get(f"/api/public/cars/{self.draft.id}/").status_code, 404)
 
     def application(self, **kw):
-        data = dict(
-            car=self.ix3.id, offer=self.offer_a.id, first_name="ნინო", last_name="ბერიძე",
-            personal_id="01001012345", phone="+995 555 12 34 56", email="nino@example.com", consent=True,
-        )
+        data = dict(kind="car", car=self.ix3.id, full_name="ნინო ბერიძე", phone="+995 555 12 34 56", budget=3000, consent=True)
         data.update(kw)
         return self.client.post("/api/public/applications/", data, format="json")
 
-    def test_application_is_created_and_notified(self):
-        from django.core import mail
-        with self.captureOnCommitCallbacks(execute=True):
+    def test_car_application_goes_to_the_car_and_is_notified(self):
+        with self.assertLogs("core.notify") as logs, self.captureOnCommitCallbacks(execute=True):
             r = self.application()
         self.assertEqual(r.status_code, 201, r.content)
-        app = Application.objects.get(code=r.json()["code"])
-        self.assertEqual((app.phone, app.leasing_company), ("555123456", self.a))
-        self.assertEqual(len(mail.outbox), 1)
-        self.assertIn(app.code, mail.outbox[0].body)
-        self.assertNotIn("personal_id", r.json())
+        app = Application.objects.get(code=r.json()["codes"][0])
+        # ix3 is sold by a plain dealer, so it goes with its cheapest offer (company B).
+        self.assertEqual((app.kind, app.car, app.leasing_company, app.offer.monthly_gel), ("car", self.ix3, self.b, 2900))
+        self.assertEqual((app.first_name, app.last_name, app.phone, app.budget_gel), ("ნინო", "ბერიძე", "555123456", 3000))
+        self.assertEqual(app.personal_id, "")
+        self.assertIn(app.code, logs.output[0])
+
+    def test_car_of_a_leasing_company_goes_to_that_company(self):
+        own = make_car(self.a, external_id="5", status=Car.Status.ACTIVE)
+        LeaseOffer.objects.create(car=own, leasing_company=self.b, term_months=48, down_payment_gel=0, monthly_gel=900)
+        LeaseOffer.objects.create(car=own, leasing_company=self.a, term_months=36, down_payment_gel=0, monthly_gel=1200)
+        r = self.application(car=own.id)
+        self.assertEqual(Application.objects.get(code=r.json()["codes"][0]).leasing_company, self.a)
+
+    def test_company_and_general_applications(self):
+        r = self.application(kind="company", car=None, company="a")
+        self.assertEqual(r.status_code, 201, r.content)
+        app = Application.objects.get(code=r.json()["codes"][0])
+        self.assertEqual((app.kind, app.car, app.offer, app.leasing_company), ("company", None, None, self.a))
+        # General: only partners with an offer within the budget (B has 2 900 ₾)...
+        r = self.application(kind="general", car=None, phone="555000001", budget=3000)
+        self.assertEqual(r.json()["companies"], ["კომპანია B"])
+        # ...and every partner when nothing fits.
+        r = self.application(kind="general", car=None, phone="555000002", budget=100)
+        self.assertCountEqual(r.json()["companies"], ["კომპანია A", "კომპანია B"])
 
     def test_application_validation(self):
-        self.assertEqual(self.application(personal_id="123").status_code, 400)
         self.assertEqual(self.application(phone="032 2 00 00 00").status_code, 400)
         self.assertEqual(self.application(consent=False).status_code, 400)
-        other_offer = LeaseOffer.objects.get(car=self.vette)
-        self.assertEqual(self.application(offer=other_offer.id).status_code, 400)
+        self.assertEqual(self.application(budget=None).status_code, 400)
+        self.assertEqual(self.application(full_name=" ").status_code, 400)
+        cache.clear()  # past the hourly limit otherwise
         self.assertEqual(self.application(car=self.draft.id).status_code, 400)
+        self.assertEqual(self.application(kind="company", company="nope").status_code, 400)
         self.assertFalse(Application.objects.exists())
+
+    def test_repeated_application_is_refused(self):
+        self.assertEqual(self.application().status_code, 201)
+        r = self.application(phone="555 12 34 56")  # same number, written differently
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(self.application(car=self.vette.id).status_code, 201)  # another car is fine
+        Application.objects.filter(car=self.ix3).update(status=Application.Status.REJECTED)
+        self.assertEqual(self.application().status_code, 201)  # the first one is closed
+
+    def test_sold_car_leaves_the_site(self):
+        self.ix3.status = Car.Status.SOLD
+        self.ix3.save()
+        self.assertEqual(self.ids(), [self.vette.id])
+        self.assertEqual(self.application().status_code, 400)
 
     def test_honeypot_and_rate_limit(self):
         self.assertEqual(self.application(website="http://spam").status_code, 400)
         cache.clear()
-        codes = [self.application().status_code for _ in range(6)]
+        codes = [self.application(phone=f"55500000{i}").status_code for i in range(6)]
         self.assertEqual(codes, [201] * 5 + [429])
 
     @override_settings(INTERNAL_API_TOKEN="secret")
     def test_rate_limit_is_per_forwarded_visitor_ip(self):
+        n = iter(range(100))
+
         def post(ip, token="secret"):
             return self.client.post(
                 "/api/public/applications/",
-                dict(car=self.ix3.id, offer=self.offer_a.id, first_name="ა", last_name="ბ",
-                     personal_id="01001012345", phone="555123456", consent=True),
+                dict(kind="car", car=self.ix3.id, full_name="ა ბ", phone=f"5550000{next(n):02d}", budget=3000, consent=True),
                 format="json", HTTP_X_INTERNAL_TOKEN=token, HTTP_X_CLIENT_IP=ip,
             ).status_code
         self.assertEqual([post("1.1.1.1") for _ in range(6)][-1], 429)

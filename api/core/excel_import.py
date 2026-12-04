@@ -180,7 +180,7 @@ def read_rows(file):
             continue
         count += 1
         if count > settings.EXCEL_MAX_ROWS:
-            raise ImportFileError(f"ერთ ფაილში მაქსიმუმ {settings.EXCEL_MAX_ROWS} მანქანაა დასაშვები.")
+            raise ImportFileError(f"ერთ ფაილში მაქსიმუმ {settings.EXCEL_MAX_ROWS} ავტომობილია დასაშვები.")
         yield n, {f: (row[i] if i < len(row) else None) for f, i in index.items()}
 
 
@@ -222,7 +222,7 @@ def template_workbook():
     """The .xlsx template dealers fill in, with dropdowns for fixed values."""
     wb = Workbook()
     ws = wb.active
-    ws.title = "მანქანები"
+    ws.title = "ავტომობილები"
     headers = list(COLUMNS)
     ws.append(headers)
     for cell in ws[1]:

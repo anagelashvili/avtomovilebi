@@ -103,13 +103,15 @@ class MyApplications(APIView):
         return Response([
             {
                 "code": a.code,
-                "car": str(a.car),
+                "car": str(a.car) if a.car_id else "",
                 "car_id": a.car_id,
+                "kind": a.kind,
+                "budget_gel": a.budget_gel,
                 "company": a.leasing_company.name,
                 "company_address": a.leasing_company.address,
                 "company_phone": a.leasing_company.phone,
-                "monthly_gel": a.offer.monthly_gel,
-                "term_months": a.offer.term_months,
+                "monthly_gel": a.offer.monthly_gel if a.offer_id else None,
+                "term_months": a.offer.term_months if a.offer_id else None,
                 "status": a.status,
                 "status_label": a.get_status_display(),
                 "created_at": a.created_at,

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Logo } from "./logo";
+import { MenuDrawer } from "./menu-drawer";
 
 const NAV = [
-  { href: "/cars", label: "მანქანები" },
+  { href: "/cars", label: "ავტომობილები" },
   { href: "/companies", label: "ლიზინგ კომპანიები" },
   { href: "/#how", label: "როგორ მუშაობს" },
-  // In the footer too; shown here only where the header has room.
-  { href: "/dealers", label: "დილერებისთვის", wide: true },
+  { href: "/dealers", label: "დილერებისთვის" },
 ];
 
 function LockIcon() {
@@ -18,40 +18,40 @@ function LockIcon() {
   );
 }
 
+/** Logo | menu | my applications | partner login | ☰. On phones the menu
+ * wraps onto its own lines under the logo row, so nothing is cut off. */
 export function SiteHeader() {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-8 px-4 py-2 sm:px-8 lg:h-[72px] lg:flex-nowrap lg:py-0">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-8 px-4 py-2 sm:px-8 lg:h-[72px] lg:flex-nowrap lg:py-0">
         <Link href="/" className="flex min-h-11 items-center" aria-label="მთავარი გვერდი">
-          <Logo size={23} />
+          <Logo size={22} />
         </Link>
-        {/* Phones: one scrollable line under the logo row. Desktop: next to the logo. */}
-        <nav
-          aria-label="მთავარი მენიუ"
-          className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 [scrollbar-width:none] lg:order-none lg:mx-0 lg:w-auto lg:px-0"
-        >
-          <ul className="flex gap-x-7 whitespace-nowrap text-[15px] font-semibold">
+        <nav aria-label="მთავარი მენიუ" className="order-last w-full pb-1 lg:order-none lg:w-auto lg:pb-0">
+          <ul className="flex flex-wrap gap-x-5 font-medium max-lg:text-[14.5px] lg:flex-nowrap lg:gap-x-7">
             {NAV.map((item) => (
-              <li key={item.href} className={"wide" in item ? "lg:max-xl:hidden" : undefined}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-brand">
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-10 items-center whitespace-nowrap text-ink hover:text-brand lg:min-h-11">
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-4 whitespace-nowrap">
+        <div className="ml-auto flex items-center gap-2 whitespace-nowrap sm:gap-5">
           <Link
             href="/my"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border-[1.5px] border-field px-3.5 text-[15px] font-semibold hover:border-brand hover:text-brand"
+            aria-label="ჩემი განაცხადები"
+            className="inline-flex min-h-11 items-center gap-2 font-medium text-ink hover:text-brand max-sm:size-11 max-sm:justify-center max-sm:rounded-[10px] max-sm:border max-sm:border-line"
           >
             <LockIcon />
-            <span className="max-sm:sr-only">ჩემი განაცხადები</span>
+            <span className="max-sm:hidden">ჩემი განაცხადები</span>
           </Link>
-          <Link href="/login" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-muted hover:text-brand">
+          <Link href="/login" className="inline-flex min-h-11 items-center px-1 font-medium text-muted hover:text-brand">
             <span className="max-sm:hidden">პარტნიორის შესვლა</span>
             <span className="sm:hidden">შესვლა</span>
           </Link>
+          <MenuDrawer />
         </div>
       </div>
     </header>

@@ -9,12 +9,12 @@ const georgian = Noto_Sans_Georgian({
   weight: ["400", "600", "700", "800"],
 });
 
-const description = "მანქანები ლიზინგით — შეადარე ლიზინგ კომპანიების შეთავაზებები ერთ ადგილას.";
+const description = "ავტომობილები ლიზინგით — შეადარე ლიზინგ კომპანიების შეთავაზებები ერთ ადგილას.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "avtomobilebi.ge · მანქანები ლიზინგით",
+    default: "avtomobilebi.ge · ავტომობილები ლიზინგით",
     template: "%s · avtomobilebi.ge",
   },
   description,

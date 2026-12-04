@@ -1,176 +1,96 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BudgetPicker } from "@/components/budget-picker";
 import { CarGrid } from "@/components/car-cards";
-import { CompanyAvatar } from "@/components/company-card";
-import { getCars, getCompanies, getFilters, type CarCard } from "@/lib/api";
-import { gel } from "@/lib/format";
+import { CompanyCard } from "@/components/company-card";
+import { LeadForm, StickyApply } from "@/components/lead-form";
+import { SearchBar } from "@/components/search-bar";
+import { getCars, getCompanies } from "@/lib/api";
 
-/** The budget the home page opens with (₾ a month). */
-const BUDGET = 800;
-const QUICK_BUDGETS = [500, 800, 1200, 2000];
-
-const TRUST = [
-  { title: "უფასოა მყიდველისთვის", text: "საკომისიოს კომპანია იხდის, არა თქვენ." },
-  { title: "მონაცემები დაცულია", text: "კომპანია თქვენს მონაცემებს ხედავს მხოლოდ თქვენი კოდით." },
-  { title: "ერთი განაცხადი — ერთ წუთში", text: "არც რეგისტრაცია, არც ზარების ლოდინი." },
-];
 const STEPS = [
-  { title: "აირჩიეთ მანქანა", text: "შეადარეთ კომპანიების შეთავაზებები: თვიური, შენატანი, ვადა." },
-  { title: "გაგზავნეთ განაცხადი", text: "ერთ წუთში. მიიღებთ პირად კოდს SMS-ით და მეილზე." },
-  { title: "მიდით კომპანიაში", text: "კოდს უჩვენებთ — მხოლოდ მაშინ ხედავს კომპანია თქვენს მონაცემებს." },
+  { title: "აირჩიეთ ავტომობილი", text: "შეადარეთ ფასი, თვიური გადასახადი და ლიზინგის პირობები." },
+  { title: "გააგზავნეთ განაცხადი", text: "საკმარისია სახელი, მობილური და სასურველი ბიუჯეტი." },
+  { title: "მიიღეთ კოდი", text: "კომპანიაში მისვლისას დაასახელეთ კოდი — მხოლოდ მაშინ ხედავს კომპანია თქვენს მონაცემებს." },
 ];
+
+const h2 = "text-[22px] font-bold sm:text-[26px]";
 
 export default async function Home() {
-  const [{ results: fits }, { results: priciest }, filters, companies] = await Promise.all([
-    getCars(`monthly_max=${BUDGET}&sort=monthly`),
-    getCars(`monthly_max=${BUDGET}&sort=price_desc`),
-    getFilters(),
-    getCompanies(),
-  ]);
-  const leasing = companies.filter((c) => c.is_leasing);
-  // The hero shows the priciest car that still fits the opening budget.
-  const featured = priciest.find((c) => c.photo);
+  const [{ results: cars }, companies] = await Promise.all([getCars("sort=monthly"), getCompanies()]);
+  const partners = companies.filter((c) => c.is_leasing).slice(0, 5);
 
   return (
     <>
-      <section className="bg-[linear-gradient(180deg,#fff_0%,var(--color-page)_100%)]">
-        <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-4 pb-14 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-[72px] lg:pt-16">
+      <section className="bg-block">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-[72px]">
           <div>
-            <span className="inline-block rounded-full bg-brand-soft px-3.5 py-1 text-[13.5px] font-bold text-brand">
-              {leasing.length} ლიზინგ კომპანია · {filters.monthly.length} მანქანა
-            </span>
-            <h1 className="mt-4 text-[34px] font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
-              რამდენის გადახდა <br className="max-sm:hidden" />შეგიძლიათ <span className="text-brand">თვეში?</span>
+            <h1 className="text-[31px] font-bold leading-tight sm:text-[46px]">
+              შენი ავტომობილი,
+              <br />
+              შენი ბიუჯეტი
             </h1>
-            <p className="mb-7 mt-4 max-w-[520px] text-lg text-muted">
-              აირჩიეთ ბიუჯეტი — ვაჩვენებთ მანქანებს, რომლებიც მასში ეტევა, და ყველა კომპანიის შეთავაზებას გვერდიგვერდ.
-            </p>
-            <BudgetPicker monthly={filters.monthly} initial={BUDGET} />
+            <p className="mb-6 mt-3 text-[17px] text-muted sm:mb-8 sm:mt-4 sm:text-xl">ხელმისაწვდომი ავტომობილები და ლიზინგი</p>
+            <Link
+              href="/cars"
+              className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-brand px-7 font-semibold text-white hover:bg-brand-dark hover:text-white max-sm:w-full max-sm:border max-sm:border-brand max-sm:bg-white max-sm:text-brand"
+            >
+              ავტომობილების ნახვა
+            </Link>
           </div>
-          {featured && <FeaturedCar car={featured} />}
+          <LeadForm target={{ kind: "general" }} intro="შეავსეთ სამი ველი — განაცხადი შესაბამის პარტნიორ კომპანიებს გადაეცემა." />
         </div>
-        <ul className="mx-auto grid max-w-[1280px] gap-5 px-4 pb-4 sm:px-8 md:grid-cols-3">
-          {TRUST.map((t) => (
-            <li key={t.title} className="flex gap-3">
-              <Check />
-              <div>
-                <b>{t.title}</b>
-                <div className="text-sm text-muted">{t.text}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        {leasing.length > 0 && (
-          <section aria-labelledby="partners" className="pt-14">
-            <h2 id="partners" className="mb-4 text-center text-[13px] font-bold text-muted">შეთავაზებები ამ კომპანიებისგან</h2>
-            <ul className="flex flex-wrap justify-center gap-2.5">
-              {leasing.map((c) => (
-                <li key={c.code}>
-                  <Link
-                    href={`/companies/${c.code}`}
-                    className="flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-4 font-bold text-[#41566a] transition hover:border-brand hover:text-brand"
-                  >
-                    <CompanyAvatar company={c} size={32} />
-                    {c.name}
-                  </Link>
-                </li>
+      <div className="mx-auto max-w-[1200px] px-4 pb-24 sm:px-8 lg:pb-16">
+        {partners.length > 0 && (
+          <section aria-labelledby="partners" className="pt-10 lg:pt-16">
+            <div className="mb-5 flex items-baseline justify-between gap-3">
+              <h2 id="partners" className={h2}>პარტნიორი კომპანიები</h2>
+              <Link href="/companies" className="whitespace-nowrap font-semibold">ყველა კომპანია</Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+              {partners.map((c, i) => (
+                // Phones: three; the rest are one tap away.
+                <div key={c.code} className={i >= 3 ? "max-sm:hidden" : undefined}>
+                  <CompanyCard company={c} />
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 
-        <section aria-labelledby="fits" className="pt-16">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="fits" className="text-[28px] font-extrabold tracking-tight sm:text-3xl">თქვენს ბიუჯეტში</h2>
-              <p className="mt-1 text-muted">ყოველთვიური გადასახადი {gel(BUDGET)}-მდე · ყველაზე იაფიდან</p>
-            </div>
-            <Link href="/cars" className="font-bold text-brand">ყველა მანქანა →</Link>
+        <section aria-labelledby="available" className="pt-10 lg:pt-16">
+          <h2 id="available" className={`${h2} mb-5`}>ხელმისაწვდომი ავტომობილები</h2>
+          <SearchBar className="mx-auto mb-6 max-w-[760px] lg:mb-7" />
+          <CarGrid cars={cars.slice(0, 3)} />
+          <div className="mt-6 text-center lg:mt-7">
+            <Link
+              href="/cars"
+              className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-brand bg-white px-6 font-semibold max-sm:w-full"
+            >
+              ყველა ავტომობილი
+            </Link>
           </div>
-          <nav aria-label="ბიუჯეტი" className="mb-5 flex flex-wrap gap-2">
-            {QUICK_BUDGETS.map((b) => (
-              <Link
-                key={b}
-                href={`/cars?monthly_max=${b}&sort=monthly`}
-                className={`inline-flex min-h-10 items-center rounded-full border-[1.5px] px-4 text-sm font-semibold ${
-                  b === BUDGET ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-brand hover:text-brand"
-                }`}
-              >
-                {gel(b)}-მდე
-              </Link>
-            ))}
-          </nav>
-          {fits.length ? <CarGrid cars={fits.slice(0, 4)} /> : <p className="text-muted">ამ ბიუჯეტით მანქანა ჯერ არ არის.</p>}
         </section>
 
-        <section id="how" aria-labelledby="how-title" className="scroll-mt-4 py-[72px]">
-          <div className="grid items-center gap-10 rounded-3xl bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
-            <div>
-              <h2 id="how-title" className="text-[28px] font-extrabold sm:text-3xl">როგორ მუშაობს</h2>
-              <p className="mb-6 mt-3 text-footer-text">
-                თქვენი პირადი ნომერი და ტელეფონი დაშიფრულია. კომპანია მათ ვერ ნახავს, სანამ თავად არ მიუტანთ კოდს.
-              </p>
-              <div className="inline-flex items-center gap-3 rounded-2xl bg-[#163a55] px-5 py-3.5">
-                <span className="text-[13px] text-footer-text">თქვენი კოდი</span>
-                <b className="text-[26px] tracking-[.12em] text-[#ffb27d]">GL-48213</b>
-              </div>
-            </div>
-            <ol className="grid gap-4 md:grid-cols-3">
+        <section id="how" aria-labelledby="how-title" className="scroll-mt-4 pt-10 lg:pt-16">
+          <div className="rounded-2xl bg-block p-5 sm:p-10">
+            <h2 id="how-title" className={`${h2} mb-5 sm:mb-6`}>როგორ მუშაობს</h2>
+            <ol className="grid gap-5 md:grid-cols-3 md:gap-8">
               {STEPS.map((s, i) => (
-                <li key={s.title} className="rounded-[18px] bg-[#163a55] p-5">
-                  <span className="inline-flex size-9 items-center justify-center rounded-full bg-cta font-extrabold text-ink">{i + 1}</span>
-                  <b className="mb-1.5 mt-3.5 block text-[17px]">{s.title}</b>
-                  <span className="text-[14.5px] text-footer-text">{s.text}</span>
+                <li key={s.title} className="flex gap-3.5">
+                  <span className="inline-flex size-9 flex-none items-center justify-center rounded-full border border-line bg-white font-bold text-brand">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <b className="block">{s.title}</b>
+                    <span className="text-[14.5px] text-muted">{s.text}</span>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
       </div>
+      <StickyApply />
     </>
-  );
-}
-
-function Check() {
-  return (
-    <span aria-hidden="true" className="inline-flex size-[30px] flex-none items-center justify-center rounded-full bg-ok-soft text-ok">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 12.5l5 5L20 6.5" />
-      </svg>
-    </span>
-  );
-}
-
-function FeaturedCar({ car }: { car: CarCard }) {
-  const best = car.offers[0];
-  return (
-    <Link href={`/cars/${car.id}`} className="group relative block max-lg:mx-auto max-lg:w-full max-lg:max-w-[620px]">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-photo shadow-[0_30px_60px_rgba(15,42,61,.18)]">
-        <Image
-          src={car.photo!}
-          alt=""
-          fill
-          priority
-          quality={90}
-          sizes="(max-width: 1024px) 100vw, 620px"
-          className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="absolute bottom-6 left-4 min-w-[260px] rounded-[18px] bg-white px-5 py-4 shadow-[0_16px_40px_rgba(15,42,61,.18)] lg:-left-9 lg:bottom-9">
-        <div className="font-bold">{car.make} {car.model} {car.year}</div>
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-[30px] font-extrabold tracking-tight text-brand">{gel(car.monthly_from)}</span>
-          <span className="text-muted">/ თვეში</span>
-        </div>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-ok-soft px-2.5 py-0.5 text-[12.5px] font-bold text-ok">✓ ბიუჯეტში ეტევა</span>
-          {best && <span className="text-[13px] text-muted">{best.company} · {best.term_months} თვე</span>}
-        </div>
-      </div>
-    </Link>
   );
 }

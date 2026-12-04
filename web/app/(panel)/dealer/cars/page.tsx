@@ -19,18 +19,18 @@ export default function MyCarsPage() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <h1 className="text-3xl font-bold">ჩემი მანქანები</h1>
+        <h1 className="text-3xl font-bold">ჩემი ავტომობილები</h1>
         <div className="flex flex-wrap gap-2.5">
           <Link href="/dealer/import" className={btn2}>Excel-ის ატვირთვა</Link>
-          <Link href="/dealer/cars/new" className={btn}>მანქანის დამატება</Link>
+          <Link href="/dealer/cars/new" className={btn}>ავტომობილის დამატება</Link>
         </div>
       </div>
       <ErrorNote>{error}</ErrorNote>
       {cars === null && !error && <p className="text-muted">იტვირთება…</p>}
       {cars?.length === 0 && (
         <div className={`${card} p-8 text-center`}>
-          <b>ჯერ მანქანები არ გაქვთ.</b>
-          <p className="mt-1 text-muted">ატვირთეთ Excel ან დაამატეთ მანქანა ხელით.</p>
+          <b>ჯერ ავტომობილები არ გაქვთ.</b>
+          <p className="mt-1 text-muted">ატვირთეთ Excel ან დაამატეთ ავტომობილი ხელით.</p>
         </div>
       )}
       {!!cars?.length && (
@@ -40,7 +40,7 @@ export default function MyCarsPage() {
               <tr>
                 <th className={th}><span className="sr-only">ფოტო</span></th>
                 <th className={th}>ID</th>
-                <th className={th}>მანქანა</th>
+                <th className={th}>ავტომობილი</th>
                 <th className={th}>ფასი</th>
                 <th className={th}>ფოტო</th>
                 <th className={th}>სტატუსი</th>

@@ -4,83 +4,124 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CarGrid } from "@/components/car-cards";
 import { CompanyAvatar, cars as carsLabel } from "@/components/company-card";
+import { LeadForm, StickyApply } from "@/components/lead-form";
+import { SearchBar } from "@/components/search-bar";
+import { ShareLink } from "@/components/share-link";
 import { getCars, getCompany } from "@/lib/api";
+import { gel } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/companies/[code]">): Promise<Metadata> {
   const company = await getCompany((await params).code);
   return company
-    ? { title: company.name, description: `${company.name} — მანქანები და ლიზინგის შეთავაზებები.` }
+    ? { title: company.name, description: `${company.name} — ავტომობილები და ლიზინგის შეთავაზებები.` }
     : { title: "კომპანია ვერ მოიძებნა" };
 }
 
-export default function CompanyPage({ params }: PageProps<"/companies/[code]">) {
+export default function CompanyPage({ params, searchParams }: PageProps<"/companies/[code]">) {
   return (
-    <div className="mx-auto max-w-[1240px] px-6 pb-14 pt-6">
-      <Suspense fallback={<div aria-busy="true" className="h-[400px] animate-pulse rounded-lg bg-white" />}>
-        <CompanyView params={params} />
+    <div className="mx-auto max-w-[1200px] px-4 pb-28 pt-6 sm:px-8 sm:pt-8 lg:pb-16">
+      <Suspense fallback={<div aria-busy="true" className="h-[400px] animate-pulse rounded-[14px] bg-block" />}>
+        <CompanyView params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-// Contact fields still hold "[…]" placeholders until the companies send theirs.
-const known = (v: string) => v && !v.startsWith("[");
+const num = (v: unknown) => (typeof v === "string" && /^\d+$/.test(v) ? v : "");
 
-async function CompanyView({ params }: { params: Promise<{ code: string }> }) {
+/** The company's "digital showroom": who they are, their prices and terms,
+ * a financing request, then their cars. Its address is a permanent link. */
+async function CompanyView({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ code: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { code } = await params;
+  const sp = await searchParams;
   const company = await getCompany(code);
   if (!company) notFound();
-  const { results, count } = await getCars(`seller=${code}&sort=new`);
+  const price = num(sp.price_max);
+  const monthly = num(sp.monthly_max);
+  const query = new URLSearchParams({ seller: code, sort: "monthly" });
+  if (price) query.set("price_max", price);
+  if (monthly) query.set("monthly_max", monthly);
+  const { results, count } = await getCars(query.toString());
 
-  const facts = [
-    company.cars_count ? carsLabel(company.cars_count) : "",
-    company.offers_count ? `${company.offers_count} ლიზინგის შეთავაზება` : "",
-    known(company.address) ? company.address : "",
-    known(company.phone) ? company.phone : "",
-  ].filter(Boolean);
+  const facts: [string, string][] = [
+    ["აქტიური ავტომობილები", company.cars_count ? carsLabel(company.cars_count) : "—"],
+    [
+      "ფასები",
+      company.price_min != null
+        ? company.price_min === company.price_max
+          ? gel(company.price_min)
+          : `${gel(company.price_min)} – ${gel(company.price_max ?? company.price_min)}`
+        : "—",
+    ],
+    ["თვიური გადასახადი", company.monthly_min != null ? `${gel(company.monthly_min)}-დან` : "—"],
+  ];
 
   return (
     <>
-      <nav aria-label="breadcrumb" className="mb-3 text-muted">
-        <Link href="/" className="hover:text-brand">მთავარი</Link> /{" "}
-        <Link href="/companies" className="hover:text-brand">ლიზინგ კომპანიები</Link> / {company.name}
+      <nav aria-label="breadcrumb" className="mb-4 text-sm text-muted">
+        <Link href="/" className="text-muted hover:text-brand">მთავარი</Link> /{" "}
+        <Link href="/companies" className="text-muted hover:text-brand">ლიზინგ კომპანიები</Link> / {company.name}
       </nav>
 
-      <section className="mb-6 flex flex-wrap items-center gap-5 rounded-lg border border-line bg-white p-6">
-        <CompanyAvatar company={company} size={72} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <h1 className="text-[28px] font-bold leading-tight">{company.name}</h1>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted">
-            {facts.map((f) => <span key={f}>{f}</span>)}
-          </div>
-          <div className="mt-1 flex flex-wrap gap-1.5">
-            {company.is_leasing && <span className="rounded bg-sun-soft px-2 py-0.5 text-xs font-bold text-sun-ink">ლიზინგი</span>}
-            {company.is_dealer && <span className="rounded bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-dark">მანქანების გაყიდვა</span>}
+      <section className="rounded-[14px] border border-line bg-white p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-5">
+          <CompanyAvatar company={company} size={76} />
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[28px] font-bold leading-tight">{company.name}</h1>
+            {company.description && <p className="mt-1.5 max-w-[680px] text-muted">{company.description}</p>}
           </div>
         </div>
-        {company.offers_count > 0 && (
-          <Link
-            href={`/cars?company=${company.code}`}
-            className="inline-flex min-h-11 items-center rounded-md border-[1.5px] border-brand px-[18px] font-semibold text-brand hover:bg-brand-soft"
-          >
-            ყველა მანქანა მისი ლიზინგით →
-          </Link>
+        <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+          {facts.map(([k, v]) => (
+            <div key={k} className="rounded-[10px] bg-block px-4 py-3">
+              <dt className="text-[13.5px] text-muted">{k}</dt>
+              <dd className="font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {company.financing_terms && (
+          <div className="mt-6">
+            <h2 className="mb-1.5 font-bold">დაფინანსების ძირითადი პირობები</h2>
+            <p className="whitespace-pre-line">{company.financing_terms}</p>
+          </div>
+        )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#apply" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-brand px-6 font-semibold text-white hover:bg-brand-dark hover:text-white max-sm:w-full">
+            დაფინანსების მოთხოვნა
+          </a>
+          <ShareLink path={`/companies/${company.code}`} title={company.name} />
+        </div>
+      </section>
+
+      <section aria-labelledby="cars" className="pt-10">
+        <h2 id="cars" className="mb-5 text-[22px] font-bold sm:text-[26px]">{company.name}-ის ავტომობილები</h2>
+        <SearchBar action={`/companies/${company.code}`} price={price} monthly={monthly} className="mb-6 max-w-[760px]" />
+        {results.length ? (
+          <>
+            <CarGrid cars={results} more />
+            {count > results.length && (
+              <p className="mt-6 text-center">
+                <Link href={`/cars?seller=${company.code}`} className="font-semibold">ყველა {count} ავტომობილის ნახვა →</Link>
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="rounded-[14px] border border-line bg-white p-6 text-muted">
+            {price || monthly ? "ამ ფილტრით ავტომობილი ვერ მოიძებნა." : "ამ კომპანიას ჯერ ავტომობილები არ აქვს განთავსებული."}
+          </p>
         )}
       </section>
 
-      <h2 className="mb-3 text-xl font-bold">{company.name}-ის მანქანები</h2>
-      {results.length ? (
-        <div className="flex flex-col gap-5">
-          <CarGrid cars={results} />
-          {count > results.length && (
-            <Link href={`/cars?seller=${company.code}`} className="text-center font-semibold text-brand">
-              ყველა {count} მანქანის ნახვა →
-            </Link>
-          )}
-        </div>
-      ) : (
-        <p className="rounded-lg border border-line bg-white p-6 text-muted">ამ კომპანიას ჯერ მანქანები არ აქვს განთავსებული.</p>
-      )}
+      <section aria-label="განაცხადი" className="mx-auto max-w-[560px] pt-12">
+        <LeadForm target={{ kind: "company", company: company.code }} intro={`განაცხადი გაეგზავნება კომპანიას ${company.name}.`} />
+      </section>
+      <StickyApply />
     </>
   );
 }

@@ -37,7 +37,7 @@ export default function InvoicePage() {
             <tr>
               <th className={th}>კოდი</th>
               <th className={th}>ხელშეკრულება №</th>
-              <th className={th}>მანქანა</th>
+              <th className={th}>ავტომობილი</th>
               <th className={th}>გაფორმდა</th>
               <th className={th}>საკომისიო</th>
             </tr>

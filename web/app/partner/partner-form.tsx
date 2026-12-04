@@ -84,7 +84,7 @@ export function PartnerForm() {
       </div>
       <label className={label}>
         შეტყობინება (არასავალდებულო)
-        <textarea name="message" rows={3} className={`${field} py-2`} placeholder="მაგ. რამდენი მანქანა გაქვთ, რომელ ქალაქში ხართ" />
+        <textarea name="message" rows={3} className={`${field} py-2`} placeholder="მაგ. რამდენი ავტომობილი გაქვთ, რომელ ქალაქში ხართ" />
       </label>
       <ErrorNote>{message}</ErrorNote>
       <button disabled={pending} className={submit}>{pending ? "იგზავნება…" : "მოთხოვნის გაგზავნა"}</button>

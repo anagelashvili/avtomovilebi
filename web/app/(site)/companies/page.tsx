@@ -8,14 +8,14 @@ export const metadata: Metadata = { title: "ლიზინგ კომპა�
 export default async function CompaniesPage() {
   const companies = await getCompanies();
   return (
-    <div className="mx-auto max-w-[1240px] px-6 pb-14 pt-6">
-      <nav aria-label="breadcrumb" className="mb-2 text-muted">
-        <Link href="/" className="hover:text-brand">მთავარი</Link> / ლიზინგ კომპანიები
+    <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-6 sm:px-8 sm:pt-8">
+      <nav aria-label="breadcrumb" className="mb-2 text-sm text-muted">
+        <Link href="/" className="text-muted hover:text-brand">მთავარი</Link> / ლიზინგ კომპანიები
       </nav>
-      <h1 className="mb-2 text-[28px] font-bold">ლიზინგ კომპანიები</h1>
-      <p className="mb-6 text-muted">აირჩიეთ კომპანია და ნახეთ მისი მანქანები და შეთავაზებები.</p>
+      <h1 className="text-[28px] font-bold sm:text-[32px]">ლიზინგ კომპანიები</h1>
+      <p className="mb-6 mt-1 text-muted">აირჩიეთ კომპანია და ნახეთ მისი ავტომობილები და შეთავაზებები.</p>
       {companies.length ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3.5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {companies.map((c) => <CompanyCard key={c.code} company={c} />)}
         </div>
       ) : (

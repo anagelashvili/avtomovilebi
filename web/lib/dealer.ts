@@ -15,8 +15,9 @@ export type DealerCar = {
   mileage_km: number;
   price_gel: number;
   city: string;
+  condition: string;
   description: string;
-  status: "draft" | "active" | "archived";
+  status: "draft" | "active" | "sold" | "archived";
   photos: Photo[];
   updated_at: string;
 };
@@ -44,6 +45,7 @@ export const BODIES = [
 export const CAR_STATUS: Record<DealerCar["status"], string> = {
   draft: "დრაფტი",
   active: "აქტიური",
+  sold: "გაყიდული",
   archived: "დაარქივებული",
 };
 

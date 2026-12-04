@@ -13,7 +13,7 @@ export default function EditCarPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api<DealerCar>(`dealer/cars/${id}/`).then(setCar, (e) => setError(e.status === 404 ? "მანქანა ვერ მოიძებნა." : e.message));
+    api<DealerCar>(`dealer/cars/${id}/`).then(setCar, (e) => setError(e.status === 404 ? "ავტომობილი ვერ მოიძებნა." : e.message));
   }, [id]);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;

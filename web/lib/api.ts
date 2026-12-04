@@ -27,6 +27,9 @@ export type CarCard = {
   companies: string[];
   /** Cheapest monthly payment first. */
   offers: Offer[];
+  /** The company that sells the car. */
+  seller: string;
+  seller_code: string;
 };
 
 export type Offer = {
@@ -39,6 +42,8 @@ export type Offer = {
 
 export type CarDetail = CarCard & {
   body_label: string;
+  /** How the car is, in the seller's words (returned cars especially). */
+  condition: string;
   description: string;
   photos: string[];
   /** Author and licence of the main photo, when its licence asks for credit. */
@@ -95,6 +100,11 @@ export type Company = {
   phone: string;
   email: string;
   address: string;
+  description: string;
+  financing_terms: string;
+  price_min: number | null;
+  price_max: number | null;
+  monthly_min: number | null;
 };
 
 export async function getCompanies(): Promise<Company[]> {

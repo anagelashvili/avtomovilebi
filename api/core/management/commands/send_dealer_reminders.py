@@ -25,16 +25,16 @@ class Command(BaseCommand):
         for org in dealers:
             for user in org.users.filter(is_active=True).exclude(email=""):
                 drafts = (
-                    f"\n{org.drafts} მანქანა ჯერ დრაფტადაა — ფოტოს დამატების შემდეგ გამოჩნდება საიტზე: {site}/dealer/photos\n"
+                    f"\n{org.drafts} ავტომობილი ჯერ დრაფტადაა — ფოტოს დამატების შემდეგ გამოჩნდება საიტზე: {site}/dealer/photos\n"
                     if org.drafts else ""
                 )
                 send_mail(
-                    subject="დილა მშვიდობისა! განაახლეთ დღევანდელი მანქანები",
+                    subject="დილა მშვიდობისა! განაახლეთ დღევანდელი ავტომობილები",
                     message=(
                         f"გამარჯობა, {user.first_name or user.username}.\n\n"
-                        f"თქვენს კატალოგში ამჟამად {org.active} აქტიური მანქანაა. აირჩიეთ, როგორ განაახლებთ დღეს:\n\n"
+                        f"თქვენს კატალოგში ამჟამად {org.active} აქტიური ავტომობილია. აირჩიეთ, როგორ განაახლებთ დღეს:\n\n"
                         f"Excel-ის ატვირთვა: {site}/dealer/import\n"
-                        f"მანქანის დამატება ხელით: {site}/dealer/cars/new\n"
+                        f"ავტომობილის დამატება ხელით: {site}/dealer/cars/new\n"
                         f"შაბლონი: {site}/api/dealer/import/template/\n"
                         f"{drafts}"
                     ),

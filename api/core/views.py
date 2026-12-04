@@ -99,6 +99,14 @@ class DealerCarViewSet(viewsets.ModelViewSet):
         car.save(update_fields=["status", "updated_at"])
         return Response(self.get_serializer(car).data)
 
+    @action(detail=True, methods=["post"])
+    def sold(self, request, pk=None):
+        """A sold car leaves the site straight away; it stays in the panel."""
+        car = self.get_object()
+        car.status = Car.Status.SOLD
+        car.save(update_fields=["status", "updated_at"])
+        return Response(self.get_serializer(car).data)
+
     @action(detail=True, methods=["post"], parser_classes=[MultiPartParser, FormParser])
     def photos(self, request, pk=None):
         car = self.get_object()
@@ -107,7 +115,7 @@ class DealerCarViewSet(viewsets.ModelViewSet):
             return Response({"detail": "ფოტო არ არის არჩეული."}, status=status.HTTP_400_BAD_REQUEST)
         if car.photos.count() + len(files) > MAX_PHOTOS_PER_CAR:
             return Response(
-                {"detail": f"ერთ მანქანას მაქსიმუმ {MAX_PHOTOS_PER_CAR} ფოტო შეიძლება ჰქონდეს."},
+                {"detail": f"ერთ ავტომობილს მაქსიმუმ {MAX_PHOTOS_PER_CAR} ფოტო შეიძლება ჰქონდეს."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         serializers = [CarPhotoSerializer(data={"image": f}) for f in files]
@@ -129,7 +137,7 @@ class DealerCarViewSet(viewsets.ModelViewSet):
         photos = {p.id: p for p in car.photos.all()}
         if sorted(ids) != sorted(photos):
             return Response(
-                {"detail": "ids უნდა შეიცავდეს ამ მანქანის ყველა ფოტოს."},
+                {"detail": "ids უნდა შეიცავდეს ამ ავტომობილის ყველა ფოტოს."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         with transaction.atomic():

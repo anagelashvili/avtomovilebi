@@ -5,7 +5,7 @@ import { Select } from "./select";
 
 const SORTS = [
   { value: "new", label: "ახალი" },
-  { value: "monthly", label: "თვიური გადასახდელი" },
+  { value: "monthly", label: "თვიური გადასახადი" },
   { value: "price", label: "ფასი: ზრდადობით" },
   { value: "price_desc", label: "ფასი: კლებადობით" },
 ];

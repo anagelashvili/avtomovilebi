@@ -10,10 +10,10 @@ const SECTIONS = [
     prefix: "/dealer",
     allowed: (me: Me) => !!me.organization?.is_dealer,
     nav: [
-      { href: "/dealer/cars", label: "ჩემი მანქანები" },
+      { href: "/dealer/cars", label: "ჩემი ავტომობილები" },
       { href: "/dealer/import", label: "Excel-ის ატვირთვა" },
       { href: "/dealer/photos", label: "ფოტოები" },
-      { href: "/dealer/cars/new", label: "მანქანის დამატება" },
+      { href: "/dealer/cars/new", label: "ავტომობილის დამატება" },
     ],
   },
   {

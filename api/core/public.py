@@ -5,7 +5,9 @@ import secrets
 
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Count, Min, Prefetch, Q
+from datetime import timedelta
+
+from django.db.models import Count, Max, Min, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -16,6 +18,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from . import notify
+from .fields import normalize_phone, phone_lookup_hash
 from .models import Application, Car, CarPhoto, LeaseOffer, Organization
 
 PUBLIC = {"authentication_classes": [], "permission_classes": [AllowAny]}
@@ -38,6 +41,8 @@ class CarCardSerializer(serializers.ModelSerializer):
     monthly_from = serializers.IntegerField()
     companies = serializers.SerializerMethodField()
     offers = OfferSerializer(many=True)  # cheapest monthly first
+    seller = serializers.CharField(source="organization.name")
+    seller_code = serializers.CharField(source="organization.code")
     fuel_label = serializers.CharField(source="get_fuel_display")
     transmission_label = serializers.CharField(source="get_transmission_display")
 
@@ -46,7 +51,7 @@ class CarCardSerializer(serializers.ModelSerializer):
         fields = [
             "id", "make", "model", "year", "body", "fuel", "fuel_label", "engine",
             "transmission_label", "mileage_km", "price_gel", "city", "updated_at",
-            "photo", "monthly_from", "companies", "offers",
+            "photo", "monthly_from", "companies", "offers", "seller", "seller_code",
         ]
 
     def get_photo(self, car):
@@ -63,7 +68,9 @@ class CarDetailSerializer(CarCardSerializer):
     body_label = serializers.CharField(source="get_body_display")
 
     class Meta(CarCardSerializer.Meta):
-        fields = CarCardSerializer.Meta.fields + ["body_label", "description", "photos", "photo_credit"]
+        fields = CarCardSerializer.Meta.fields + [
+            "body_label", "condition", "description", "photos", "photo_credit",
+        ]
 
     def get_photos(self, car):
         return [_photo_url(self.context["request"], p) for p in car.photos.all()]
@@ -77,6 +84,7 @@ def public_cars():
     """Active cars that have at least one leasing offer."""
     return (
         Car.objects.filter(status=Car.Status.ACTIVE, offers__isnull=False)
+        .select_related("organization")
         .annotate(monthly_from=Min("offers__monthly_gel"))
         .prefetch_related(
             Prefetch("photos", queryset=CarPhoto.objects.order_by("position", "id")),
@@ -179,6 +187,9 @@ def public_companies():
                 distinct=True,
             ),
             offers_count=Count("offers", filter=Q(offers__car__status=Car.Status.ACTIVE), distinct=True),
+            price_min=Min("cars__price_gel", filter=Q(cars__status=Car.Status.ACTIVE, cars__offers__isnull=False)),
+            price_max=Max("cars__price_gel", filter=Q(cars__status=Car.Status.ACTIVE, cars__offers__isnull=False)),
+            monthly_min=Min("offers__monthly_gel", filter=Q(offers__car__status=Car.Status.ACTIVE)),
         )
         .order_by("-cars_count", "name")
     )
@@ -196,6 +207,11 @@ def company_data(o, request):
         "phone": o.phone,
         "email": o.email,
         "address": o.address,
+        "description": o.description,
+        "financing_terms": o.financing_terms,
+        "price_min": o.price_min,
+        "price_max": o.price_max,
+        "monthly_min": o.monthly_min,
     }
 
 
@@ -219,19 +235,20 @@ class PublicCompanyDetail(APIView):
 
 
 class ApplicationCreateSerializer(serializers.Serializer):
-    car = serializers.IntegerField()
-    offer = serializers.IntegerField()
-    first_name = serializers.CharField(max_length=80)
-    last_name = serializers.CharField(max_length=80)
-    personal_id = serializers.CharField()
+    """Name, mobile, budget and consent; no other personal or financial data."""
+
+    kind = serializers.ChoiceField(choices=Application.Kind.choices)
+    car = serializers.IntegerField(required=False, allow_null=True)
+    company = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    full_name = serializers.CharField(max_length=160)
     phone = serializers.CharField()
-    email = serializers.EmailField(required=False, allow_blank=True)
+    budget = serializers.IntegerField(min_value=1, max_value=1_000_000)
     consent = serializers.BooleanField()
 
-    def validate_personal_id(self, value):
-        value = value.strip()
-        if not re.fullmatch(r"\d{11}", value):
-            raise serializers.ValidationError("პირადი ნომერი 11 ციფრისგან უნდა შედგებოდეს.")
+    def validate_full_name(self, value):
+        value = " ".join(value.split())
+        if len(value) < 2:
+            raise serializers.ValidationError("მიუთითეთ სახელი და გვარი.")
         return value
 
     def validate_phone(self, value):
@@ -247,16 +264,55 @@ class ApplicationCreateSerializer(serializers.Serializer):
         return value
 
     def validate(self, data):
-        car = public_cars().filter(pk=data["car"]).first()
-        if car is None:
-            raise serializers.ValidationError({"car": "მანქანა ვერ მოიძებნა."})
-        offer = LeaseOffer.objects.select_related("leasing_company").filter(
-            pk=data["offer"], car=car
-        ).first()
-        if offer is None:
-            raise serializers.ValidationError({"offer": "შეთავაზება ვერ მოიძებნა."})
-        data["car"], data["offer"] = car, offer
+        kind = data["kind"]
+        if kind == Application.Kind.CAR:
+            car = public_cars().filter(pk=data.get("car")).first() if data.get("car") else None
+            if car is None:
+                raise serializers.ValidationError({"car": "ავტომობილი ვერ მოიძებნა."})
+            data["targets"] = [car_target(car)]
+        elif kind == Application.Kind.COMPANY:
+            company = Organization.objects.filter(code=data.get("company") or "", is_leasing=True).first()
+            if company is None:
+                raise serializers.ValidationError({"company": "კომპანია ვერ მოიძებნა."})
+            data["targets"] = [(company, None, None)]
+        else:
+            data["targets"] = [(c, None, None) for c in companies_for_budget(data["budget"])]
+            if not data["targets"]:
+                raise serializers.ValidationError({"detail": "ამ ეტაპზე პარტნიორი კომპანია ვერ მოიძებნა."})
         return data
+
+
+def car_target(car):
+    """A car's application goes to the company whose car it is (with its own
+    offer); a car sold by a plain dealer goes with its cheapest offer."""
+    offers = list(car.offers.all())  # cheapest monthly first (public_cars)
+    own = next((o for o in offers if o.leasing_company_id == car.organization_id), None)
+    offer = own or offers[0]
+    return (offer.leasing_company, car, offer)
+
+
+def companies_for_budget(budget):
+    """Partners with an offer within the monthly budget; if none, all partners."""
+    leasing = Organization.objects.filter(is_leasing=True)
+    fit = leasing.filter(
+        offers__car__status=Car.Status.ACTIVE, offers__monthly_gel__lte=budget
+    ).distinct()
+    return list(fit) or list(leasing.filter(offers__car__status=Car.Status.ACTIVE).distinct()) or list(leasing)
+
+
+# A second request to the same company (about the same car, or with no car)
+# within this many days is refused: the first one is still being handled.
+DUPLICATE_DAYS = 30
+
+
+def open_duplicate(phone, company, car):
+    return Application.objects.filter(
+        phone_hash=phone_lookup_hash(normalize_phone(phone)),
+        leasing_company=company,
+        car=car,
+        status__in=[Application.Status.NEW, Application.Status.ARRIVED],
+        created_at__gte=timezone.now() - timedelta(days=DUPLICATE_DAYS),
+    ).exists()
 
 
 class ApplyThrottle(SimpleRateThrottle):
@@ -288,23 +344,28 @@ class PublicApplicationCreate(APIView):
         s = ApplicationCreateSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         d = s.validated_data
-        with transaction.atomic():
-            app = Application.objects.create(
-                car=d["car"], offer=d["offer"],
-                first_name=d["first_name"].strip(), last_name=d["last_name"].strip(),
-                personal_id=d["personal_id"], phone=d["phone"],
-                email=d.get("email", ""), consent_at=timezone.now(),
+        first, _, last = d["full_name"].partition(" ")
+        targets = [t for t in d["targets"] if not open_duplicate(d["phone"], t[0], t[1])]
+        if not targets:
+            return Response(
+                {"detail": "თქვენი განაცხადი უკვე გაგზავნილია და განხილვის პროცესშია. სტატუსს ნახავთ გვერდზე „ჩემი განაცხადები“."},
+                status=status.HTTP_409_CONFLICT,
             )
-            transaction.on_commit(lambda: notify.application_created(app))
+        with transaction.atomic():
+            apps = [
+                Application.objects.create(
+                    kind=d["kind"], car=car, offer=offer, leasing_company=company,
+                    first_name=first, last_name=last, phone=d["phone"],
+                    budget_gel=d["budget"], consent_at=timezone.now(),
+                )
+                for company, car, offer in targets
+            ]
+            transaction.on_commit(lambda: notify.applications_created(apps))
         return Response(
             {
-                "code": app.code,
-                "car": str(app.car),
-                "company": app.leasing_company.name,
-                "company_address": app.leasing_company.address,
-                "monthly_gel": app.offer.monthly_gel,
-                "term_months": app.offer.term_months,
-                "email_sent": bool(app.email),
+                "codes": [a.code for a in apps],
+                "companies": [a.leasing_company.name for a in apps],
+                "car": str(apps[0].car) if apps[0].car_id else "",
             },
             status=status.HTTP_201_CREATED,
         )

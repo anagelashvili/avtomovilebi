@@ -45,7 +45,7 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
     setMessage("");
     setSaved("");
     const body: Record<string, unknown> = {};
-    for (const f of [...FIELDS.map((f) => f.name), "description"]) body[f] = String(form.get(f) ?? "").trim();
+    for (const f of [...FIELDS.map((f) => f.name), "condition", "description"]) body[f] = String(form.get(f) ?? "").trim();
     try {
       let result = car
         ? await api<DealerCar>(`dealer/cars/${car.id}/`, { method: "PATCH", json: body })
@@ -67,12 +67,12 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
     }
   }
 
-  async function unpublish() {
+  async function unpublish(sold = false) {
     if (!car) return;
     setBusy(true);
     try {
-      setCar(await api<DealerCar>(`dealer/cars/${car.id}/unpublish/`, { method: "POST" }));
-      setSaved("საიტიდან მოიხსნა.");
+      setCar(await api<DealerCar>(`dealer/cars/${car.id}/${sold ? "sold" : "unpublish"}/`, { method: "POST" }));
+      setSaved(sold ? "მონიშნულია გაყიდულად და საიტიდან მოიხსნა." : "საიტიდან მოიხსნა.");
     } catch (e) {
       setMessage((e as Error).message);
     } finally {
@@ -90,13 +90,13 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
       className="flex flex-col gap-5"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold">{car ? `${car.make} ${car.model}` : "მანქანის დამატება ხელით"}</h1>
+        <h1 className="text-3xl font-bold">{car ? `${car.make} ${car.model}` : "ავტომობილის დამატება ხელით"}</h1>
         {car && <Pill color={STATUS_COLOR[car.status]}>{CAR_STATUS[car.status]}</Pill>}
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-[1.2fr_1fr]">
         <section className={`${card} flex flex-col gap-3 p-5`}>
-          <h2 className="text-[17px] font-bold">მანქანის მონაცემები</h2>
+          <h2 className="text-[17px] font-bold">ავტომობილის მონაცემები</h2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
             {FIELDS.map((f) =>
               f.options ? (
@@ -129,6 +129,11 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
             )}
           </div>
           <label className="flex flex-col gap-1">
+            მდგომარეობა
+            <span className="text-sm text-muted">დაბრუნებული ავტომობილისთვის ზუსტად აღწერეთ დაზიანებები და შეკეთებები.</span>
+            <textarea name="condition" defaultValue={car?.condition ?? ""} className={`${input} min-h-[90px] py-2`} />
+          </label>
+          <label className="flex flex-col gap-1">
             აღწერა
             <textarea name="description" defaultValue={car?.description ?? ""} className={`${input} min-h-[90px] py-2`} />
           </label>
@@ -139,9 +144,9 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
           {car ? (
             <PhotoManager car={car} onChange={setCar} />
           ) : (
-            <p className="text-muted">ფოტოებს დაამატებთ მანქანის შენახვის შემდეგ.</p>
+            <p className="text-muted">ფოტოებს დაამატებთ ავტომობილის შენახვის შემდეგ.</p>
           )}
-          <p className="text-[13px] text-muted">ფოტოს გარეშე მანქანა დრაფტად რჩება და საიტზე არ ჩანს.</p>
+          <p className="text-[13px] text-muted">ფოტოს გარეშე ავტომობილი დრაფტად რჩება და საიტზე არ ჩანს.</p>
         </section>
       </div>
 
@@ -156,7 +161,10 @@ export function CarForm({ initial }: { initial?: DealerCar }) {
               {car.status === "active" ? "შენახვა" : "გამოქვეყნება"}
             </button>
             {car.status === "active" ? (
-              <button type="button" onClick={unpublish} disabled={busy} className={btn2}>საიტიდან მოხსნა</button>
+              <>
+                <button type="button" onClick={() => unpublish(true)} disabled={busy} className={btn2}>გაიყიდა</button>
+                <button type="button" onClick={() => unpublish()} disabled={busy} className={btn2}>საიტიდან მოხსნა</button>
+              </>
             ) : (
               <button name="action" value="draft" disabled={busy} className={btn2}>დრაფტად შენახვა</button>
             )}

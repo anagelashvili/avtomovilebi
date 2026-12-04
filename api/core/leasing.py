@@ -40,16 +40,27 @@ def _mask_phone(phone):
     return f"••• •• {phone[-2:]}" if phone else ""
 
 
+def car_label(app):
+    """The car, or what kind of request it is when there is no car."""
+    return str(app.car) if app.car_id else f"{app.get_kind_display()} განაცხადი"
+
+
 class ApplicationRowSerializer(serializers.ModelSerializer):
     code = serializers.SerializerMethodField()
-    car = serializers.CharField(source="car.__str__")
+    car = serializers.SerializerMethodField()
     status_label = serializers.CharField(source="get_status_display")
     opened = serializers.BooleanField(source="is_opened")
     phone = serializers.SerializerMethodField()
 
     class Meta:
         model = Application
-        fields = ["id", "code", "first_name", "last_name", "phone", "car", "created_at", "status", "status_label", "opened"]
+        fields = [
+            "id", "code", "first_name", "last_name", "phone", "car", "budget_gel",
+            "created_at", "status", "status_label", "opened",
+        ]
+
+    def get_car(self, app):
+        return car_label(app)
 
     def get_code(self, app):
         return app.code if app.is_opened else "GL-•••••"
@@ -59,13 +70,14 @@ class ApplicationRowSerializer(serializers.ModelSerializer):
 
 
 class ApplicationDetailSerializer(serializers.ModelSerializer):
-    car = serializers.CharField(source="car.__str__")
-    car_price_gel = serializers.IntegerField(source="car.price_gel")
-    car_external_id = serializers.CharField(source="car.external_id")
-    dealer = serializers.CharField(source="car.organization.name")
-    term_months = serializers.IntegerField(source="offer.term_months")
-    down_payment_gel = serializers.IntegerField(source="offer.down_payment_gel")
-    monthly_gel = serializers.IntegerField(source="offer.monthly_gel")
+    car = serializers.SerializerMethodField()
+    car_price_gel = serializers.IntegerField(source="car.price_gel", default=None)
+    car_external_id = serializers.CharField(source="car.external_id", default=None)
+    dealer = serializers.CharField(source="car.organization.name", default=None)
+    term_months = serializers.IntegerField(source="offer.term_months", default=None)
+    down_payment_gel = serializers.IntegerField(source="offer.down_payment_gel", default=None)
+    monthly_gel = serializers.IntegerField(source="offer.monthly_gel", default=None)
+    kind_label = serializers.CharField(source="get_kind_display")
     status_label = serializers.CharField(source="get_status_display")
     next_statuses = serializers.SerializerMethodField()
     history = serializers.SerializerMethodField()
@@ -73,11 +85,14 @@ class ApplicationDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Application
         fields = [
-            "code", "status", "status_label", "next_statuses", "first_name", "last_name",
-            "personal_id", "phone", "email", "car", "car_price_gel", "car_external_id", "dealer",
+            "code", "kind", "kind_label", "status", "status_label", "next_statuses", "first_name", "last_name",
+            "personal_id", "phone", "email", "budget_gel", "car", "car_price_gel", "car_external_id", "dealer",
             "term_months", "down_payment_gel", "monthly_gel", "contract_number",
             "created_at", "opened_at", "signed_at", "history",
         ]
+
+    def get_car(self, app):
+        return car_label(app)
 
     def get_next_statuses(self, app):
         return [{"value": s, "label": Application.Status(s).label} for s in sorted(app.TRANSITIONS[app.status])]
@@ -180,7 +195,7 @@ def invoice_data(invoice, with_items=False):
             {
                 "code": i.application.code,
                 "contract_number": i.application.contract_number,
-                "car": str(i.application.car),
+                "car": car_label(i.application),
                 "signed_at": i.application.signed_at,
                 "amount_gel": str(i.amount_gel),
             }
