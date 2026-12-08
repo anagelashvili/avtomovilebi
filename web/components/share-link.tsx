@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** Copies the page's permanent link (falls back to the share sheet on phones). */
-export function ShareLink({ path, title }: { path: string; title: string }) {
+export function ShareLink({ path, title, onPhoto = false }: { path: string; title: string; onPhoto?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -25,7 +25,9 @@ export function ShareLink({ path, title }: { path: string; title: string }) {
     <button
       type="button"
       onClick={share}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-brand bg-white px-5 font-semibold text-brand hover:bg-brand-soft"
+      className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-5 font-semibold ${
+        onPhoto ? "border-white/40 bg-white/10 text-white hover:border-white" : "border-brand bg-white text-brand hover:bg-brand-soft"
+      }`}
     >
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />

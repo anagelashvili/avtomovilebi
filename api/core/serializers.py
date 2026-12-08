@@ -10,7 +10,7 @@ PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
 class OrganizationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Organization
-        fields = ["id", "name", "code", "is_dealer", "is_leasing"]
+        fields = ["id", "name", "code", "is_dealer", "is_leasing", "logo"]
 
 
 class MeSerializer(serializers.ModelSerializer):

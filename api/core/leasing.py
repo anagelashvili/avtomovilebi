@@ -6,14 +6,18 @@ enters the code the client says in person. The hiding happens here, on the
 server, not in the browser.
 """
 
+import csv
+import io
 import re
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
+from django.db.models.functions import TruncDate
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -24,7 +28,7 @@ from rest_framework.views import APIView
 
 from . import notify
 from .invoicing import generate_invoices, month_bounds, previous_month
-from .models import Application, Invoice, Organization
+from .models import Application, Car, CarViewDay, Invoice, Organization
 from .permissions import IsLeasing
 
 STALE_DAYS = 30
@@ -202,6 +206,141 @@ def invoice_data(invoice, with_items=False):
             for i in invoice.items.select_related("application__car")
         ]
     return data
+
+
+# ---------- statistics for the company (overview page and monthly report) ----------
+
+PERIODS = (7, 30, 90)
+BUDGETS = [("400 ₾-მდე", 0, 400), ("401–800 ₾", 401, 800), ("801–1 500 ₾", 801, 1500), ("1 500 ₾-ზე მეტი", 1501, None)]
+
+
+def _period(request):
+    try:
+        days = int(request.query_params.get("days", 30))
+    except ValueError:
+        days = 30
+    return days if days in PERIODS else 30
+
+
+def _start(day):
+    return timezone.make_aware(datetime.combine(day, time.min))
+
+
+def company_stats(org, days):
+    """Views, applications, arrivals and sales for one company over the last
+    `days` days, with the same numbers for the period before it."""
+    today = timezone.localdate()
+    first = today - timedelta(days=days - 1)
+    prev_first = first - timedelta(days=days)
+    start, prev_start, end = _start(first), _start(prev_first), _start(today + timedelta(days=1))
+
+    # The company's own cars, and the cars it finances.
+    car_ids = list(
+        Car.objects.filter(Q(organization=org) | Q(offers__leasing_company=org)).values_list("id", flat=True).distinct()
+    )
+    views = CarViewDay.objects.filter(car_id__in=car_ids)
+    apps = Application.objects.filter(leasing_company=org)
+
+    def totals(a, b, day_a, day_b):
+        return {
+            "views": views.filter(day__gte=day_a, day__lt=day_b).aggregate(n=Sum("count"))["n"] or 0,
+            "applications": apps.filter(created_at__gte=a, created_at__lt=b).count(),
+            "arrived": apps.filter(opened_at__gte=a, opened_at__lt=b).count(),
+            "sold": Car.objects.filter(organization=org, sold_at__gte=a, sold_at__lt=b).count(),
+        }
+
+    now_t = totals(start, end, first, today + timedelta(days=1))
+    prev_t = totals(prev_start, start, prev_first, first)
+
+    window = apps.filter(created_at__gte=start, created_at__lt=end)
+    per_day = {
+        r["d"]: r["n"] for r in window.annotate(d=TruncDate("created_at")).values("d").annotate(n=Count("id"))
+    }
+    daily = [{"date": d.isoformat(), "count": per_day.get(d, 0)}
+             for d in (first + timedelta(days=i) for i in range(days))]
+
+    car_views = dict(
+        views.filter(day__gte=first).values("car_id").annotate(n=Sum("count")).values_list("car_id", "n")
+    )
+    car_apps = dict(window.exclude(car=None).values("car_id").annotate(n=Count("id")).values_list("car_id", "n"))
+    car_arrived = dict(
+        apps.filter(opened_at__gte=start).exclude(car=None).values("car_id").annotate(n=Count("id")).values_list("car_id", "n")
+    )
+    cars = []
+    active = Car.objects.filter(id__in=car_ids, status=Car.Status.ACTIVE).select_related("organization").prefetch_related("photos")
+    for car in active:
+        photos = car.photos.all()
+        cars.append({
+            "id": car.id,
+            "name": str(car),
+            "own": car.organization_id == org.id,
+            "photo": photos[0].image.url if photos else None,
+            "views": car_views.get(car.id, 0),
+            "applications": car_apps.get(car.id, 0),
+            "arrived": car_arrived.get(car.id, 0),
+            "days_listed": (today - timezone.localdate(car.created_at)).days,
+        })
+    cars.sort(key=lambda c: (-c["views"], -c["applications"], c["name"]))
+
+    budgets = []
+    for label, lo, hi in BUDGETS:
+        q = window.filter(budget_gel__gte=lo)
+        if hi is not None:
+            q = q.filter(budget_gel__lte=hi)
+        budgets.append({"label": label, "count": q.count()})
+
+    return {
+        "days": days,
+        "from": first.isoformat(),
+        "to": today.isoformat(),
+        "totals": now_t,
+        "previous": prev_t,
+        "daily": daily,
+        "cars": cars,
+        "budgets": budgets,
+    }
+
+
+class LeasingOverview(APIView):
+    """Statistics for the company's overview page."""
+
+    permission_classes = [IsLeasing]
+
+    def get(self, request):
+        data = company_stats(request.user.organization, _period(request))
+        # Same hiding rules as the applications list.
+        data["recent"] = ApplicationRowSerializer(company_apps(request)[:5], many=True).data
+        return Response(data)
+
+
+class LeasingReport(APIView):
+    """The same statistics as a CSV file (opens in Excel)."""
+
+    permission_classes = [IsLeasing]
+
+    def get(self, request):
+        org = request.user.organization
+        data = company_stats(org, _period(request))
+        out = io.StringIO()
+        w = csv.writer(out)
+        w.writerow([org.name, f"{data['from']} – {data['to']}"])
+        w.writerow([])
+        t = data["totals"]
+        w.writerow(["ნახვები", "განაცხადები", "მოსული კლიენტები", "გაყიდული ავტომობილები"])
+        w.writerow([t["views"], t["applications"], t["arrived"], t["sold"]])
+        w.writerow([])
+        w.writerow(["ავტომობილი", "ნახვები", "განაცხადები", "მოვიდა", "დღე საიტზე"])
+        for c in data["cars"]:
+            w.writerow([c["name"], c["views"], c["applications"], c["arrived"], c["days_listed"]])
+        w.writerow([])
+        w.writerow(["თვიური ბიუჯეტი", "განაცხადები"])
+        for b in data["budgets"]:
+            w.writerow([b["label"], b["count"]])
+        # BOM so Excel reads the Georgian letters.
+        resp = HttpResponse("﻿" + out.getvalue(), content_type="text/csv; charset=utf-8")
+        resp["Content-Disposition"] = f'attachment; filename="report-{data["to"]}.csv"'
+        return resp
+
 
 
 class LeasingInvoices(APIView):

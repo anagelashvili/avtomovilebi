@@ -22,7 +22,7 @@ function LockIcon() {
  * wraps onto its own lines under the logo row, so nothing is cut off. */
 export function SiteHeader() {
   return (
-    <header className="border-b border-line bg-white">
+    <header className="border-b border-line bg-white over:absolute over:inset-x-0 over:top-0 over:z-20 over:border-white/15 over:bg-transparent over:bg-[linear-gradient(180deg,rgba(8,14,26,.55),rgba(8,14,26,0))]">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-8 px-4 py-2 sm:px-8 lg:h-[72px] lg:flex-nowrap lg:py-0">
         <Link href="/" className="flex min-h-11 items-center" aria-label="მთავარი გვერდი">
           <Logo size={22} />
@@ -31,7 +31,7 @@ export function SiteHeader() {
           <ul className="flex flex-wrap gap-x-5 font-medium max-lg:text-[14.5px] lg:flex-nowrap lg:gap-x-7">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-10 items-center whitespace-nowrap text-ink hover:text-brand lg:min-h-11">
+                <Link href={item.href} className="inline-flex min-h-10 items-center whitespace-nowrap text-ink hover:text-brand lg:min-h-11 over:text-white over:hover:text-white/80">
                   {item.label}
                 </Link>
               </li>
@@ -42,12 +42,12 @@ export function SiteHeader() {
           <Link
             href="/my"
             aria-label="ჩემი განაცხადები"
-            className="inline-flex min-h-11 items-center gap-2 font-medium text-ink hover:text-brand max-sm:size-11 max-sm:justify-center max-sm:rounded-[10px] max-sm:border max-sm:border-line"
+            className="inline-flex min-h-11 items-center gap-2 font-medium text-ink hover:text-brand max-sm:size-11 max-sm:justify-center max-sm:rounded-[10px] max-sm:border max-sm:border-line over:text-white over:hover:text-white/80 over:max-sm:border-white/35"
           >
             <LockIcon />
             <span className="max-sm:hidden">ჩემი განაცხადები</span>
           </Link>
-          <Link href="/login" className="inline-flex min-h-11 items-center px-1 font-medium text-muted hover:text-brand">
+          <Link href="/login" className="inline-flex min-h-11 items-center px-1 font-medium text-muted hover:text-brand over:text-white/85 over:hover:text-white">
             <span className="max-sm:hidden">პარტნიორის შესვლა</span>
             <span className="sm:hidden">შესვლა</span>
           </Link>

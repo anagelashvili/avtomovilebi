@@ -3,7 +3,8 @@ from decimal import Decimal
 
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
-from django.db import models, transaction
+from django.db import IntegrityError, models, transaction
+from django.db.models import F
 from django.utils import timezone
 
 from .fields import EncryptedCharField, normalize_phone, phone_lookup_hash
@@ -175,6 +176,7 @@ class Car(models.Model):
     status = models.CharField(
         "სტატუსი", max_length=20, choices=Status.choices, default=Status.DRAFT
     )
+    sold_at = models.DateTimeField("გაიყიდა", null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -218,6 +220,29 @@ class CarPhoto(models.Model):
         verbose_name = "ფოტო"
         verbose_name_plural = "ფოტოები"
         ordering = ["position", "id"]
+
+
+class CarViewDay(models.Model):
+    """How many times a car's page was opened on a day (for the partner's
+    statistics). One row per car and day; no visitor data is kept."""
+
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name="view_days")
+    day = models.DateField()
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["car", "day"], name="one_view_row_per_car_day")]
+
+    @classmethod
+    def record(cls, car):
+        today = timezone.localdate()
+        updated = cls.objects.filter(car=car, day=today).update(count=F("count") + 1)
+        if not updated:
+            try:
+                with transaction.atomic():
+                    cls.objects.create(car=car, day=today, count=1)
+            except IntegrityError:  # created by a parallel request
+                cls.objects.filter(car=car, day=today).update(count=F("count") + 1)
 
 
 class LeaseOffer(models.Model):

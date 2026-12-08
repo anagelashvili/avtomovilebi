@@ -1,9 +1,10 @@
-/** The avtomobilebi wordmark: the name over a blue road line. */
+/** The avtomobilebi wordmark: the name over a blue road line. In the header
+ * on a photo (the `over:` variant) it turns white. */
 export function Logo({ size = 24, dark = false }: { size?: number; dark?: boolean }) {
   return (
     <span className="inline-flex flex-col" style={{ gap: size * 0.05 }} aria-label="avtomobilebi.ge" role="img">
       <span
-        className={`font-bold leading-none ${dark ? "text-white" : "text-ink"}`}
+        className={`font-bold leading-none ${dark ? "text-white" : "text-ink over:text-white"}`}
         style={{ fontSize: size, letterSpacing: size * -0.02 }}
       >
         avtomobilebi
@@ -12,7 +13,7 @@ export function Logo({ size = 24, dark = false }: { size?: number; dark?: boolea
         <path
           d="M4 10 C60 2 150 2 222 10"
           fill="none"
-          stroke={dark ? "#93b4f6" : "#2563eb"}
+          className={dark ? "stroke-[#93b4f6]" : "stroke-[#2563eb] over:stroke-[#93b4f6]"}
           strokeWidth={Math.max(3, Math.round(size * 0.13))}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"

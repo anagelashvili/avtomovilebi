@@ -20,6 +20,7 @@ const SECTIONS = [
     prefix: "/leasing",
     allowed: (me: Me) => !!me.organization?.is_leasing,
     nav: [
+      { href: "/leasing/overview", label: "მიმოხილვა" },
       { href: "/leasing", label: "განაცხადები" },
       { href: "/leasing/invoices", label: "ინვოისები" },
     ],
@@ -82,7 +83,12 @@ function PanelHeader({ me, pathname, onLogout }: { me: Me; pathname: string; onL
     <>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-4 py-3.5 sm:px-10 print:hidden">
         <span className="flex items-center gap-2.5">
-          <span className="inline-block size-[34px] rounded-md bg-cta" aria-hidden="true" />
+          {me.organization?.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- the company's own logo from the API
+            <img src={me.organization.logo} alt="" className="size-[38px] rounded-md border border-line bg-white object-contain p-0.5" />
+          ) : (
+            <span className="inline-block size-[34px] rounded-md bg-cta" aria-hidden="true" />
+          )}
           <b className="text-[19px]">{me.organization?.name ?? "avtomobilebi · ადმინი"}</b>
         </span>
         <span className="flex items-center gap-4 text-[#2c4a62]">

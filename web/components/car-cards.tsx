@@ -1,50 +1,73 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CarCard as Car } from "@/lib/api";
-import { gel } from "@/lib/format";
+import { gel, n } from "@/lib/format";
 
-/** Photo, model, year, price, monthly payment and company. Photos are all
- * the same size; the whole card is the link. */
-export function CarCard({ car, more = false }: { car: Car; more?: boolean }) {
+function Spec({ k, v }: { k: string; v: string }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[14px] border border-line bg-white transition-shadow hover:shadow-[0_10px_28px_rgba(20,36,59,.10)] focus-within:shadow-[0_10px_28px_rgba(20,36,59,.10)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-photo">
-        {car.photo && (
-          <Image
-            src={car.photo}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 100vw, 400px"
-            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-          />
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-1 px-[18px] pb-[18px] pt-4">
-        <h3 className="text-[17px] font-semibold">
+    <div className="min-w-0">
+      <span className="block text-xs text-muted">{k}</span>
+      <b className="block truncate text-[14.5px]">{v}</b>
+    </div>
+  );
+}
+
+/** Model and seller, the photo, year · fuel · mileage, then the monthly
+ * payment and price. Photos are all the same size; the whole card is the
+ * link. In a company's showroom (`company` set) it shows that company's own
+ * offer: its monthly payment, down payment and term. */
+export function CarCard({ car, company }: { car: Car; company?: string }) {
+  const offer = company ? car.offers.find((o) => o.company === company) : undefined;
+  const monthly = offer?.monthly_gel ?? car.monthly_from;
+  const km = car.mileage_km ? `${n(car.mileage_km)} კმ` : "—";
+  return (
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_12px_32px_rgba(20,36,59,.10)] focus-within:shadow-[0_12px_32px_rgba(20,36,59,.10)]">
+      <div className="px-5 pt-[18px]">
+        <h3 className="text-lg font-bold leading-snug">
           {/* The whole card is clickable through this link's ::after. */}
           <Link href={`/cars/${car.id}`} className="text-ink after:absolute after:inset-0 hover:text-ink focus-visible:outline-none">
-            {car.make} {car.model} <span className="font-medium text-muted">{car.year}</span>
+            {car.make} {car.model}
+            {offer && <span className="font-medium text-muted"> {car.year}</span>}
           </Link>
         </h3>
-        <span className="mb-3 text-sm text-muted">{car.seller}</span>
-        <div className="mt-auto flex items-baseline justify-between gap-3 border-t border-line pt-3">
-          <span>
-            <b className="text-xl">{gel(car.monthly_from)}</b>
-            <span className="text-[13.5px] text-muted">-დან თვეში</span>
-          </span>
-          <span className="text-sm text-muted">{gel(car.price_gel)}</span>
+        {!offer && <span className="text-sm text-muted">{car.seller}</span>}
+      </div>
+      <div className="px-3.5 pt-3.5">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-photo">
+          {car.photo && (
+            <Image
+              src={car.photo}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+            />
+          )}
         </div>
-        {more && <span className="mt-2 text-sm font-semibold text-brand">დეტალურად →</span>}
+      </div>
+      <div className="grid grid-cols-3 gap-2 border-b border-line px-5 py-3.5">
+        {offer ? <Spec k="საწვავი" v={car.fuel_label} /> : <Spec k="წელი" v={String(car.year)} />}
+        {offer ? <Spec k="გარბენი" v={km} /> : <Spec k="საწვავი" v={car.fuel_label} />}
+        {offer ? <Spec k="ვადა" v={`${offer.term_months} თვე`} /> : <Spec k="გარბენი" v={km} />}
+      </div>
+      <div className="mt-auto flex items-center justify-between gap-3 px-5 pb-[18px] pt-3.5">
+        <span>
+          <b className="text-[22px] font-extrabold">{gel(monthly)}</b>
+          <span className="text-[13.5px] text-muted">-დან თვეში</span>
+          {offer && <span className="block text-[13.5px] text-muted">შენატანი {gel(offer.down_payment_gel)}</span>}
+          <span className="block text-[13.5px] text-muted">ფასი {gel(car.price_gel)}</span>
+        </span>
+        <span className="flex-none text-[14.5px] font-semibold text-brand">დეტალურად →</span>
       </div>
     </article>
   );
 }
 
 /** Three cards a row on a computer, one on a phone. */
-export function CarGrid({ cars, more = false }: { cars: Car[]; more?: boolean }) {
+export function CarGrid({ cars, company }: { cars: Car[]; company?: string }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-      {cars.map((car) => <CarCard key={car.id} car={car} more={more} />)}
+      {cars.map((car) => <CarCard key={car.id} car={car} company={company} />)}
     </div>
   );
 }

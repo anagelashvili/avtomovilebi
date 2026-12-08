@@ -167,6 +167,7 @@ REST_FRAMEWORK = {
         "apply": os.environ.get("THROTTLE_APPLY", "5/hour"),
         "open_code": os.environ.get("THROTTLE_OPEN_CODE", "30/hour"),
         "public_form": os.environ.get("THROTTLE_PUBLIC_FORM", "10/hour"),
+        "car_view": os.environ.get("THROTTLE_CAR_VIEW", "120/hour"),
     },
 }
 

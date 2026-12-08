@@ -33,11 +33,11 @@ export function MenuDrawer() {
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 flex-none flex-col items-center justify-center gap-1 rounded-[10px] border border-line bg-white hover:border-brand"
+        className="inline-flex size-11 flex-none flex-col items-center justify-center gap-1 rounded-[10px] border border-line bg-white hover:border-brand over:border-white/35 over:bg-white/10 over:hover:border-white"
       >
-        <i className="block h-0.5 w-[18px] rounded bg-ink" />
-        <i className="block h-0.5 w-[18px] rounded bg-ink" />
-        <i className="block h-0.5 w-[18px] rounded bg-ink" />
+        <i className="block h-0.5 w-[18px] rounded bg-ink over:bg-white" />
+        <i className="block h-0.5 w-[18px] rounded bg-ink over:bg-white" />
+        <i className="block h-0.5 w-[18px] rounded bg-ink over:bg-white" />
       </button>
       {open && (
         <div className="fixed inset-0 z-50">

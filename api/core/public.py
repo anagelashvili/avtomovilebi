@@ -19,7 +19,7 @@ from rest_framework.views import APIView
 
 from . import notify
 from .fields import normalize_phone, phone_lookup_hash
-from .models import Application, Car, CarPhoto, LeaseOffer, Organization
+from .models import Application, Car, CarPhoto, CarViewDay, LeaseOffer, Organization
 
 PUBLIC = {"authentication_classes": [], "permission_classes": [AllowAny]}
 
@@ -152,6 +152,29 @@ class PublicCarDetail(APIView):
     def get(self, request, pk):
         car = get_object_or_404(public_cars(), pk=pk)
         return Response(CarDetailSerializer(car, context={"request": request}).data)
+
+
+class ViewThrottle(SimpleRateThrottle):
+    """Keeps one visitor from inflating a car's view count."""
+
+    scope = "car_view"
+
+    def get_cache_key(self, request, view):
+        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
+
+
+class PublicCarView(APIView):
+    """The car page sends this once per visit, from the browser (the page
+    itself is cached, so the server render can't count visitors)."""
+
+    authentication_classes = PUBLIC["authentication_classes"]
+    permission_classes = PUBLIC["permission_classes"]
+    throttle_classes = [ViewThrottle]
+
+    def post(self, request, pk):
+        car = get_object_or_404(Car.objects.filter(status=Car.Status.ACTIVE), pk=pk)
+        CarViewDay.record(car)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class PublicFilters(APIView):

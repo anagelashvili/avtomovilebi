@@ -58,13 +58,13 @@ export type Me = {
   first_name: string;
   last_name: string;
   is_staff: boolean;
-  organization: { id: number; name: string; code: string; is_dealer: boolean; is_leasing: boolean } | null;
+  organization: { id: number; name: string; code: string; is_dealer: boolean; is_leasing: boolean; logo: string | null } | null;
 };
 
 /** Where a user lands after login. */
 export function homeFor(me: Me) {
   if (me.organization?.is_dealer) return "/dealer/cars";
-  if (me.organization?.is_leasing) return "/leasing";
+  if (me.organization?.is_leasing) return "/leasing/overview";
   if (me.is_staff) return "/overview";
   return "/";
 }

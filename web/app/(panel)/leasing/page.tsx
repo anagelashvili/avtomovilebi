@@ -44,10 +44,10 @@ export default function LeasingHome() {
 
   return (
     <div className="flex flex-col gap-5">
-      <form onSubmit={keepValues(open)} className="flex flex-wrap items-center gap-3 rounded-lg bg-[linear-gradient(100deg,#f5a800,#ffe81f)] p-5">
+      <form onSubmit={keepValues(open)} className="flex flex-wrap items-center gap-3 rounded-lg border border-brand-tint bg-brand-soft p-5">
         <label htmlFor="code" className="text-[17px] font-bold">კლიენტი მოვიდა? შეიყვანეთ კოდი:</label>
         <input id="code" name="code" required placeholder="GL-00000" autoComplete="off" className={`${input} max-w-[260px]`} />
-        <button disabled={busy} className="min-h-11 rounded-md bg-ink px-5 font-bold text-white disabled:opacity-60">გახსნა</button>
+        <button disabled={busy} className="min-h-11 rounded-md bg-brand px-5 font-bold text-white hover:bg-brand-dark disabled:opacity-60">გახსნა</button>
         {codeError && <p role="alert" className="w-full font-semibold text-[#9a1c1c]">{codeError}</p>}
       </form>
 

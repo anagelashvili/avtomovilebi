@@ -18,3 +18,6 @@ export const MENU = [
   { href: "/terms", label: "წესები და პირობები" },
   { href: "/privacy", label: "კონფიდენციალურობა" },
 ];
+
+/** Monthly budget buttons on the home page and in a showroom, ₾. */
+export const BUDGETS = [400, 600, 800, 1000];

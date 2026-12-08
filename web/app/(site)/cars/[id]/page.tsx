@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LeadForm, StickyApply } from "@/components/lead-form";
-import { getCar, type CarDetail } from "@/lib/api";
+import { ViewPing } from "@/components/view-ping";
+import { DEMO, getCar, type CarDetail } from "@/lib/api";
 import { gel, n } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/cars/[id]">): Promise<Metadata> {
@@ -143,6 +144,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </div>
       <StickyApply text="დაინტერესებული ვარ" />
+      {!DEMO && <ViewPing car={car.id} />}
     </>
   );
 }

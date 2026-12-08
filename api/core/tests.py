@@ -411,6 +411,34 @@ class LeasingTests(TestCase):
         self.assertEqual(self.client.get("/api/leasing/applications/").json()[0]["code"], self.app.code)
         self.assertEqual(StatusChange.objects.get(application=self.app).user, self.manager)
 
+    def test_overview_counts_views_applications_and_arrivals(self):
+        visitor = APIClient()
+        for _ in range(2):
+            self.assertEqual(visitor.post(f"/api/public/cars/{self.car.id}/view/").status_code, 204)
+        self.app.budget_gel = 600
+        self.app.save()
+        self.client.post("/api/leasing/applications/open/", {"code": self.app.code}, format="json")
+        d = self.client.get("/api/leasing/overview/?days=7").json()
+        self.assertEqual(d["days"], 7)
+        self.assertEqual(len(d["daily"]), 7)
+        self.assertEqual(d["totals"], {"views": 2, "applications": 1, "arrived": 1, "sold": 0})
+        self.assertEqual(d["cars"][0]["views"], 2)  # a car this company finances
+        self.assertEqual([b["count"] for b in d["budgets"]], [0, 1, 0, 0])
+        self.assertEqual(d["recent"][0]["code"], self.app.code)  # opened, so shown
+
+    def test_overview_keeps_unopened_details_hidden_and_report_downloads(self):
+        d = self.client.get("/api/leasing/overview/").json()
+        self.assertEqual(d["recent"][0]["code"], "GL-•••••")
+        r = self.client.get("/api/leasing/overview/report/?days=90")
+        self.assertEqual(r["Content-Type"], "text/csv; charset=utf-8")
+        self.assertIn("A,", r.content.decode("utf-8-sig"))
+        self.assertEqual(APIClient().get("/api/leasing/overview/").status_code, 403)
+
+    def test_views_only_count_for_cars_on_the_site(self):
+        self.car.status = Car.Status.SOLD
+        self.car.save()
+        self.assertEqual(APIClient().post(f"/api/public/cars/{self.car.id}/view/").status_code, 404)
+
     def test_cannot_open_another_companys_code_and_guessing_is_limited(self):
         r = self.client.post("/api/leasing/applications/open/", {"code": self.other.code}, format="json")
         self.assertEqual(r.status_code, 404)

@@ -76,3 +76,27 @@ export function money(amount: string | number) {
   const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return cents === "00" ? `${grouped} ლ` : `${grouped}.${cents} ლ`;
 }
+
+type Totals = { views: number; applications: number; arrived: number; sold: number };
+
+/** The company's statistics for the overview page. */
+export type Overview = {
+  days: number;
+  from: string;
+  to: string;
+  totals: Totals;
+  previous: Totals;
+  daily: { date: string; count: number }[];
+  cars: {
+    id: number;
+    name: string;
+    own: boolean;
+    photo: string | null;
+    views: number;
+    applications: number;
+    arrived: number;
+    days_listed: number;
+  }[];
+  budgets: { label: string; count: number }[];
+  recent: AppRow[];
+};

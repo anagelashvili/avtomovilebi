@@ -2,6 +2,10 @@
 
 /* Colours (UI/UX brief): white page, light grey blocks, dark blue text, ONE
    blue accent for buttons and links, green only for statuses. */
+/* Pages that open with a big photo (home, a company's showroom) mark it with
+   data-hero; the header then sits on the photo in white. */
+@custom-variant over (&:where(body:has([data-hero]) *));
+
 @theme inline {
   --color-ink: #14243b;
   --color-muted: #5a6a80;

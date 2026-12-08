@@ -4,6 +4,7 @@ from django.db import transaction
 from django.db.models import Max
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status, viewsets
@@ -104,7 +105,8 @@ class DealerCarViewSet(viewsets.ModelViewSet):
         """A sold car leaves the site straight away; it stays in the panel."""
         car = self.get_object()
         car.status = Car.Status.SOLD
-        car.save(update_fields=["status", "updated_at"])
+        car.sold_at = timezone.now()
+        car.save(update_fields=["status", "sold_at", "updated_at"])
         return Response(self.get_serializer(car).data)
 
     @action(detail=True, methods=["post"], parser_classes=[MultiPartParser, FormParser])
