@@ -2,6 +2,7 @@
  "filters": {
   "monthly": [
    39,
+   79,
    95,
    103,
    113,
@@ -17,12 +18,16 @@
    175,
    198,
    208,
+   238,
    248,
+   258,
    278,
    296,
+   298,
    335,
    339,
    341,
+   357,
    361,
    367,
    413,
@@ -130,6 +135,10 @@
     "label": "მისო ევრო კრედიტი"
    },
    {
+    "value": "demo-premium-leasing",
+    "label": "პრემიუმ ლიზინგი"
+   },
+   {
     "value": "demo-silk",
     "label": "სილქ ბანკი"
    },
@@ -152,6 +161,23 @@
   ]
  },
  "companies": [
+  {
+   "code": "demo-premium-leasing",
+   "name": "პრემიუმ ლიზინგი",
+   "logo": "/demo/media/logos/demo-premium-leasing.png",
+   "is_leasing": true,
+   "is_dealer": true,
+   "cars_count": 5,
+   "offers_count": 5,
+   "phone": "+995 577 128 577",
+   "email": "carsale@pl.ge",
+   "address": "თბილისი, ქართულ-ამერიკული მეგობრობის გამზირი №3",
+   "description": "",
+   "financing_terms": "",
+   "price_min": 4000,
+   "price_max": 18000,
+   "monthly_min": 116
+  },
   {
    "code": "demo-liberty",
    "name": "Liberty Bank",
@@ -210,7 +236,7 @@
    "is_leasing": true,
    "is_dealer": true,
    "cars_count": 3,
-   "offers_count": 6,
+   "offers_count": 11,
    "phone": "[ტელეფონი]",
    "email": "",
    "address": "[მისამართი]",
@@ -218,7 +244,7 @@
    "financing_terms": "",
    "price_min": 14900,
    "price_max": 161800,
-   "monthly_min": 113
+   "monthly_min": 79
   },
   {
    "code": "demo-credo",
@@ -341,6 +367,272 @@
   }
  ],
  "cars": [
+  {
+   "id": 38,
+   "make": "Nissan",
+   "model": "Tiida",
+   "year": 2005,
+   "body": "hatchback",
+   "fuel": "petrol",
+   "fuel_label": "ბენზინი",
+   "engine": "1.5",
+   "transmission_label": "ავტომატური",
+   "mileage_km": 258340,
+   "price_gel": 4000,
+   "city": "თბილისი",
+   "updated_at": "2026-12-09T13:42:54.310994+04:00",
+   "photo": "/demo/media/cars/12/38/881288f85af124b8.jpg",
+   "monthly_from": 79,
+   "companies": [
+    "თიბისი ლიზინგი",
+    "პრემიუმ ლიზინგი"
+   ],
+   "offers": [
+    {
+     "id": 76,
+     "company": "თიბისი ლიზინგი",
+     "term_months": 48,
+     "down_payment_gel": 1200,
+     "monthly_gel": 79
+    },
+    {
+     "id": 75,
+     "company": "პრემიუმ ლიზინგი",
+     "term_months": 36,
+     "down_payment_gel": 800,
+     "monthly_gel": 116
+    }
+   ],
+   "seller": "demo-premium-leasing",
+   "seller_code": "demo-premium-leasing",
+   "body_label": "ჰეჩბეკი",
+   "condition": "",
+   "description": "",
+   "photos": [
+    "/demo/media/cars/12/38/881288f85af124b8.jpg"
+   ],
+   "photo_credit": "Dinkun Chen · CC BY-SA 4.0",
+   "offer_companies": [
+    "demo-premium-leasing",
+    "demo-tbc-leasing"
+   ]
+  },
+  {
+   "id": 37,
+   "make": "Ford",
+   "model": "Fusion",
+   "year": 2014,
+   "body": "sedan",
+   "fuel": "hybrid",
+   "fuel_label": "ჰიბრიდი",
+   "engine": "2.0",
+   "transmission_label": "ავტომატური",
+   "mileage_km": 411532,
+   "price_gel": 12000,
+   "city": "თბილისი",
+   "updated_at": "2026-12-09T13:42:54.302665+04:00",
+   "photo": "/demo/media/cars/12/37/d98bae289b2c25b4.jpg",
+   "monthly_from": 238,
+   "companies": [
+    "თიბისი ლიზინგი",
+    "პრემიუმ ლიზინგი"
+   ],
+   "offers": [
+    {
+     "id": 74,
+     "company": "თიბისი ლიზინგი",
+     "term_months": 48,
+     "down_payment_gel": 3600,
+     "monthly_gel": 238
+    },
+    {
+     "id": 73,
+     "company": "პრემიუმ ლიზინგი",
+     "term_months": 36,
+     "down_payment_gel": 2400,
+     "monthly_gel": 347
+    }
+   ],
+   "seller": "demo-premium-leasing",
+   "seller_code": "demo-premium-leasing",
+   "body_label": "სედანი",
+   "condition": "",
+   "description": "",
+   "photos": [
+    "/demo/media/cars/12/37/d98bae289b2c25b4.jpg",
+    "/demo/media/cars/12/37/40b0861543d14043.jpg",
+    "/demo/media/cars/12/37/4f0fd33882fa5643.jpg",
+    "/demo/media/cars/12/37/b61642d43322428b.jpg",
+    "/demo/media/cars/12/37/7ebb6fb9c4983e59.jpg"
+   ],
+   "photo_credit": "",
+   "offer_companies": [
+    "demo-premium-leasing",
+    "demo-tbc-leasing"
+   ]
+  },
+  {
+   "id": 36,
+   "make": "Toyota",
+   "model": "Prius",
+   "year": 2013,
+   "body": "hatchback",
+   "fuel": "hybrid",
+   "fuel_label": "ჰიბრიდი",
+   "engine": "1.8",
+   "transmission_label": "ავტომატური",
+   "mileage_km": 343876,
+   "price_gel": 13000,
+   "city": "თბილისი",
+   "updated_at": "2026-12-09T13:42:54.294898+04:00",
+   "photo": "/demo/media/cars/12/36/e2c6b61f0f44199a.jpg",
+   "monthly_from": 258,
+   "companies": [
+    "თიბისი ლიზინგი",
+    "პრემიუმ ლიზინგი"
+   ],
+   "offers": [
+    {
+     "id": 72,
+     "company": "თიბისი ლიზინგი",
+     "term_months": 48,
+     "down_payment_gel": 3900,
+     "monthly_gel": 258
+    },
+    {
+     "id": 71,
+     "company": "პრემიუმ ლიზინგი",
+     "term_months": 36,
+     "down_payment_gel": 2600,
+     "monthly_gel": 376
+    }
+   ],
+   "seller": "demo-premium-leasing",
+   "seller_code": "demo-premium-leasing",
+   "body_label": "ჰეჩბეკი",
+   "condition": "",
+   "description": "",
+   "photos": [
+    "/demo/media/cars/12/36/e2c6b61f0f44199a.jpg",
+    "/demo/media/cars/12/36/c05bf83295f98113.jpg",
+    "/demo/media/cars/12/36/c35a44d76f2173fb.jpg",
+    "/demo/media/cars/12/36/c9baaa642e3ff39a.jpg",
+    "/demo/media/cars/12/36/79f6fa945f926e63.jpg"
+   ],
+   "photo_credit": "",
+   "offer_companies": [
+    "demo-premium-leasing",
+    "demo-tbc-leasing"
+   ]
+  },
+  {
+   "id": 35,
+   "make": "Hyundai",
+   "model": "Elantra",
+   "year": 2015,
+   "body": "sedan",
+   "fuel": "petrol",
+   "fuel_label": "ბენზინი",
+   "engine": "2.0",
+   "transmission_label": "ავტომატური",
+   "mileage_km": 166582,
+   "price_gel": 15000,
+   "city": "თბილისი",
+   "updated_at": "2026-12-09T13:42:54.286334+04:00",
+   "photo": "/demo/media/cars/12/35/87805f5916e37d61.jpg",
+   "monthly_from": 298,
+   "companies": [
+    "თიბისი ლიზინგი",
+    "პრემიუმ ლიზინგი"
+   ],
+   "offers": [
+    {
+     "id": 70,
+     "company": "თიბისი ლიზინგი",
+     "term_months": 48,
+     "down_payment_gel": 4500,
+     "monthly_gel": 298
+    },
+    {
+     "id": 69,
+     "company": "პრემიუმ ლიზინგი",
+     "term_months": 36,
+     "down_payment_gel": 3000,
+     "monthly_gel": 434
+    }
+   ],
+   "seller": "demo-premium-leasing",
+   "seller_code": "demo-premium-leasing",
+   "body_label": "სედანი",
+   "condition": "",
+   "description": "",
+   "photos": [
+    "/demo/media/cars/12/35/87805f5916e37d61.jpg",
+    "/demo/media/cars/12/35/c78ce85aaf66384c.jpg",
+    "/demo/media/cars/12/35/dbc1eccbe0de9cb8.jpg",
+    "/demo/media/cars/12/35/e786694fb1e3ef16.jpg",
+    "/demo/media/cars/12/35/4b4699b8992f16ad.jpg"
+   ],
+   "photo_credit": "",
+   "offer_companies": [
+    "demo-premium-leasing",
+    "demo-tbc-leasing"
+   ]
+  },
+  {
+   "id": 34,
+   "make": "Toyota",
+   "model": "Camry",
+   "year": 2016,
+   "body": "sedan",
+   "fuel": "hybrid",
+   "fuel_label": "ჰიბრიდი",
+   "engine": "2.5",
+   "transmission_label": "ავტომატური",
+   "mileage_km": 313972,
+   "price_gel": 18000,
+   "city": "თბილისი",
+   "updated_at": "2026-12-09T13:42:54.276661+04:00",
+   "photo": "/demo/media/cars/12/34/333dae125796e76c.jpg",
+   "monthly_from": 357,
+   "companies": [
+    "თიბისი ლიზინგი",
+    "პრემიუმ ლიზინგი"
+   ],
+   "offers": [
+    {
+     "id": 68,
+     "company": "თიბისი ლიზინგი",
+     "term_months": 48,
+     "down_payment_gel": 5400,
+     "monthly_gel": 357
+    },
+    {
+     "id": 67,
+     "company": "პრემიუმ ლიზინგი",
+     "term_months": 36,
+     "down_payment_gel": 3600,
+     "monthly_gel": 521
+    }
+   ],
+   "seller": "demo-premium-leasing",
+   "seller_code": "demo-premium-leasing",
+   "body_label": "სედანი",
+   "condition": "",
+   "description": "",
+   "photos": [
+    "/demo/media/cars/12/34/333dae125796e76c.jpg",
+    "/demo/media/cars/12/34/d818622fe5c20eeb.jpg",
+    "/demo/media/cars/12/34/e5629b9cd771a662.jpg",
+    "/demo/media/cars/12/34/7310224814610091.jpg",
+    "/demo/media/cars/12/34/7b29d7bb8ac03cc8.jpg"
+   ],
+   "photo_credit": "",
+   "offer_companies": [
+    "demo-premium-leasing",
+    "demo-tbc-leasing"
+   ]
+  },
   {
    "id": 33,
    "make": "Volkswagen",
