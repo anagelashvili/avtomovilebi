@@ -80,7 +80,7 @@ export default function OverviewPage() {
         <div className="flex flex-wrap items-end gap-2.5">
           <label className="flex flex-col gap-1 text-sm font-semibold">
             თვე
-            <input type="month" value={month} max={thisMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} className="min-h-11 rounded-md border border-field bg-white px-3" />
+            <input type="month" value={month} max={thisMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} className="min-h-11 rounded-md border border-field bg-card px-3" />
           </label>
           <button type="button" onClick={generate} disabled={busy} className={btn}>ინვოისების შექმნა ამ თვისთვის</button>
         </div>

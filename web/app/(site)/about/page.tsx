@@ -22,7 +22,7 @@ export default function AboutPage() {
       </p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {CARDS.map((c) => (
-          <li key={c.title} className="rounded-[14px] border border-line bg-white p-6">
+          <li key={c.title} className="rounded-[14px] border border-line bg-card p-6">
             <h2 className="text-lg font-bold">{c.title}</h2>
             <p className="mt-1.5 text-muted">{c.text}</p>
           </li>

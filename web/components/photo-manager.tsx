@@ -97,7 +97,7 @@ export function PhotoManager({
               {i === 0 && !compact && (
                 <span className="absolute left-1 top-1 rounded bg-brand px-1.5 text-xs font-bold text-white">მთავარი</span>
               )}
-              <div className="absolute inset-x-0 bottom-0 flex justify-between bg-ink/70 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
+              <div className="absolute inset-x-0 bottom-0 flex justify-between bg-[#14243b]/70 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
                 {i > 0 ? (
                   <button type="button" onClick={() => makeMain(p.id)} disabled={busy} className="px-1.5 py-1 text-xs font-semibold text-white" aria-label="მთავარ ფოტოდ დაყენება">
                     ★

@@ -27,7 +27,7 @@ type MyApp = {
   signed_at: string | null;
 };
 
-const field = "min-h-11 w-full rounded-md border border-field bg-white px-3";
+const field = "min-h-11 w-full rounded-md border border-field bg-card px-3";
 const btn = "min-h-11 rounded-md bg-brand px-5 font-bold text-white hover:bg-brand-dark disabled:opacity-60";
 
 /** Phone → SMS code → list of the buyer's applications. */
@@ -100,7 +100,7 @@ export function MyApplications() {
   if (apps) {
     return (
       <div className="flex flex-col gap-4">
-        {apps.length === 0 && <p className="rounded-lg border border-line bg-white p-6 text-muted">ამ ნომრით განაცხადები არ მოიძებნა.</p>}
+        {apps.length === 0 && <p className="rounded-lg border border-line bg-card p-6 text-muted">ამ ნომრით განაცხადები არ მოიძებნა.</p>}
         {apps.map((a) => <ApplicationCard key={a.code} app={a} />)}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/cars" className="font-semibold text-brand">← ავტომობილების ნახვა</Link>
@@ -113,7 +113,7 @@ export function MyApplications() {
   }
 
   return (
-    <div className="max-w-md rounded-lg border border-line bg-white p-6">
+    <div className="max-w-md rounded-lg border border-line bg-card p-6">
       {step === "phone" ? (
         <form onSubmit={keepValues(requestCode)} className="flex flex-col gap-3">
           <label className="flex flex-col gap-1.5 font-semibold">
@@ -156,7 +156,7 @@ function ApplicationCard({ app }: { app: MyApp }) {
   const reached = { new: 0, arrived: 1, signed: 2, rejected: 1 }[app.status];
   const dates = [app.created_at, app.opened_at, app.signed_at];
   return (
-    <article className="rounded-lg border border-line bg-white p-5">
+    <article className="rounded-lg border border-line bg-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           {app.car_id ? (

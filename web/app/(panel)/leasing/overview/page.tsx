@@ -46,7 +46,7 @@ export default function LeasingOverview() {
           {data && <p className="mt-1 text-muted">{dayLabel(data.from)} – {dayLabel(data.to)}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="პერიოდი" className="flex rounded-[10px] border border-line bg-white p-1">
+          <div role="group" aria-label="პერიოდი" className="flex rounded-[10px] border border-line bg-card p-1">
             {PERIODS.map((p) => (
               <button
                 key={p.days}
@@ -61,7 +61,7 @@ export default function LeasingOverview() {
           </div>
           <a
             href={`/api/leasing/overview/report/?days=${days}`}
-            className="inline-flex min-h-11 items-center rounded-[10px] border border-line bg-white px-4 font-semibold text-ink hover:border-brand hover:text-brand"
+            className="inline-flex min-h-11 items-center rounded-[10px] border border-line bg-card px-4 font-semibold text-ink hover:border-brand hover:text-brand"
           >
             ანგარიშის ჩამოტვირთვა
           </a>

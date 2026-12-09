@@ -150,7 +150,7 @@ export function Select({
           onBlur={(e) => {
             if (!root.current?.contains(e.relatedTarget as Node)) setOpen(false);
           }}
-          className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-md border bg-white px-3 text-left font-normal transition-colors ${
+          className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-md border bg-card px-3 text-left font-normal transition-colors ${
             open ? "border-brand ring-2 ring-brand/20" : "border-field hover:border-brand/60"
           } focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30`}
         >
@@ -177,7 +177,7 @@ export function Select({
             id={`${id}-list`}
             role="listbox"
             aria-labelledby={`${id}-label`}
-            className="absolute left-0 top-full z-30 mt-1.5 max-h-72 w-full min-w-max overflow-auto rounded-lg border border-line bg-white p-1 shadow-[0_12px_32px_rgba(30,27,46,.16)]"
+            className="absolute left-0 top-full z-30 mt-1.5 max-h-72 w-full min-w-max overflow-auto rounded-lg border border-line bg-card p-1 shadow-[0_12px_32px_rgba(30,27,46,.16)]"
           >
             {options.map((o, i) => (
               <li

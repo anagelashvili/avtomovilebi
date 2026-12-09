@@ -63,7 +63,7 @@ export default function LeasingHome() {
             type="button"
             aria-pressed={filter === f.value}
             onClick={() => setFilter(f.value)}
-            className={`min-h-11 rounded-full px-4 font-semibold ${filter === f.value ? "bg-brand text-white" : "bg-white text-brand-dark ring-1 ring-line"}`}
+            className={`min-h-11 rounded-full px-4 font-semibold ${filter === f.value ? "bg-brand text-white" : "bg-card text-brand-dark ring-1 ring-line"}`}
           >
             {f.label}
           </button>

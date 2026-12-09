@@ -57,7 +57,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
       </div>
       <FilterBar sp={sp} filters={filters} filtered={filtered} />
       {data.count === 0 ? (
-        <div className="rounded-[14px] border border-line bg-white p-8 text-center">
+        <div className="rounded-[14px] border border-line bg-card p-8 text-center">
           <b>ამ ფილტრით ავტომობილი ვერ მოიძებნა.</b>
           <div className="mt-2"><Link href="/cars" className="font-semibold">ფილტრის გასუფთავება</Link></div>
         </div>
@@ -72,7 +72,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
               href={`/cars?${toQuery(sp, { page: p === 1 ? null : String(p) })}`}
               aria-current={p === page ? "page" : undefined}
               className={`flex size-11 items-center justify-center rounded-[10px] font-semibold ${
-                p === page ? "bg-brand text-white hover:text-white" : "border border-line bg-white text-ink"
+                p === page ? "bg-brand text-white hover:text-white" : "border border-line bg-card text-ink"
               }`}
             >
               {p}
@@ -84,7 +84,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
   );
 }
 
-const field = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-white px-3.5 font-normal placeholder:text-[#8a97a8]";
+const field = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-card px-3.5 font-normal placeholder:text-[#8a97a8]";
 
 /** Short and optional: price, monthly payment and make. */
 function FilterBar({ sp, filters, filtered }: { sp: Params; filters: Filters; filtered: boolean }) {

@@ -81,7 +81,7 @@ function PanelHeader({ me, pathname, onLogout }: { me: Me; pathname: string; onL
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-4 py-3.5 sm:px-10 print:hidden">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-card px-4 py-3.5 sm:px-10 print:hidden">
         <span className="flex items-center gap-2.5">
           {me.organization?.logo ? (
             // eslint-disable-next-line @next/next/no-img-element -- the company's own logo from the API
@@ -98,7 +98,7 @@ function PanelHeader({ me, pathname, onLogout }: { me: Me; pathname: string; onL
           </button>
         </span>
       </header>
-      <nav aria-label="პანელის მენიუ" className="border-b border-line bg-white px-4 sm:px-10 print:hidden">
+      <nav aria-label="პანელის მენიუ" className="border-b border-line bg-card px-4 sm:px-10 print:hidden">
         <ul className="flex flex-wrap gap-x-6">
           {sections.flatMap((s) => s.nav).map((item) => {
             const active =

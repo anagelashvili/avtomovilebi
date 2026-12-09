@@ -6,18 +6,67 @@
    data-hero; the header then sits on the photo in white. */
 @custom-variant over (&:where(body:has([data-hero]) *));
 
+/* Light by default (the brief's white page); a visitor can switch to dark
+   with the button in the header or the menu (see ThemeToggle). */
+:root {
+  --ink: #14243b;
+  --muted: #5a6a80;
+  --page: #ffffff;
+  --block: #f3f5f8;
+  --card: #ffffff;
+  --line: #e1e6ee;
+  --field: #cdd5e0;
+  --photo: #f3f5f8;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-soft: #eff4ff;
+  --brand-tint: #dbe6fd;
+  --footer: #14243b;
+  --footer-text: #c9d3e0;
+  --link: #2563eb;
+  --link-hover: #1d4ed8;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #eef2f8;
+  --muted: #9fb0c8;
+  --page: #0b1220;
+  --block: #101a2c;
+  --card: #141e31;
+  --line: #243149;
+  --field: #3a4a66;
+  --photo: #1b263b;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-soft: #16264a;
+  --brand-tint: #24407a;
+  --footer: #060a12;
+  --footer-text: #b4c1d4;
+  --link: #8cb0fa;
+  --link-hover: #b3cbfc;
+  color-scheme: dark;
+}
+
+/* Blue text on the dark page is lighter, so it stays readable. */
+:root[data-theme="dark"] .text-brand,
+:root[data-theme="dark"] .hover\:text-brand:hover {
+  color: var(--link);
+}
+
 @theme inline {
-  --color-ink: #14243b;
-  --color-muted: #5a6a80;
-  --color-page: #ffffff;
-  --color-block: #f3f5f8;
-  --color-line: #e1e6ee;
-  --color-field: #cdd5e0;
-  --color-photo: #f3f5f8;
-  --color-brand: #2563eb;
-  --color-brand-dark: #1d4ed8;
-  --color-brand-soft: #eff4ff;
-  --color-brand-tint: #dbe6fd;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-block: var(--block);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-photo: var(--photo);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
   --color-cta: #2563eb;
   --color-cta-dark: #1d4ed8;
   --color-sun: #2563eb;
@@ -25,8 +74,8 @@
   --color-sun-ink: #1d4ed8;
   --color-ok: #15803d;
   --color-ok-soft: #e8f5ec;
-  --color-footer: #14243b;
-  --color-footer-text: #c9d3e0;
+  --color-footer: var(--footer);
+  --color-footer-text: var(--footer-text);
   --font-sans: var(--font-georgian), system-ui, sans-serif;
 }
 
@@ -44,10 +93,10 @@ body {
 /* Links are the accent colour unless a component says otherwise. */
 @layer base {
   a {
-    color: var(--color-brand);
+    color: var(--link);
   }
   a:hover {
-    color: var(--color-brand-dark);
+    color: var(--link-hover);
   }
 }
 

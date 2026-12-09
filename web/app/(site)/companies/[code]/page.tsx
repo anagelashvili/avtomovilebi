@@ -75,7 +75,7 @@ async function CompanyView({
               {company.logo ? (
                 <Image src={company.logo} alt="" fill sizes="128px" className="object-contain p-2.5 lg:p-4" />
               ) : (
-                <span className="flex size-full items-center justify-center text-3xl font-black text-ink">{company.name[0]}</span>
+                <span className="flex size-full items-center justify-center text-3xl font-black text-[#14243b]">{company.name[0]}</span>
               )}
             </span>
             <div className="min-w-0">
@@ -177,7 +177,7 @@ async function ShowroomCars({
   const { results, count } = await getCars(query.toString());
   if (!results.length) {
     return (
-      <p className="rounded-2xl border border-line bg-white p-6 text-muted">
+      <p className="rounded-2xl border border-line bg-card p-6 text-muted">
         {monthly
           ? `${n(monthly)} ₾-მდე თვეში ამ კომპანიას ავტომობილი ჯერ არ აქვს.`
           : `კომპანიას ${company.name} ჯერ ავტომობილები არ აქვს განთავსებული.`}

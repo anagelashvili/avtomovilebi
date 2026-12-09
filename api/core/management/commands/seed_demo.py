@@ -39,7 +39,17 @@ LEASING = [
     ("demo-centrali", "ცენტრალი"),
     ("demo-skapi", "სკაპი"),
     ("demo-tera", "Tera Auto"),
+    ("demo-premium-leasing", "პრემიუმ ლიზინგი"),
 ]
+# Contacts a company publishes itself (Premium Leasing on plcars.ge); the
+# others keep the placeholders, which the site hides.
+CONTACTS = {
+    "demo-premium-leasing": {
+        "phone": "+995 577 128 577",
+        "email": "carsale@pl.ge",
+        "address": "თბილისი, ქართულ-ამერიკული მეგობრობის გამზირი №3",
+    },
+}
 # Removed on every run too, so older demo data doesn't linger.
 OLD_CODES = ["demo-dealer", "demo-leasing-a", "demo-leasing-b", "demo-leasing-c"]
 
@@ -87,7 +97,8 @@ class Command(BaseCommand):
         companies = {
             code: Organization.objects.create(
                 name=name, code=code, is_dealer=True, is_leasing=True,
-                phone="[ტელეფონი]", address="[მისამართი]", commission_value=300,
+                commission_value=300,
+                **CONTACTS.get(code, {"phone": "[ტელეფონი]", "address": "[მისამართი]"}),
             )
             for code, name in LEASING
         }
@@ -108,7 +119,16 @@ class Command(BaseCommand):
                 transmission=c["transmission"], mileage_km=c["mileage_km"], price_gel=c["price_gel"],
                 city=c["city"], status=Car.Status.ACTIVE if photo.exists() else Car.Status.DRAFT,
             )
-            if photo.exists():
+            # A company's own photos of the car (Premium Leasing's from
+            # plcars.ge) replace the stand-in, all of them, in order.
+            own = sorted((folder / c["photos"]).glob("*.jpg")) if c.get("photos") else []
+            for pos, p in enumerate(own):
+                with open(p, "rb") as f:
+                    CarPhoto.objects.create(car=car, image=File(f, name=f"{car.external_id}-{p.name}"), position=pos)
+            if own:
+                car.status = Car.Status.ACTIVE
+                car.save(update_fields=["status"])
+            elif photo.exists():
                 cr = credits.get(photo.name, {})
                 credit = f"{cr.get('artist') or 'Wikimedia Commons'} · {cr.get('license', '')}".strip(" ·")
                 with open(photo, "rb") as f:

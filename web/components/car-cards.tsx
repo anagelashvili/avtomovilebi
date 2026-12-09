@@ -21,7 +21,7 @@ export function CarCard({ car, company }: { car: Car; company?: string }) {
   const monthly = offer?.monthly_gel ?? car.monthly_from;
   const km = car.mileage_km ? `${n(car.mileage_km)} კმ` : "—";
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_12px_32px_rgba(20,36,59,.10)] focus-within:shadow-[0_12px_32px_rgba(20,36,59,.10)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-[0_12px_32px_rgba(20,36,59,.10)] focus-within:shadow-[0_12px_32px_rgba(20,36,59,.10)]">
       <div className="px-5 pt-[18px]">
         <h3 className="text-lg font-bold leading-snug">
           {/* The whole card is clickable through this link's ::after. */}
@@ -63,8 +63,21 @@ export function CarCard({ car, company }: { car: Car; company?: string }) {
   );
 }
 
-/** Three cards a row on a computer, one on a phone. */
-export function CarGrid({ cars, company }: { cars: Car[]; company?: string }) {
+/** Three cards a row on a computer, one on a phone. With `row`, a phone
+ * shows them side by side instead, swiped sideways with the next card
+ * peeking in, so the page stays short. */
+export function CarGrid({ cars, company, row }: { cars: Car[]; company?: string; row?: boolean }) {
+  if (row) {
+    return (
+      <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
+        {cars.map((car) => (
+          <li key={car.id} className="flex w-[84%] flex-none snap-start sm:w-auto [&>article]:w-full">
+            <CarCard car={car} company={company} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
       {cars.map((car) => <CarCard key={car.id} car={car} company={company} />)}

@@ -5,7 +5,7 @@ import { startTransition, useActionState } from "react";
 import { submitApplication, type ApplyState } from "@/lib/apply";
 import { keepValues } from "@/lib/forms";
 
-const input = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-white px-3.5 placeholder:text-[#8a97a8]";
+const input = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-card px-3.5 placeholder:text-[#8a97a8]";
 const label = "block text-[13.5px] font-semibold";
 const errorText = "mt-1 block text-sm font-normal text-[#b42318]";
 
@@ -31,7 +31,7 @@ export function LeadForm({
   className?: string;
 }) {
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, { status: "idle" });
-  const box = `scroll-mt-6 rounded-[14px] border border-line bg-white p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)] sm:p-8 ${className}`;
+  const box = `scroll-mt-6 rounded-[14px] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)] sm:p-8 ${className}`;
 
   if (state.status === "sent") {
     return (
@@ -126,7 +126,7 @@ function Field({
 /** Phones: keeps an "apply" button on screen that jumps to the form. */
 export function StickyApply({ href = "#apply", text = "განაცხადი" }: { href?: string; text?: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-4 pb-4 pt-3 shadow-[0_-6px_20px_rgba(20,36,59,.08)] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card px-4 pb-4 pt-3 shadow-[0_-6px_20px_rgba(20,36,59,.08)] lg:hidden">
       <a href={href} className="flex min-h-12 items-center justify-center rounded-[10px] bg-brand font-semibold text-white hover:text-white">
         {text}
       </a>

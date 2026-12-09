@@ -26,7 +26,7 @@ export function ShareLink({ path, title, onPhoto = false }: { path: string; titl
       type="button"
       onClick={share}
       className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-5 font-semibold ${
-        onPhoto ? "border-white/40 bg-white/10 text-white hover:border-white" : "border-brand bg-white text-brand hover:bg-brand-soft"
+        onPhoto ? "border-white/40 bg-white/10 text-white hover:border-white" : "border-brand bg-card text-brand hover:bg-brand-soft"
       }`}
     >
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

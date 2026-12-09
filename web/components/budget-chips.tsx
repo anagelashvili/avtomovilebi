@@ -18,11 +18,11 @@ export function BudgetChips({ path, anchor, tone = "dark" }: { path: string; anc
 /** The same buttons before the address is known (no JavaScript yet). */
 export function Chips({ path, anchor, tone = "dark", active = "" }: { path: string; anchor: string; tone?: "dark" | "light"; active?: string }) {
   const items = [...BUDGETS.map((v) => ({ value: String(v), text: label(v) })), { value: "", text: "ნებისმიერი" }];
-  const on = tone === "dark" ? "border-white bg-white text-ink hover:text-ink" : "border-ink bg-ink text-white hover:text-white";
+  const on = tone === "dark" ? "border-white bg-white text-[#14243b] hover:text-[#14243b]" : "border-ink bg-ink text-page hover:text-page";
   const off =
     tone === "dark"
       ? "border-white/35 bg-white/10 text-white hover:border-white hover:text-white"
-      : "border-line bg-white text-ink hover:border-brand hover:text-brand";
+      : "border-line bg-card text-ink hover:border-brand hover:text-brand";
   return (
     <ul className="-mr-4 flex gap-2 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0" aria-label="თვიური გადასახადი">
       {items.map((it) => {

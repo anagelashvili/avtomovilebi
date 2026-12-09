@@ -13,7 +13,7 @@ function initial(name: string) {
 export function CompanyAvatar({ company, size = 52 }: { company: Company; size?: number }) {
   return (
     <span
-      className="relative inline-flex flex-none items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white font-bold text-ink"
+      className="relative inline-flex flex-none items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white font-bold text-[#14243b]"
       style={{ width: size, height: size, fontSize: size * 0.42 }}
       aria-hidden={company.logo ? undefined : true}
     >
@@ -33,7 +33,7 @@ export function cars(n: number) {
 /** Logo, name, lowest price, number of cars and a link to the company. */
 export function CompanyCard({ company }: { company: Company }) {
   return (
-    <article className="relative flex h-full flex-col gap-3 rounded-[14px] border border-line bg-white p-[18px] transition-shadow hover:shadow-[0_10px_28px_rgba(20,36,59,.10)]">
+    <article className="relative flex h-full flex-col gap-3 rounded-[14px] border border-line bg-card p-[18px] transition-shadow hover:shadow-[0_10px_28px_rgba(20,36,59,.10)]">
       <CompanyAvatar company={company} />
       <div className="min-w-0">
         <h3 className="truncate font-semibold">{company.name}</h3>

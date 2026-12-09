@@ -26,9 +26,16 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before the page paints, so a visitor who chose the dark theme (see
+// ThemeToggle) never sees a white flash.
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ka" className={`${georgian.variable} h-full antialiased`}>
+    <html lang="ka" className={`${georgian.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans text-[15px]">{children}</body>
     </html>
   );

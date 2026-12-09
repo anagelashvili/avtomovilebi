@@ -1,5 +1,5 @@
 {
-  "_about": "Demo cars: make, model, year, engine, gearbox, mileage, price and city as listed on each company's myauto.ge dealer page on 2026-10-21 (first 3 passenger cars). Photos are not theirs: free-licence photos of the same model from Wikimedia Commons (see demo-photos/credits.json). Body type is our guess from the model.",
+  "_about": "Demo cars: make, model, year, engine, gearbox, mileage, price and city as listed on each company's myauto.ge dealer page on 2026-10-21 (first 3 passenger cars). Photos are not theirs: free-licence photos of the same model from Wikimedia Commons (see demo-photos/credits.json). Body type is our guess from the model. Premium Leasing's cars are from plcars.ge (its own catalogue) on 2026-12-09; their lot is in Tbilisi. Their photos are their own (api/demo-photos/premium-leasing/, downloaded with their consent); the Tiida has none on plcars.ge, so it keeps a stand-in.",
   "companies": {
     "demo-tbc-leasing": "https://myauto.ge/ka/dealers/947276",
     "demo-credo": "https://myauto.ge/ka/dealers/867507",
@@ -11,7 +11,8 @@
     "demo-dizi": "https://myauto.ge/ka/dealers/4411485",
     "demo-centrali": "https://myauto.ge/ka/dealers/3292961",
     "demo-skapi": "https://myauto.ge/ka/dealers/872867",
-    "demo-tera": "https://myauto.ge/ka/dealers/3493321"
+    "demo-tera": "https://myauto.ge/ka/dealers/3493321",
+    "demo-premium-leasing": "https://plcars.ge/catalog"
   },
   "cars": [
     {"company": "demo-tbc-leasing", "make": "Mercedes-Benz", "model": "S 350", "year": 2014, "engine": "3.0", "fuel": "diesel", "transmission": "automatic", "mileage_km": 129276, "price_gel": 57900, "city": "თბილისი", "body": "sedan", "photo_search": "Mercedes-Benz S-Class W222"},
@@ -46,6 +47,11 @@
     {"company": "demo-skapi", "make": "Ford", "model": "Transit", "year": 2003, "engine": "2.4", "fuel": "diesel", "transmission": "manual", "mileage_km": 0, "price_gel": 10500, "city": "თბილისი", "body": "minivan", "photo_search": "Ford Transit 2.4 TDCi"},
     {"company": "demo-tera", "make": "Nissan", "model": "Tiida", "year": 2004, "engine": "1.5", "fuel": "petrol", "transmission": "automatic", "mileage_km": 209000, "price_gel": 5720, "city": "თბილისი", "body": "hatchback", "photo_search": "Nissan Tiida hatchback"},
     {"company": "demo-tera", "make": "Nissan", "model": "Juke", "year": 2012, "engine": "1.6", "fuel": "petrol", "transmission": "automatic", "mileage_km": 227200, "price_gel": 8310, "city": "თბილისი", "body": "suv", "photo_search": "Nissan Juke F15"},
-    {"company": "demo-tera", "make": "Volkswagen", "model": "Jetta", "year": 2010, "engine": "2.5", "fuel": "gas", "transmission": "automatic", "mileage_km": 248000, "price_gel": 8830, "city": "თბილისი", "body": "sedan", "photo_search": "Volkswagen Jetta V"}
+    {"company": "demo-tera", "make": "Volkswagen", "model": "Jetta", "year": 2010, "engine": "2.5", "fuel": "gas", "transmission": "automatic", "mileage_km": 248000, "price_gel": 8830, "city": "თბილისი", "body": "sedan", "photo_search": "Volkswagen Jetta V"},
+    {"company": "demo-premium-leasing", "make": "Toyota", "model": "Camry", "year": 2016, "engine": "2.5", "fuel": "hybrid", "transmission": "automatic", "mileage_km": 313972, "price_gel": 18000, "city": "თბილისი", "body": "sedan", "photo_search": "Toyota Camry XV50", "photos": "premium-leasing/camry"},
+    {"company": "demo-premium-leasing", "make": "Hyundai", "model": "Elantra", "year": 2015, "engine": "2.0", "fuel": "petrol", "transmission": "automatic", "mileage_km": 166582, "price_gel": 15000, "city": "თბილისი", "body": "sedan", "photo_search": "Hyundai Elantra", "photos": "premium-leasing/elantra"},
+    {"company": "demo-premium-leasing", "make": "Toyota", "model": "Prius", "year": 2013, "engine": "1.8", "fuel": "hybrid", "transmission": "automatic", "mileage_km": 343876, "price_gel": 13000, "city": "თბილისი", "body": "hatchback", "photo_search": "Toyota Prius XW30", "photos": "premium-leasing/prius"},
+    {"company": "demo-premium-leasing", "make": "Ford", "model": "Fusion", "year": 2014, "engine": "2.0", "fuel": "hybrid", "transmission": "automatic", "mileage_km": 411532, "price_gel": 12000, "city": "თბილისი", "body": "sedan", "photo_search": "Ford Fusion Hybrid", "photos": "premium-leasing/fusion"},
+    {"company": "demo-premium-leasing", "make": "Nissan", "model": "Tiida", "year": 2005, "engine": "1.5", "fuel": "petrol", "transmission": "automatic", "mileage_km": 258340, "price_gel": 4000, "city": "თბილისი", "body": "hatchback", "photo_search": "Nissan Tiida"}
   ]
 }

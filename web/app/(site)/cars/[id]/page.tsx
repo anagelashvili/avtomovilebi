@@ -76,7 +76,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
               <Image src={car.photos[0]} alt={name} fill priority quality={90} sizes="(max-width: 1024px) 100vw, 700px" className="object-cover" />
             )}
             {car.photo_credit && (
-              <span className="absolute bottom-3 left-3 max-w-[90%] truncate rounded-full bg-ink/70 px-3 py-0.5 text-xs text-white">
+              <span className="absolute bottom-3 left-3 max-w-[90%] truncate rounded-full bg-[#14243b]/70 px-3 py-0.5 text-xs text-white">
                 ფოტო: {car.photo_credit}
               </span>
             )}
@@ -93,7 +93,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
           <h1 className="text-[28px] font-bold leading-tight">
             {name} <span className="font-medium text-muted">{car.year}</span>
           </h1>
-          <dl className="grid gap-x-8 rounded-[14px] border border-line bg-white px-5 sm:grid-cols-2">
+          <dl className="grid gap-x-8 rounded-[14px] border border-line bg-card px-5 sm:grid-cols-2">
             {specs.filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-b border-line py-3">
                 <dt className="text-muted">{k}</dt>
@@ -102,7 +102,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
             ))}
           </dl>
           {car.condition && (
-            <section aria-labelledby="condition" className="rounded-[14px] border border-line bg-white p-5">
+            <section aria-labelledby="condition" className="rounded-[14px] border border-line bg-card p-5">
               <h2 id="condition" className="mb-1.5 font-bold">მდგომარეობა</h2>
               <p className="whitespace-pre-line">{car.condition}</p>
             </section>
@@ -111,7 +111,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         <div className="flex flex-col gap-5 lg:sticky lg:top-5">
-          <section aria-label="დაფინანსება" className="rounded-[14px] border border-line bg-white p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)]">
+          <section aria-label="დაფინანსება" className="rounded-[14px] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)]">
             <div className="text-[15px] text-muted">ფასი {gel(car.price_gel)}</div>
             {offer && (
               <>

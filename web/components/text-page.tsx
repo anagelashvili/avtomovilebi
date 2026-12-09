@@ -8,7 +8,7 @@ export function TextPage({ title, children }: { title: string; children: React.R
         <Link href="/" className="text-muted hover:text-brand">მთავარი</Link> / {title}
       </nav>
       <h1 className="mb-5 text-[28px] font-bold">{title}</h1>
-      <div className="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-6 leading-relaxed sm:p-8">{children}</div>
+      <div className="flex flex-col gap-4 rounded-[14px] border border-line bg-card p-6 leading-relaxed sm:p-8">{children}</div>
     </div>
   );
 }

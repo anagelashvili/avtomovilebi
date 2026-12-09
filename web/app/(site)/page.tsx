@@ -54,7 +54,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
       <section id="cars" aria-labelledby="cars-title" className="scroll-mt-4 bg-block py-10 lg:py-16">
         <div className={wrap}>
-          <Suspense fallback={<div aria-busy="true" className="h-[520px] animate-pulse rounded-2xl bg-white" />}>
+          <Suspense fallback={<div aria-busy="true" className="h-[520px] animate-pulse rounded-2xl bg-card" />}>
             <BudgetCars searchParams={searchParams} />
           </Suspense>
         </div>
@@ -94,13 +94,13 @@ async function BudgetCars({ searchParams }: { searchParams: Promise<Record<strin
         <Link href={all} className="hidden items-center gap-2 whitespace-nowrap font-semibold sm:inline-flex">ყველა ავტომობილი {arrow}</Link>
       </div>
       {results.length ? (
-        <CarGrid cars={results.slice(0, 3)} />
+        <CarGrid cars={results.slice(0, 3)} row />
       ) : (
-        <p className="rounded-2xl border border-line bg-white p-6 text-muted">ამ ბიუჯეტით ავტომობილი ჯერ არ არის. სცადეთ სხვა თანხა ან გამოგვიგზავნეთ განაცხადი.</p>
+        <p className="rounded-2xl border border-line bg-card p-6 text-muted">ამ ბიუჯეტით ავტომობილი ჯერ არ არის. სცადეთ სხვა თანხა ან გამოგვიგზავნეთ განაცხადი.</p>
       )}
       <Link
         href={all}
-        className="mt-5 flex min-h-12 items-center justify-center rounded-[10px] border border-line bg-white font-semibold text-ink sm:hidden"
+        className="mt-5 flex min-h-12 items-center justify-center rounded-[10px] border border-line bg-card font-semibold text-ink sm:hidden"
       >
         ყველა ავტომობილი
       </Link>
@@ -126,7 +126,7 @@ async function Partners() {
                 href={`/companies/${c.code}`}
                 aria-label={c.name}
                 title={c.name}
-                className="relative flex h-[52px] items-center justify-center rounded-xl border border-line bg-white px-3 font-bold text-ink hover:border-brand sm:h-16"
+                className="relative flex h-[52px] items-center justify-center rounded-xl border border-line bg-white px-3 font-bold text-[#14243b] hover:border-brand sm:h-16"
               >
                 {c.logo ? <Image src={c.logo} alt="" fill sizes="200px" className="object-contain p-2.5" /> : c.name}
               </Link>

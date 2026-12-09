@@ -3,9 +3,9 @@
 export const btn =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand px-5 font-bold text-white hover:bg-brand-dark disabled:opacity-60";
 export const btn2 =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-[1.5px] border-brand bg-white px-[18px] font-semibold text-brand hover:bg-brand-soft disabled:opacity-60";
-export const input = "min-h-11 w-full rounded-md border border-field bg-white px-3";
-export const card = "rounded-lg border border-line bg-white";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-[1.5px] border-brand bg-card px-[18px] font-semibold text-brand hover:bg-brand-soft disabled:opacity-60";
+export const input = "min-h-11 w-full rounded-md border border-field bg-card px-3";
+export const card = "rounded-lg border border-line bg-card";
 export const th = "px-3 py-2.5 text-[13px] font-normal text-muted";
 export const td = "px-3 py-3.5";
 
