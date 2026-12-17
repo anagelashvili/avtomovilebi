@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { useI18n } from "@/components/lang-provider";
+import Link from "@/components/link";
 import { startTransition, useActionState } from "react";
 import { submitApplication, type ApplyState } from "@/lib/apply";
 import { keepValues } from "@/lib/forms";
@@ -19,7 +20,7 @@ type Target =
  * that company, car: the company whose car it is). */
 export function LeadForm({
   target,
-  title = "დაფინანსების მოთხოვნა",
+  title,
   intro,
   id = "apply",
   className = "",
@@ -30,6 +31,7 @@ export function LeadForm({
   id?: string;
   className?: string;
 }) {
+  const { lang, t, name } = useI18n();
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, { status: "idle" });
   const box = `scroll-mt-24 rounded-lg border border-line bg-card p-6 sm:p-8 ${className}`;
 
@@ -40,24 +42,24 @@ export function LeadForm({
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12.5l5 5L20 6.5" />
           </svg>
-          განაცხადი გაგზავნილია
+          {t("განაცხადი გაგზავნილია", "Application sent")}
         </p>
         <p className="mt-3">
           {state.companies.length === 1
-            ? `განაცხადი მიიღო კომპანიამ ${state.companies[0]}.`
-            : `განაცხადი მიიღო ${state.companies.length} პარტნიორმა კომპანიამ.`}{" "}
-          კომპანიაში მისვლისას დაასახელეთ კოდი — მხოლოდ მაშინ ხედავს კომპანია თქვენს მონაცემებს.
+            ? t(`განაცხადი მიიღო კომპანიამ ${state.companies[0]}.`, `${name(state.companies[0])} has received your application.`)
+            : t(`განაცხადი მიიღო ${state.companies.length} პარტნიორმა კომპანიამ.`, `${state.companies.length} partner companies have received your application.`)}{" "}
+          {t("კომპანიაში მისვლისას დაასახელეთ კოდი — მხოლოდ მაშინ ხედავს კომპანია თქვენს მონაცემებს.", "Give the code when you visit the company. Only then can it see your details.")}
         </p>
         <ul className="mt-3 flex flex-col gap-1.5">
           {state.codes.map((code, i) => (
             <li key={code} className="flex justify-between gap-3 rounded-md bg-block px-3.5 py-2">
-              <span>{state.companies[i]}</span>
+              <span>{name(state.companies[i])}</span>
               <b className="tracking-wider">{code}</b>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-muted">{state.codes.length === 1 ? "კოდს" : "კოდებს"} SMS-ითაც მიიღებთ.</p>
-        <Link href="/my" className="mt-4 inline-block font-semibold">განაცხადის სტატუსის ნახვა →</Link>
+        <p className="mt-3 text-sm text-muted">{state.codes.length === 1 ? t("კოდს SMS-ითაც მიიღებთ.", "You will also get the code by SMS.") : t("კოდებს SMS-ითაც მიიღებთ.", "You will also get the codes by SMS.")}</p>
+        <Link href="/my" className="mt-4 inline-block font-semibold">{t("განაცხადის სტატუსის ნახვა", "See application status")} →</Link>
       </div>
     );
   }
@@ -72,22 +74,23 @@ export function LeadForm({
       onSubmit={keepValues((data) => startTransition(() => action(data)))}
       className={box}
     >
-      <h2 className="text-[21px] font-bold">{title}</h2>
+      <h2 className="text-[21px] font-bold">{title ?? t("დაფინანსების მოთხოვნა", "Request financing")}</h2>
       {intro && <p className="mt-1 text-sm text-muted">{intro}</p>}
+      <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="kind" value={target.kind} />
       {target.kind === "car" && <input type="hidden" name="car" value={target.car} />}
       {target.kind === "company" && <input type="hidden" name="company" value={target.company} />}
       {/* Honeypot: hidden from people, often filled in by bots. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px opacity-0" />
       <div className="mt-5 flex flex-col gap-4">
-        <Field name="full_name" text="სახელი და გვარი" error={err.full_name} required autoComplete="name" />
-        <Field name="phone" text="მობილური" error={err.phone} required type="tel" autoComplete="tel" placeholder="5XX XX XX XX" />
-        <Field name="budget" text="სასურველი ბიუჯეტი, ₾ თვეში" error={err.budget} required inputMode="numeric" placeholder="მაგ. 600" />
+        <Field name="full_name" text={t("სახელი და გვარი", "First and last name")} error={err.full_name} required autoComplete="name" />
+        <Field name="phone" text={t("მობილური", "Mobile")} error={err.phone} required type="tel" autoComplete="tel" placeholder="5XX XX XX XX" />
+        <Field name="budget" text={t("სასურველი ბიუჯეტი, ₾ თვეში", "Budget, ₾ per month")} error={err.budget} required inputMode="numeric" placeholder={t("მაგ. 600", "e.g. 600")} />
         <label className="flex items-start gap-2.5 text-[13.5px] leading-normal">
           <input type="checkbox" name="consent" required className="mt-0.5 size-[18px] flex-none accent-brand" />
           <span>
-            ვეთანხმები ჩემი მონაცემების დამუშავებას და შესაბამის პარტნიორ კომპანიებთან გაზიარებას.{" "}
-            <Link href="/privacy">კონფიდენციალურობა</Link>
+            {t("ვეთანხმები ჩემი მონაცემების დამუშავებას და შესაბამის პარტნიორ კომპანიებთან გაზიარებას.", "I agree to my data being processed and shared with the relevant partner companies.")}{" "}
+            <Link href="/privacy">{t("კონფიდენციალურობა", "Privacy")}</Link>
           </span>
         </label>
         {err.consent && <span className={errorText}>{err.consent}</span>}
@@ -98,7 +101,7 @@ export function LeadForm({
           disabled={pending}
           className="min-h-12 rounded-md bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
         >
-          {pending ? "იგზავნება…" : "განაცხადის გაგზავნა"}
+          {pending ? t("იგზავნება…", "Sending…") : t("განაცხადის გაგზავნა", "Send application")}
         </button>
       </div>
     </form>
@@ -124,11 +127,12 @@ function Field({
 }
 
 /** Phones: keeps an "apply" button on screen that jumps to the form. */
-export function StickyApply({ href = "#apply", text = "განაცხადი" }: { href?: string; text?: string }) {
+export function StickyApply({ href = "#apply", text }: { href?: string; text?: string }) {
+  const { t } = useI18n();
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card px-4 pb-4 pt-3 lg:hidden">
       <a href={href} className="flex min-h-12 items-center justify-center rounded-md bg-brand font-semibold text-white hover:text-white">
-        {text}
+        {text ?? t("განაცხადი", "Apply")}
       </a>
     </div>
   );

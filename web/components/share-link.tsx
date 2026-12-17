@@ -1,9 +1,11 @@
 "use client";
 
+import { useI18n } from "@/components/lang-provider";
 import { useState } from "react";
 
 /** Copies the page's permanent link (falls back to the share sheet on phones). */
 export function ShareLink({ path, title, onPhoto = false }: { path: string; title: string; onPhoto?: boolean }) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -33,7 +35,7 @@ export function ShareLink({ path, title, onPhoto = false }: { path: string; titl
         <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
         <path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
       </svg>
-      <span aria-live="polite">{copied ? "ბმული დაკოპირდა" : "ბმულის გაზიარება"}</span>
+      <span aria-live="polite">{copied ? t("ბმული დაკოპირდა", "Link copied") : t("ბმულის გაზიარება", "Share link")}</span>
     </button>
   );
 }

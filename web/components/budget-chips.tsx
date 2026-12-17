@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { useI18n } from "@/components/lang-provider";
+import Link from "@/components/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { gel } from "@/lib/format";
 import { BUDGETS } from "@/lib/site";
 
-
-const label = (v: number) => `${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₾-მდე`;
 
 /** Monthly budget buttons. Each is a link (`?monthly=600`), so it works
  * without JavaScript and can be shared; `path` is the page they filter and
@@ -23,7 +23,7 @@ export function BudgetChips({ path, anchor, tone = "dark", fillForm = false }: {
   }, []);
 
   return (
-    <div ref={root}>
+    <div ref={root} className="min-w-0 max-w-full">
       <Chips path={path} anchor={anchor} tone={tone} active={active} onPick={fillForm ? fillBudget : undefined} />
     </div>
   );
@@ -60,14 +60,18 @@ export function Chips({ path, anchor, tone = "dark", active = "", onPick }: {
   active?: string;
   onPick?: (chip: HTMLElement, value: string) => void;
 }) {
-  const items = [...BUDGETS.map((v) => ({ value: String(v), text: label(v) })), { value: "", text: "ნებისმიერი" }];
+  const { t } = useI18n();
+  const items = [
+    ...BUDGETS.map((v) => ({ value: String(v), text: t(`${gel(v)}-მდე`, `Up to ${gel(v)}`) })),
+    { value: "", text: t("ნებისმიერი", "Any") },
+  ];
   const on = tone === "dark" ? "border-white bg-white text-[#14243b] hover:text-[#14243b]" : "border-ink bg-ink text-page hover:text-page";
   const off =
     tone === "dark"
       ? "border-white/35 bg-white/10 text-white hover:border-white hover:text-white"
       : "border-line bg-card text-ink hover:border-brand hover:text-brand";
   return (
-    <ul className="-mr-4 flex gap-2 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0" aria-label="თვიური გადასახადი">
+    <ul className="-mr-4 flex gap-2 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0" aria-label={t("თვიური გადასახადი", "Monthly payment")}>
       {items.map((it) => {
         const current = active === it.value;
         return (

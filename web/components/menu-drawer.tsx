@@ -1,13 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MENU, NAV } from "@/lib/site";
+import { useI18n } from "./lang-provider";
+import { LangSwitch } from "./lang-switch";
+import Link from "./link";
 import { ThemeToggle } from "./theme-toggle";
 
 /** Below 1024px: the ☰ button and the panel it opens from the right. */
 export function MenuDrawer() {
+  const { t, label } = useI18n();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -31,7 +34,7 @@ export function MenuDrawer() {
       <button
         ref={button}
         type="button"
-        aria-label="მენიუ"
+        aria-label={t("მენიუ", "Menu")}
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(true)}
@@ -49,15 +52,15 @@ export function MenuDrawer() {
             id="site-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="მენიუ"
+            aria-label={t("მენიუ", "Menu")}
             className="absolute inset-y-0 right-0 flex w-[86%] max-w-[380px] flex-col bg-card border-l border-line motion-safe:animate-[slide-in_.2s_ease-out]"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-4 sm:h-[72px] sm:px-6">
-              <b className="text-[17px]">მენიუ</b>
+              <b className="text-[17px]">{t("მენიუ", "Menu")}</b>
               <button
                 ref={close}
                 type="button"
-                aria-label="დახურვა"
+                aria-label={t("დახურვა", "Close")}
                 onClick={() => setOpen(false)}
                 className="inline-flex size-11 items-center justify-center rounded-md border border-line hover:border-brand"
               >
@@ -74,12 +77,13 @@ export function MenuDrawer() {
                   onClick={() => setOpen(false)}
                   className={`flex min-h-14 items-center justify-between border-b border-line text-ink hover:text-brand ${m.main ? "text-[17px] font-bold" : "text-base font-medium"}`}
                 >
-                  {m.label}
+                  {label(m.label)}
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M9 6l6 6-6 6" />
                   </svg>
                 </Link>
               ))}
+              <LangSwitch row />
               <ThemeToggle row />
             </nav>
           </div>

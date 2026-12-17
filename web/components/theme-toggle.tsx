@@ -1,8 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useI18n } from "./lang-provider";
 
-// The choice is kept in localStorage; app/layout.tsx applies it before paint.
+// The choice is kept in localStorage; components/root-shell.tsx applies it before paint.
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => {
   listeners.add(fn);
@@ -37,8 +38,9 @@ function Icon({ dark }: { dark: boolean }) {
 /** Light / dark switch: an icon in the header, or with `row` a full-width
  * row in the ☰ menu. */
 export function ThemeToggle({ row = false, className = "" }: { row?: boolean; className?: string }) {
+  const { t } = useI18n();
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
-  const label = dark ? "ღია ფონი" : "მუქი ფონი";
+  const label = dark ? t("ღია ფონი", "Light theme") : t("მუქი ფონი", "Dark theme");
   return (
     <button
       type="button"

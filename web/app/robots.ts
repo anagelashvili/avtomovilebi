@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Panels and the login are for dealers and companies, not for search.
-      disallow: ["/api/", "/login", "/password/", "/dealer/", "/leasing/", "/members", "/overview", "/my"],
+      disallow: ["/api/", "/login", "/password/", "/dealer/", "/leasing/", "/members", "/overview", "/my", "/en/login", "/en/password/", "/en/my"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { API_URL, DEMO } from "@/lib/api";
+import { i18n } from "@/lib/i18n";
 
 export type ApplyState =
   | { status: "idle" }
@@ -11,6 +12,7 @@ export type ApplyState =
 /** Sends a general, company or car application to the API. */
 export async function submitApplication(_prev: ApplyState, form: FormData): Promise<ApplyState> {
   const text = (k: string) => String(form.get(k) ?? "").trim();
+  const { t, msg } = i18n(text("lang") === "en" ? "en" : "ka");
   const body = {
     kind: text("kind"),
     car: text("car") ? Number(text("car")) : null,
@@ -22,7 +24,7 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     website: text("website"), // honeypot
   };
   if (DEMO) {
-    return { status: "error", message: "ეს საიტის სადემონსტრაციო ვერსიაა — განაცხადის გაგზავნა ჯერ არ მუშაობს.", fields: {} };
+    return { status: "error", message: t("ეს საიტის სადემონსტრაციო ვერსიაა — განაცხადის გაგზავნა ჯერ არ მუშაობს.", "This is a demo version of the site: applications can't be sent yet."), fields: {} };
   }
 
   // The API limits applications per visitor; tell it who the visitor is.
@@ -42,19 +44,19 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
       cache: "no-store",
     });
   } catch {
-    return { status: "error", message: "კავშირი ვერ დამყარდა. სცადეთ თავიდან.", fields: {} };
+    return { status: "error", message: t("კავშირი ვერ დამყარდა. სცადეთ თავიდან.", "No connection. Please try again."), fields: {} };
   }
 
   const data = await res.json().catch(() => ({}));
   if (res.status === 201) return { status: "sent", ...data };
   if (res.status === 429) {
-    return { status: "error", message: "ძალიან ბევრი განაცხადი. სცადეთ ცოტა ხანში.", fields: {} };
+    return { status: "error", message: t("ძალიან ბევრი განაცხადი. სცადეთ ცოტა ხანში.", "Too many applications. Try again in a while."), fields: {} };
   }
-  if (res.status === 409) return { status: "error", message: data.detail, fields: {} };
+  if (res.status === 409) return { status: "error", message: msg(data.detail), fields: {} };
   if (res.status === 400) {
     const fields: Record<string, string> = {};
-    for (const [k, v] of Object.entries(data)) fields[k] = [v].flat().join(" ");
+    for (const [k, v] of Object.entries(data)) fields[k] = [v].flat().map((m) => msg(String(m))).join(" ");
     return { status: "error", message: fields.detail ?? fields.car ?? fields.company, fields };
   }
-  return { status: "error", message: "განაცხადი ვერ გაიგზავნა. სცადეთ თავიდან.", fields: {} };
+  return { status: "error", message: t("განაცხადი ვერ გაიგზავნა. სცადეთ თავიდან.", "The application could not be sent. Please try again."), fields: {} };
 }

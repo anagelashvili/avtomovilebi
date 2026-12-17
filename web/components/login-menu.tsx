@@ -1,16 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { Text } from "@/lib/i18n";
+import { useI18n } from "./lang-provider";
+import Link from "./link";
 
-const ITEMS = [
-  { href: "/my", title: "განაცხადის სტატუსი", text: "განაცხადის გადამოწმება" },
-  { href: "/login", title: "პარტნიორებისთვის", text: "დილერებისა და ლიზინგ კომპანიების კაბინეტი" },
+const ITEMS: { href: string; title: Text; text: Text }[] = [
+  { href: "/my", title: ["განაცხადის სტატუსი", "Application status"], text: ["განაცხადის გადამოწმება", "Check your application"] },
+  { href: "/login", title: ["პარტნიორებისთვის", "For partners"], text: ["დილერებისა და ლიზინგ კომპანიების კაბინეტი", "Account for dealers and leasing companies"] },
 ];
 
 /** "შესვლა": opens on hover with a mouse, on tap on a touch screen, and with
  * Enter/Space from the keyboard. */
 export function LoginMenu() {
+  const { t, label } = useI18n();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -60,7 +63,7 @@ export function LoginMenu() {
         onClick={() => setOpen((o) => hovering.current || !o)}
         className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md bg-brand px-4 text-base font-bold text-white hover:bg-brand-dark"
       >
-        შესვლა
+        {t("შესვლა", "Log in")}
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 9l6 6 6-6" />
         </svg>
@@ -75,8 +78,8 @@ export function LoginMenu() {
                 onClick={() => setOpen(false)}
                 className="block rounded px-3 py-2.5 text-ink hover:bg-block hover:text-ink"
               >
-                <span className="block font-semibold">{it.title}</span>
-                <span className="block text-[13px] text-muted">{it.text}</span>
+                <span className="block font-semibold">{label(it.title)}</span>
+                <span className="block text-[13px] text-muted">{label(it.text)}</span>
               </Link>
             </li>
           ))}

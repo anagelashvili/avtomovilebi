@@ -1,4 +1,7 @@
-import Link from "next/link";
+"use client";
+
+import { useI18n } from "./lang-provider";
+import Link from "./link";
 import { Logo } from "./logo";
 
 /** Centered card used by login, password and partner-request pages. */
@@ -8,10 +11,11 @@ export function AuthCard({ title, subtitle, children, wide = false }: {
   children: React.ReactNode;
   wide?: boolean;
 }) {
+  const { t } = useI18n();
   return (
     <main className="flex flex-1 items-center justify-center bg-page px-4 py-12">
       <div className={`w-full ${wide ? "max-w-xl" : "max-w-sm"}`}>
-        <Link href="/" className="mb-6 flex justify-center" aria-label="მთავარი გვერდი">
+        <Link href="/" className="mb-6 flex justify-center" aria-label={t("მთავარი გვერდი", "Home page")}>
           <Logo size={28} />
         </Link>
         <div className="rounded-lg border border-line bg-card p-6">

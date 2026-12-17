@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang-provider";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CONTAINER } from "@/lib/site";
@@ -8,6 +9,7 @@ import { CONTAINER } from "@/lib/site";
  * big photo block has scrolled away, so a visitor looking through the cars
  * always sees whose showroom it is. */
 export function CompanyBar({ name, logo }: { name: string; logo: string | null }) {
+  const { t } = useI18n();
   const [shown, setShown] = useState(false);
   const mark = useRef<HTMLSpanElement>(null);
 
@@ -38,15 +40,15 @@ export function CompanyBar({ name, logo }: { name: string; logo: string | null }
             )}
           </span>
           <b className="min-w-0 truncate text-[17px] font-extrabold">{name}</b>
-          <nav aria-label="კომპანიის გვერდი" className="ml-auto flex items-center gap-1 sm:gap-2">
+          <nav aria-label={t("კომპანიის გვერდი", "Company page")} className="ml-auto flex items-center gap-1 sm:gap-2">
             <a href="#cars" className="inline-flex min-h-11 items-center px-2 font-medium text-ink hover:text-brand max-sm:hidden">
-              ავტომობილები
+              {t("ავტომობილები", "Cars")}
             </a>
             <a
               href="#apply"
               className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-brand px-5 font-semibold text-white hover:bg-brand-dark hover:text-white max-lg:hidden"
             >
-              დაფინანსების მოთხოვნა
+              {t("დაფინანსების მოთხოვნა", "Request financing")}
             </a>
           </nav>
         </div>
