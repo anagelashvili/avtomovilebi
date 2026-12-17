@@ -1,7 +1,9 @@
 import type { Text } from "./i18n";
 
 // Public address of the site, for links that leave it (sitemap, share previews).
-export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// Set SITE_URL once there is a domain; until then Vercel gives its own address.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.SITE_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
 
 /** Our contact details: still to be provided, so the placeholders show where
  * they go. Fill them in here and the footer and contact page follow. */
