@@ -10,7 +10,7 @@ import { CONTAINER, NAV } from "@/lib/site";
 export function SiteHeader() {
   return (
     <header className="relative z-40 border-b border-line bg-card">
-      <div className={`${CONTAINER} flex h-16 items-center gap-4 lg:h-[72px] lg:gap-8`}>
+      <div className={`${CONTAINER} flex h-16 items-center gap-3 lg:h-[72px] lg:gap-8`}>
         <Link href="/" className="mr-auto flex min-h-11 items-center" aria-label="მთავარი გვერდი">
           <Logo size={22} />
         </Link>

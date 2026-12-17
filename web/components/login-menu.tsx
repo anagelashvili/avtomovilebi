@@ -58,7 +58,7 @@ export function LoginMenu() {
         aria-expanded={open}
         aria-controls="login-menu"
         onClick={() => setOpen((o) => hovering.current || !o)}
-        className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-medium text-ink hover:text-brand"
+        className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
       >
         შესვლა
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -66,7 +66,7 @@ export function LoginMenu() {
         </svg>
       </button>
       {/* The padding joins the button to the box, so the mouse can cross. */}
-      <div id="login-menu" hidden={!open} className="absolute right-0 top-full w-[min(332px,calc(100vw-2rem))] pt-1 max-lg:-right-[60px]">
+      <div id="login-menu" hidden={!open} className="absolute right-0 top-full w-[min(332px,calc(100vw-2rem))] pt-1 max-lg:-right-[56px]">
         <ul className="rounded-md border border-line bg-card p-1">
           {ITEMS.map((it) => (
             <li key={it.href}>
