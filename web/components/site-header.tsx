@@ -15,7 +15,7 @@ export function SiteHeader() {
           <Logo size={22} />
         </Link>
         <nav aria-label="მთავარი მენიუ" className="max-lg:hidden">
-          <ul className="flex gap-8 font-medium">
+          <ul className="flex gap-8 text-base font-bold">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="inline-flex min-h-11 items-center whitespace-nowrap text-ink hover:text-brand">

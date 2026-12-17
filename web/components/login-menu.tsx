@@ -58,7 +58,7 @@ export function LoginMenu() {
         aria-expanded={open}
         aria-controls="login-menu"
         onClick={() => setOpen((o) => hovering.current || !o)}
-        className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
+        className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md bg-brand px-4 text-base font-bold text-white hover:bg-brand-dark"
       >
         შესვლა
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
