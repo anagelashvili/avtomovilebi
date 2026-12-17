@@ -403,7 +403,7 @@
      "monthly_gel": 116
     }
    ],
-   "seller": "demo-premium-leasing",
+   "seller": "პრემიუმ ლიზინგი",
    "seller_code": "demo-premium-leasing",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -453,7 +453,7 @@
      "monthly_gel": 347
     }
    ],
-   "seller": "demo-premium-leasing",
+   "seller": "პრემიუმ ლიზინგი",
    "seller_code": "demo-premium-leasing",
    "body_label": "სედანი",
    "condition": "",
@@ -507,7 +507,7 @@
      "monthly_gel": 376
     }
    ],
-   "seller": "demo-premium-leasing",
+   "seller": "პრემიუმ ლიზინგი",
    "seller_code": "demo-premium-leasing",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -561,7 +561,7 @@
      "monthly_gel": 434
     }
    ],
-   "seller": "demo-premium-leasing",
+   "seller": "პრემიუმ ლიზინგი",
    "seller_code": "demo-premium-leasing",
    "body_label": "სედანი",
    "condition": "",
@@ -615,7 +615,7 @@
      "monthly_gel": 521
     }
    ],
-   "seller": "demo-premium-leasing",
+   "seller": "პრემიუმ ლიზინგი",
    "seller_code": "demo-premium-leasing",
    "body_label": "სედანი",
    "condition": "",
@@ -669,7 +669,7 @@
      "monthly_gel": 255
     }
    ],
-   "seller": "demo-tera",
+   "seller": "Tera Auto",
    "seller_code": "demo-tera",
    "body_label": "სედანი",
    "condition": "",
@@ -719,7 +719,7 @@
      "monthly_gel": 240
     }
    ],
-   "seller": "demo-tera",
+   "seller": "Tera Auto",
    "seller_code": "demo-tera",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -769,7 +769,7 @@
      "monthly_gel": 165
     }
    ],
-   "seller": "demo-tera",
+   "seller": "Tera Auto",
    "seller_code": "demo-tera",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -819,7 +819,7 @@
      "monthly_gel": 304
     }
    ],
-   "seller": "demo-skapi",
+   "seller": "სკაპი",
    "seller_code": "demo-skapi",
    "body_label": "მინივენი",
    "condition": "",
@@ -869,7 +869,7 @@
      "monthly_gel": 495
     }
    ],
-   "seller": "demo-skapi",
+   "seller": "სკაპი",
    "seller_code": "demo-skapi",
    "body_label": "მინივენი",
    "condition": "",
@@ -919,7 +919,7 @@
      "monthly_gel": 56
     }
    ],
-   "seller": "demo-skapi",
+   "seller": "სკაპი",
    "seller_code": "demo-skapi",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -969,7 +969,7 @@
      "monthly_gel": 940
     }
    ],
-   "seller": "demo-centrali",
+   "seller": "ცენტრალი",
    "seller_code": "demo-centrali",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1019,7 +1019,7 @@
      "monthly_gel": 714
     }
    ],
-   "seller": "demo-centrali",
+   "seller": "ცენტრალი",
    "seller_code": "demo-centrali",
    "body_label": "სედანი",
    "condition": "",
@@ -1069,7 +1069,7 @@
      "monthly_gel": 165
     }
    ],
-   "seller": "demo-centrali",
+   "seller": "ცენტრალი",
    "seller_code": "demo-centrali",
    "body_label": "მინივენი",
    "condition": "",
@@ -1119,7 +1119,7 @@
      "monthly_gel": 639
     }
    ],
-   "seller": "demo-dizi",
+   "seller": "შპს დიზი",
    "seller_code": "demo-dizi",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1169,7 +1169,7 @@
      "monthly_gel": 362
     }
    ],
-   "seller": "demo-dizi",
+   "seller": "შპს დიზი",
    "seller_code": "demo-dizi",
    "body_label": "სედანი",
    "condition": "",
@@ -1219,7 +1219,7 @@
      "monthly_gel": 218
     }
    ],
-   "seller": "demo-dizi",
+   "seller": "შპს დიზი",
    "seller_code": "demo-dizi",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1269,7 +1269,7 @@
      "monthly_gel": 535
     }
    ],
-   "seller": "demo-mogo",
+   "seller": "MOGO",
    "seller_code": "demo-mogo",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -1319,7 +1319,7 @@
      "monthly_gel": 174
     }
    ],
-   "seller": "demo-mogo",
+   "seller": "MOGO",
    "seller_code": "demo-mogo",
    "body_label": "სედანი",
    "condition": "",
@@ -1369,7 +1369,7 @@
      "monthly_gel": 139
     }
    ],
-   "seller": "demo-mogo",
+   "seller": "MOGO",
    "seller_code": "demo-mogo",
    "body_label": "სედანი",
    "condition": "",
@@ -1419,7 +1419,7 @@
      "monthly_gel": 228
     }
    ],
-   "seller": "demo-miso-euro",
+   "seller": "მისო ევრო კრედიტი",
    "seller_code": "demo-miso-euro",
    "body_label": "სედანი",
    "condition": "",
@@ -1469,7 +1469,7 @@
      "monthly_gel": 255
     }
    ],
-   "seller": "demo-miso-euro",
+   "seller": "მისო ევრო კრედიტი",
    "seller_code": "demo-miso-euro",
    "body_label": "სედანი",
    "condition": "",
@@ -1519,7 +1519,7 @@
      "monthly_gel": 497
     }
    ],
-   "seller": "demo-miso-euro",
+   "seller": "მისო ევრო კრედიტი",
    "seller_code": "demo-miso-euro",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1569,7 +1569,7 @@
      "monthly_gel": 289
     }
    ],
-   "seller": "demo-miso-leader",
+   "seller": "შპს მისო ლიდერ კრედიტი",
    "seller_code": "demo-miso-leader",
    "body_label": "სედანი",
    "condition": "",
@@ -1619,7 +1619,7 @@
      "monthly_gel": 150
     }
    ],
-   "seller": "demo-miso-leader",
+   "seller": "შპს მისო ლიდერ კრედიტი",
    "seller_code": "demo-miso-leader",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -1669,7 +1669,7 @@
      "monthly_gel": 526
     }
    ],
-   "seller": "demo-miso-leader",
+   "seller": "შპს მისო ლიდერ კრედიტი",
    "seller_code": "demo-miso-leader",
    "body_label": "სედანი",
    "condition": "",
@@ -1719,7 +1719,7 @@
      "monthly_gel": 188
     }
    ],
-   "seller": "demo-silk",
+   "seller": "სილქ ბანკი",
    "seller_code": "demo-silk",
    "body_label": "სედანი",
    "condition": "",
@@ -1769,7 +1769,7 @@
      "monthly_gel": 827
     }
    ],
-   "seller": "demo-silk",
+   "seller": "სილქ ბანკი",
    "seller_code": "demo-silk",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1819,7 +1819,7 @@
      "monthly_gel": 775
     }
    ],
-   "seller": "demo-silk",
+   "seller": "სილქ ბანკი",
    "seller_code": "demo-silk",
    "body_label": "სედანი",
    "condition": "",
@@ -1869,7 +1869,7 @@
      "monthly_gel": 489
     }
    ],
-   "seller": "demo-liberty",
+   "seller": "Liberty Bank",
    "seller_code": "demo-liberty",
    "body_label": "სედანი",
    "condition": "",
@@ -1919,7 +1919,7 @@
      "monthly_gel": 1128
     }
    ],
-   "seller": "demo-liberty",
+   "seller": "Liberty Bank",
    "seller_code": "demo-liberty",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -1969,7 +1969,7 @@
      "monthly_gel": 602
     }
    ],
-   "seller": "demo-liberty",
+   "seller": "Liberty Bank",
    "seller_code": "demo-liberty",
    "body_label": "სედანი",
    "condition": "",
@@ -2019,7 +2019,7 @@
      "monthly_gel": 405
     }
    ],
-   "seller": "demo-credo",
+   "seller": "კრედო ბანკი",
    "seller_code": "demo-credo",
    "body_label": "სედანი",
    "condition": "",
@@ -2069,7 +2069,7 @@
      "monthly_gel": 168
     }
    ],
-   "seller": "demo-credo",
+   "seller": "კრედო ბანკი",
    "seller_code": "demo-credo",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -2119,7 +2119,7 @@
      "monthly_gel": 188
     }
    ],
-   "seller": "demo-credo",
+   "seller": "კრედო ბანკი",
    "seller_code": "demo-credo",
    "body_label": "ჰეჩბეკი",
    "condition": "",
@@ -2169,7 +2169,7 @@
      "monthly_gel": 431
     }
    ],
-   "seller": "demo-tbc-leasing",
+   "seller": "თიბისი ლიზინგი",
    "seller_code": "demo-tbc-leasing",
    "body_label": "სედანი",
    "condition": "",
@@ -2219,7 +2219,7 @@
      "monthly_gel": 4680
     }
    ],
-   "seller": "demo-tbc-leasing",
+   "seller": "თიბისი ლიზინგი",
    "seller_code": "demo-tbc-leasing",
    "body_label": "ჯიპი / SUV",
    "condition": "",
@@ -2269,7 +2269,7 @@
      "monthly_gel": 1675
     }
    ],
-   "seller": "demo-tbc-leasing",
+   "seller": "თიბისი ლიზინგი",
    "seller_code": "demo-tbc-leasing",
    "body_label": "სედანი",
    "condition": "",

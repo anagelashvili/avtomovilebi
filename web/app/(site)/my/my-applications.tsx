@@ -50,11 +50,11 @@ export function MyApplications() {
       })
       .finally(() => setChecking(false));
   }
+  // On opening the page: show the list if the phone is already confirmed,
+  // else the phone form. Nothing was submitted yet, so no error either way.
   useEffect(() => {
     api<MyApp[]>("my/applications/")
-      .then(setApps, (e) => {
-        if (!(e instanceof ApiError && e.status === 403)) setError(e.message);
-      })
+      .then(setApps, () => {})
       .finally(() => setChecking(false));
   }, []);
 
@@ -172,7 +172,7 @@ function ApplicationCard({ app }: { app: MyApp }) {
             ].filter(Boolean).join(" · ")}
           </div>
         </div>
-        <div className="rounded-[10px] border border-line bg-block px-3 py-1.5 text-lg font-bold tracking-[2px]">{app.code}</div>
+        <div className="rounded-md border border-line bg-block px-3 py-1.5 text-lg font-bold tracking-[2px]">{app.code}</div>
       </div>
 
       <ol className="mt-5 grid grid-cols-3 gap-2" aria-label="განაცხადის ეტაპები">

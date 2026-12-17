@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { BudgetChips, Chips } from "@/components/budget-chips";
 import { CarGrid } from "@/components/car-cards";
 import { LeadForm, StickyApply } from "@/components/lead-form";
-import { BUDGETS } from "@/lib/site";
+import { BUDGETS, CONTAINER } from "@/lib/site";
 import { getCars, getCompanies } from "@/lib/api";
 import { n } from "@/lib/format";
 
@@ -14,7 +14,21 @@ const STEPS = [
   { title: "მიიღეთ კოდი", text: "კომპანიაში მისვლისას დაასახელეთ კოდი — მხოლოდ მაშინ ხედავს კომპანია თქვენს მონაცემებს." },
 ];
 
-const wrap = "mx-auto max-w-[1240px] px-4 sm:px-8";
+/** Height of each logo file in the partner row, px. The files differ in
+ * shape and empty margins, so one height would make some logos look twice as
+ * big as others; these give them all about the same visual weight. */
+const LOGO_HEIGHT: Record<string, number> = {
+  "demo-premium-leasing": 36,
+  "demo-liberty": 73,
+  "demo-mogo": 41,
+  "demo-tera": 58,
+  "demo-tbc-leasing": 64,
+  "demo-silk": 38,
+  "demo-skapi": 128,
+  "demo-centrali": 47,
+  "demo-dizi": 48,
+};
+
 const h2 = "text-[23px] font-extrabold sm:text-[28px]";
 const arrow = (
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,34 +41,32 @@ const arrow = (
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
-      <section data-hero className="relative isolate overflow-hidden bg-[#0b1220]">
+      <section className="relative isolate overflow-hidden bg-[#0b1220]">
         <Image src="/hero.jpg" alt="" fill priority quality={90} sizes="100vw" className="-z-20 object-cover object-[58%_50%]" />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,14,26,.78)_0%,rgba(8,14,26,.45)_35%,rgba(8,14,26,.92)_75%)] lg:bg-[linear-gradient(90deg,rgba(8,14,26,.9)_0%,rgba(8,14,26,.62)_45%,rgba(8,14,26,.18)_78%,rgba(8,14,26,.4)_100%)]"
         />
-        <div className={`${wrap} grid gap-8 pb-10 pt-[150px] lg:min-h-[720px] lg:grid-cols-[1.15fr_430px] lg:items-center lg:gap-16 lg:pb-16 lg:pt-[120px]`}>
+        <div className={`${CONTAINER} grid gap-8 pb-10 pt-12 lg:min-h-[648px] lg:grid-cols-[1.15fr_430px] lg:items-center lg:gap-16 lg:py-16`}>
           <div className="min-w-0 text-white">
             <h1 className="text-[35px] font-black leading-[1.12] sm:text-[52px] lg:text-[64px]">
               შენი ავტომობილი,
               <br />
               შენი ბიუჯეტი
             </h1>
-            <span aria-hidden="true" className="mb-3 mt-4 block h-1 w-14 rounded bg-brand sm:mb-4 sm:mt-6 sm:w-[72px]" />
-            <p className="mb-7 text-[17px] text-[#dce4f0] sm:mb-9 sm:text-xl">ხელმისაწვდომი ავტომობილები და ლიზინგი</p>
+            <p className="mb-7 mt-4 text-[17px] text-[#dce4f0] sm:mb-9 sm:text-xl">ხელმისაწვდომი ავტომობილები და ლიზინგი</p>
             <b className="mb-3 block text-sm font-semibold text-[#c9d8f5]">თვიური გადასახადი</b>
             <Suspense fallback={<Chips path="/" anchor="cars" />}>
-              <BudgetChips path="/" anchor="cars" />
+              <BudgetChips path="/" anchor="cars" fillForm />
             </Suspense>
           </div>
           <LeadForm target={{ kind: "general" }} intro="შეავსეთ სამი ველი — განაცხადი შესაბამის პარტნიორ კომპანიებს გადაეცემა." />
         </div>
-        <span className="absolute bottom-2 right-3 text-[11px] text-white/55">ფოტო: Yahya S. · CC BY 2.0</span>
       </section>
 
       <section id="cars" aria-labelledby="cars-title" className="scroll-mt-4 bg-block py-10 lg:py-16">
-        <div className={wrap}>
-          <Suspense fallback={<div aria-busy="true" className="h-[520px] animate-pulse rounded-2xl bg-card" />}>
+        <div className={CONTAINER}>
+          <Suspense fallback={<div aria-busy="true" className="h-[520px] animate-pulse rounded-lg bg-card" />}>
             <BudgetCars searchParams={searchParams} />
           </Suspense>
         </div>
@@ -62,8 +74,8 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
       <Partners />
 
-      <section id="how" aria-labelledby="how-title" className="scroll-mt-4 pb-28 pt-12 lg:pb-[72px] lg:pt-16">
-        <div className={wrap}>
+      <section aria-labelledby="how-title" className="py-12 lg:py-16">
+        <div className={CONTAINER}>
           <h2 id="how-title" className={`${h2} mb-6 sm:mb-7`}>როგორ მუშაობს</h2>
           <ol className="grid md:grid-cols-3">
             {STEPS.map((s, i) => (
@@ -96,11 +108,11 @@ async function BudgetCars({ searchParams }: { searchParams: Promise<Record<strin
       {results.length ? (
         <CarGrid cars={results.slice(0, 3)} row />
       ) : (
-        <p className="rounded-2xl border border-line bg-card p-6 text-muted">ამ ბიუჯეტით ავტომობილი ჯერ არ არის. სცადეთ სხვა თანხა ან გამოგვიგზავნეთ განაცხადი.</p>
+        <p className="rounded-lg border border-line bg-card p-6 text-muted">ამ ბიუჯეტით ავტომობილი ჯერ არ არის. სცადეთ სხვა თანხა ან გამოგვიგზავნეთ განაცხადი.</p>
       )}
       <Link
         href={all}
-        className="mt-5 flex min-h-12 items-center justify-center rounded-[10px] border border-line bg-card font-semibold text-ink sm:hidden"
+        className="mt-5 flex min-h-12 items-center justify-center rounded-md border border-line bg-card font-semibold text-ink sm:hidden"
       >
         ყველა ავტომობილი
       </Link>
@@ -114,7 +126,7 @@ async function Partners() {
   if (!partners.length) return null;
   return (
     <section aria-labelledby="partners" className="pt-12 lg:pt-16">
-      <div className={wrap}>
+      <div className={CONTAINER}>
         <div className="mb-5 flex items-baseline justify-between gap-3 sm:mb-6">
           <h2 id="partners" className={h2}>ლიზინგ კომპანიები</h2>
           <Link href="/companies" className="inline-flex items-center gap-2 whitespace-nowrap font-semibold">ყველა კომპანია {arrow}</Link>
@@ -126,9 +138,15 @@ async function Partners() {
                 href={`/companies/${c.code}`}
                 aria-label={c.name}
                 title={c.name}
-                className="relative flex h-[52px] items-center justify-center rounded-xl border border-line bg-white px-3 font-bold text-[#14243b] hover:border-brand sm:h-16"
+                className="flex h-14 items-center justify-center overflow-hidden rounded-lg border border-line bg-white px-3 font-bold text-[#14243b] hover:border-brand sm:h-20"
               >
-                {c.logo ? <Image src={c.logo} alt="" fill sizes="200px" className="object-contain p-2.5" /> : c.name}
+                {c.logo ? (
+                  <span className="relative w-[180px] flex-none max-sm:scale-[.7]" style={{ height: LOGO_HEIGHT[c.code] ?? 44 }}>
+                    <Image src={c.logo} alt="" fill sizes="360px" className="object-contain" />
+                  </span>
+                ) : (
+                  c.name
+                )}
               </Link>
             </li>
           ))}

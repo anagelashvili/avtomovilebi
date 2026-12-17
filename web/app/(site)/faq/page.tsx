@@ -63,7 +63,7 @@ export default function FaqPage() {
         <section key={g.title} className="flex flex-col gap-2.5">
           <h2 className="text-lg font-bold">{g.title}</h2>
           {g.items.map(({ q, a }) => (
-            <details key={q} className="group rounded-[10px] border border-line px-4 py-3 open:bg-block">
+            <details key={q} className="group rounded-md border border-line px-4 py-3 open:bg-block">
               <summary className="cursor-pointer list-none font-semibold marker:hidden">
                 <span className="flex items-center justify-between gap-3">
                   {q}

@@ -25,7 +25,7 @@ export function ShareLink({ path, title, onPhoto = false }: { path: string; titl
     <button
       type="button"
       onClick={share}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-5 font-semibold ${
+      className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-5 font-semibold ${
         onPhoto ? "border-white/40 bg-white/10 text-white hover:border-white" : "border-brand bg-card text-brand hover:bg-brand-soft"
       }`}
     >

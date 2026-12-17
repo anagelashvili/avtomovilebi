@@ -5,7 +5,7 @@ import { startTransition, useActionState } from "react";
 import { submitApplication, type ApplyState } from "@/lib/apply";
 import { keepValues } from "@/lib/forms";
 
-const input = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-card px-3.5 placeholder:text-[#8a97a8]";
+const input = "mt-1.5 min-h-12 w-full rounded-md border border-field bg-card px-3.5 placeholder:text-[#8a97a8]";
 const label = "block text-[13.5px] font-semibold";
 const errorText = "mt-1 block text-sm font-normal text-[#b42318]";
 
@@ -31,7 +31,7 @@ export function LeadForm({
   className?: string;
 }) {
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, { status: "idle" });
-  const box = `scroll-mt-6 rounded-[14px] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)] sm:p-8 ${className}`;
+  const box = `scroll-mt-24 rounded-lg border border-line bg-card p-6 sm:p-8 ${className}`;
 
   if (state.status === "sent") {
     return (
@@ -50,7 +50,7 @@ export function LeadForm({
         </p>
         <ul className="mt-3 flex flex-col gap-1.5">
           {state.codes.map((code, i) => (
-            <li key={code} className="flex justify-between gap-3 rounded-[10px] bg-block px-3.5 py-2">
+            <li key={code} className="flex justify-between gap-3 rounded-md bg-block px-3.5 py-2">
               <span>{state.companies[i]}</span>
               <b className="tracking-wider">{code}</b>
             </li>
@@ -92,11 +92,11 @@ export function LeadForm({
         </label>
         {err.consent && <span className={errorText}>{err.consent}</span>}
         {message && (
-          <p role="alert" className="rounded-[10px] bg-[#fdecea] px-3.5 py-2.5 text-sm text-[#b42318]">{message}</p>
+          <p role="alert" className="rounded-md bg-[#fdecea] px-3.5 py-2.5 text-sm text-[#b42318]">{message}</p>
         )}
         <button
           disabled={pending}
-          className="min-h-12 rounded-[10px] bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
+          className="min-h-12 rounded-md bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
         >
           {pending ? "იგზავნება…" : "განაცხადის გაგზავნა"}
         </button>
@@ -126,8 +126,8 @@ function Field({
 /** Phones: keeps an "apply" button on screen that jumps to the form. */
 export function StickyApply({ href = "#apply", text = "განაცხადი" }: { href?: string; text?: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card px-4 pb-4 pt-3 shadow-[0_-6px_20px_rgba(20,36,59,.08)] lg:hidden">
-      <a href={href} className="flex min-h-12 items-center justify-center rounded-[10px] bg-brand font-semibold text-white hover:text-white">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card px-4 pb-4 pt-3 lg:hidden">
+      <a href={href} className="flex min-h-12 items-center justify-center rounded-md bg-brand font-semibold text-white hover:text-white">
         {text}
       </a>
     </div>

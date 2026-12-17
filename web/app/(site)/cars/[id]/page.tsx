@@ -7,6 +7,7 @@ import { LeadForm, StickyApply } from "@/components/lead-form";
 import { ViewPing } from "@/components/view-ping";
 import { DEMO, getCar, type CarDetail } from "@/lib/api";
 import { gel, n } from "@/lib/format";
+import { CONTAINER } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/cars/[id]">): Promise<Metadata> {
   const car = await getCar((await params).id);
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/cars/[id]">): Pro
 
 export default function CarPage({ params }: PageProps<"/cars/[id]">) {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pb-28 pt-6 sm:px-8 lg:pb-16">
-      <Suspense fallback={<div aria-busy="true" className="h-[600px] animate-pulse rounded-[14px] bg-block" />}>
+    <div className={`${CONTAINER} pb-12 pt-6 lg:pb-16`}>
+      <Suspense fallback={<div aria-busy="true" className="h-[600px] animate-pulse rounded-lg bg-block" />}>
         <CarView params={params} />
       </Suspense>
     </div>
@@ -71,7 +72,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
       </nav>
       <div className="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex min-w-0 flex-col gap-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-photo">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-photo">
             {car.photos[0] && (
               <Image src={car.photos[0]} alt={name} fill priority quality={90} sizes="(max-width: 1024px) 100vw, 700px" className="object-cover" />
             )}
@@ -84,7 +85,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
           {car.photos.length > 1 && (
             <div className="grid grid-cols-5 gap-2.5">
               {car.photos.slice(1, 6).map((src, i) => (
-                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-photo">
+                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-md bg-photo">
                   <Image src={src} alt={`${name}, ფოტო ${i + 2}`} fill sizes="140px" className="object-cover" />
                 </div>
               ))}
@@ -93,7 +94,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
           <h1 className="text-[28px] font-bold leading-tight">
             {name} <span className="font-medium text-muted">{car.year}</span>
           </h1>
-          <dl className="grid gap-x-8 rounded-[14px] border border-line bg-card px-5 sm:grid-cols-2">
+          <dl className="grid gap-x-8 rounded-lg border border-line bg-card px-5 sm:grid-cols-2">
             {specs.filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-b border-line py-3">
                 <dt className="text-muted">{k}</dt>
@@ -102,7 +103,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
             ))}
           </dl>
           {car.condition && (
-            <section aria-labelledby="condition" className="rounded-[14px] border border-line bg-card p-5">
+            <section aria-labelledby="condition" className="rounded-lg border border-line bg-card p-5">
               <h2 id="condition" className="mb-1.5 font-bold">მდგომარეობა</h2>
               <p className="whitespace-pre-line">{car.condition}</p>
             </section>
@@ -111,7 +112,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         <div className="flex flex-col gap-5 lg:sticky lg:top-5">
-          <section aria-label="დაფინანსება" className="rounded-[14px] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(20,36,59,.06)]">
+          <section aria-label="დაფინანსება" className="rounded-lg border border-line bg-card p-6">
             <div className="text-[15px] text-muted">ფასი {gel(car.price_gel)}</div>
             {offer && (
               <>
@@ -131,7 +132,7 @@ async function CarView({ params }: { params: Promise<{ id: string }> }) {
             )}
             <a
               href="#apply"
-              className="mt-6 flex min-h-12 items-center justify-center rounded-[10px] bg-brand font-semibold text-white hover:bg-brand-dark hover:text-white"
+              className="mt-6 flex min-h-12 items-center justify-center rounded-md bg-brand font-semibold text-white hover:bg-brand-dark hover:text-white"
             >
               დაინტერესებული ვარ
             </a>

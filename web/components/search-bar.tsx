@@ -1,4 +1,4 @@
-const field = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-card px-3.5 font-normal placeholder:text-[#8a97a8]";
+const field = "mt-1.5 min-h-12 w-full rounded-md border border-field bg-card px-3.5 font-normal placeholder:text-[#8a97a8]";
 
 /** Compact search: price and monthly payment, then "ნახვა". Sends a plain
  * GET to `action`, so it works without JavaScript. */
@@ -17,7 +17,7 @@ export function SearchBar({
     <form
       action={action}
       role="search"
-      className={`grid gap-3 rounded-2xl border border-line bg-card p-3 shadow-[0_8px_24px_rgba(20,36,59,.06)] sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-2.5 ${className}`}
+      className={`grid gap-3 rounded-lg border border-line bg-card p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-2.5 ${className}`}
     >
       <label className="text-[13.5px] font-semibold sm:px-2 sm:pt-1.5">
         ფასი, მდე (₾)
@@ -27,7 +27,7 @@ export function SearchBar({
         თვიური გადასახადი, მდე (₾)
         <input name="monthly_max" defaultValue={monthly} inputMode="numeric" placeholder="ნებისმიერი" className={field} />
       </label>
-      <button className="min-h-12 rounded-[10px] bg-brand px-8 font-semibold text-white hover:bg-brand-dark sm:mb-1 sm:mr-1">ნახვა</button>
+      <button className="min-h-12 rounded-md bg-brand px-8 font-semibold text-white hover:bg-brand-dark sm:mb-1 sm:mr-1">ნახვა</button>
     </form>
   );
 }

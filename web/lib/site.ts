@@ -10,11 +10,14 @@ export const CONTACT = {
   hours: "[სამუშაო საათები]",
 };
 
-/** The main sections: in the header on a computer, in the ☰ menu below 1280px. */
+/** The one page width and side padding: header, sections and footer share it,
+ * so their edges line up. */
+export const CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
+
+/** The main sections: in the header on a computer, in the ☰ menu below 1024px. */
 export const NAV = [
   { href: "/cars", label: "ავტომობილები" },
   { href: "/companies", label: "ლიზინგ კომპანიები" },
-  { href: "/#how", label: "როგორ მუშაობს" },
   { href: "/dealers", label: "დილერებისთვის" },
 ];
 

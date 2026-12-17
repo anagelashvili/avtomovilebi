@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BudgetChips, Chips } from "@/components/budget-chips";
 import { CarGrid } from "@/components/car-cards";
+import { CompanyBar } from "@/components/company-bar";
+import { HeroPhotos } from "@/components/hero-photos";
 import { cars as carsLabel } from "@/components/company-card";
 import { LeadForm, StickyApply } from "@/components/lead-form";
 import { ShareLink } from "@/components/share-link";
-import { BUDGETS } from "@/lib/site";
+import { BUDGETS, CONTAINER } from "@/lib/site";
 import { getCars, getCompany, type Company } from "@/lib/api";
 import { gel, n } from "@/lib/format";
 
@@ -18,8 +20,6 @@ export async function generateMetadata({ params }: PageProps<"/companies/[code]"
     ? { title: company.name, description: `${company.name} — ავტომობილები და ლიზინგის შეთავაზებები.` }
     : { title: "კომპანია ვერ მოიძებნა" };
 }
-
-const wrap = "mx-auto max-w-[1240px] px-4 sm:px-8";
 
 export default function CompanyPage({ params, searchParams }: PageProps<"/companies/[code]">) {
   return (
@@ -61,17 +61,18 @@ async function CompanyView({
   ];
   const contacts = [real(company.phone), real(company.email), real(company.address)].filter(Boolean);
 
+  // Behind the name: the company's own best cars (its three dearest with a
+  // photo), never a car it doesn't sell.
+  const own = await getCars(new URLSearchParams({ seller: company.code, sort: "price_desc" }).toString());
+  const photos = own.results.flatMap((c) => c.photo ?? []).slice(0, 3);
+
   return (
     <>
-      <section data-hero className="relative isolate overflow-hidden bg-[#0b1220]">
-        <Image src="/hero.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[55%_50%]" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,14,26,.75)_0%,rgba(8,14,26,.5)_45%,rgba(8,14,26,.92)_100%)] lg:bg-[linear-gradient(90deg,rgba(8,14,26,.92)_0%,rgba(8,14,26,.7)_45%,rgba(8,14,26,.25)_100%)]"
-        />
-        <div className={`${wrap} flex flex-col gap-6 pb-7 pt-[170px] text-white lg:min-h-[440px] lg:flex-row lg:items-end lg:gap-7 lg:pb-11 lg:pt-[140px]`}>
+      <section className="relative isolate overflow-hidden bg-[#0b1220]">
+        {photos.length > 0 && <HeroPhotos photos={photos} />}
+        <div className={`${CONTAINER} flex flex-col gap-6 pb-7 pt-24 text-white lg:min-h-[368px] lg:flex-row lg:items-end lg:gap-7 lg:pb-11 lg:pt-16`}>
           <div className="flex items-end gap-4 lg:flex-1 lg:gap-7">
-            <span className="relative size-[76px] flex-none overflow-hidden rounded-2xl bg-white shadow-[0_12px_30px_rgba(0,0,0,.25)] lg:size-32 lg:rounded-[18px]">
+            <span className="relative size-[76px] flex-none overflow-hidden rounded-lg bg-white lg:size-32">
               {company.logo ? (
                 <Image src={company.logo} alt="" fill sizes="128px" className="object-contain p-2.5 lg:p-4" />
               ) : (
@@ -87,19 +88,19 @@ async function CompanyView({
             <ShareLink path={path} title={company.name} onPhoto />
             <a
               href="#apply"
-              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[10px] bg-brand px-6 font-semibold text-white hover:bg-brand-dark hover:text-white"
+              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-dark hover:text-white"
             >
               დაფინანსების მოთხოვნა
             </a>
           </div>
         </div>
-        <span className="absolute bottom-2 right-3 text-[11px] text-white/55">ფოტო: Yahya S. · CC BY 2.0</span>
       </section>
+      <CompanyBar name={company.name} logo={company.logo} />
 
       <section className="border-b border-line">
-        <dl className={`${wrap} grid grid-cols-2 gap-2.5 py-5 sm:flex sm:flex-wrap sm:items-center sm:gap-0 sm:py-6`}>
+        <dl className={`${CONTAINER} grid grid-cols-2 gap-2.5 py-5 sm:flex sm:flex-wrap sm:items-center sm:gap-0 sm:py-6`}>
           {facts.map(([v, k], i) => (
-            <div key={k} className={`max-sm:rounded-xl max-sm:border max-sm:border-line max-sm:px-3.5 max-sm:py-3 sm:px-7 ${i ? "sm:border-l sm:border-line" : "sm:pl-0"}`}>
+            <div key={k} className={`max-sm:rounded-lg max-sm:border max-sm:border-line max-sm:px-3.5 max-sm:py-3 sm:px-7 ${i ? "sm:border-l sm:border-line" : "sm:pl-0"}`}>
               <dd className="text-base font-extrabold sm:text-2xl">{v}</dd>
               <dt className="text-[13px] text-muted sm:text-sm">{k}</dt>
             </div>
@@ -109,7 +110,7 @@ async function CompanyView({
       </section>
 
       {(company.description || company.financing_terms) && (
-        <section className={`${wrap} grid gap-8 pt-10 lg:grid-cols-[1.3fr_1fr]`}>
+        <section className={`${CONTAINER} grid gap-8 pt-10 lg:grid-cols-[1.3fr_1fr]`}>
           {company.description && (
             <div>
               <h2 className="mb-2.5 text-xl font-extrabold sm:text-2xl">კომპანიის შესახებ</h2>
@@ -125,8 +126,8 @@ async function CompanyView({
         </section>
       )}
 
-      <section id="cars" aria-labelledby="cars-title" className="scroll-mt-4 py-10 lg:py-14">
-        <div className={wrap}>
+      <section id="cars" aria-labelledby="cars-title" className="scroll-mt-16 py-10 lg:py-14">
+        <div className={CONTAINER}>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4 sm:mb-6">
             <h2 id="cars-title" className="text-[23px] font-extrabold sm:text-[28px]">
               ავტომობილები {company.cars_count > 0 && <span className="font-semibold text-muted">· {company.cars_count}</span>}
@@ -137,14 +138,14 @@ async function CompanyView({
               </Suspense>
             )}
           </div>
-          <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-2xl bg-block" />}>
+          <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-lg bg-block" />}>
             <ShowroomCars company={company} searchParams={searchParams} />
           </Suspense>
         </div>
       </section>
 
-      <section className="bg-block py-12 pb-28 lg:py-16">
-        <div className={`${wrap} grid items-center gap-8 lg:grid-cols-[1fr_430px] lg:gap-[72px]`}>
+      <section className="bg-block py-12 lg:py-16">
+        <div className={`${CONTAINER} grid items-center gap-8 lg:grid-cols-[1fr_430px] lg:gap-[72px]`}>
           <div>
             <h2 className="text-[23px] font-extrabold sm:text-[30px]">განაცხადი კომპანიას {company.name}</h2>
             <p className="mb-5 mt-3 max-w-[520px] text-[17px] text-muted">
@@ -177,7 +178,7 @@ async function ShowroomCars({
   const { results, count } = await getCars(query.toString());
   if (!results.length) {
     return (
-      <p className="rounded-2xl border border-line bg-card p-6 text-muted">
+      <p className="rounded-lg border border-line bg-card p-6 text-muted">
         {monthly
           ? `${n(monthly)} ₾-მდე თვეში ამ კომპანიას ავტომობილი ჯერ არ აქვს.`
           : `კომპანიას ${company.name} ჯერ ავტომობილები არ აქვს განთავსებული.`}

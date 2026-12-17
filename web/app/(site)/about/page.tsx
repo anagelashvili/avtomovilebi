@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTAINER } from "@/lib/site";
 
 export const metadata: Metadata = { title: "ჩვენ შესახებ" };
 
@@ -11,7 +12,7 @@ const CARDS = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-[1000px] px-4 pb-16 pt-8 sm:px-8">
+    <div className={`${CONTAINER} pb-16 pt-8`}>
       <nav aria-label="breadcrumb" className="mb-2 text-sm text-muted">
         <Link href="/" className="text-muted hover:text-brand">მთავარი</Link> / ჩვენ შესახებ
       </nav>
@@ -22,13 +23,13 @@ export default function AboutPage() {
       </p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {CARDS.map((c) => (
-          <li key={c.title} className="rounded-[14px] border border-line bg-card p-6">
+          <li key={c.title} className="rounded-lg border border-line bg-card p-6">
             <h2 className="text-lg font-bold">{c.title}</h2>
             <p className="mt-1.5 text-muted">{c.text}</p>
           </li>
         ))}
       </ul>
-      <Link href="/cars" className="mt-8 inline-flex min-h-12 items-center rounded-[10px] bg-brand px-6 font-semibold text-white hover:bg-brand-dark hover:text-white">
+      <Link href="/cars" className="mt-8 inline-flex min-h-12 items-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-dark hover:text-white">
         ავტომობილების ნახვა
       </Link>
     </div>

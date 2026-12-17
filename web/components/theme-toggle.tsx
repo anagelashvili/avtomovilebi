@@ -34,30 +34,23 @@ function Icon({ dark }: { dark: boolean }) {
   );
 }
 
-/** Light / dark switch. `row` is the full-width version for the ☰ menu. */
+/** Light / dark switch: an icon in the header, or with `row` a full-width
+ * row in the ☰ menu. */
 export function ThemeToggle({ row = false, className = "" }: { row?: boolean; className?: string }) {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
   const label = dark ? "ღია ფონი" : "მუქი ფონი";
-  if (row) {
-    return (
-      <button
-        type="button"
-        onClick={() => setDark(!dark)}
-        className={`flex min-h-14 w-full items-center justify-between border-b border-line text-base font-medium text-ink hover:text-brand ${className}`}
-      >
-        {label}
-        <Icon dark={!dark} />
-      </button>
-    );
-  }
   return (
     <button
       type="button"
       onClick={() => setDark(!dark)}
       aria-label={label}
-      title={label}
-      className={`inline-flex size-11 flex-none items-center justify-center rounded-[10px] border border-line bg-card text-ink hover:border-brand over:border-white/35 over:bg-white/10 over:text-white over:hover:border-white ${className}`}
+      className={`${
+        row
+          ? "flex min-h-14 w-full items-center justify-between border-b border-line text-base font-medium"
+          : "inline-flex size-11 flex-none items-center justify-center rounded-md border border-line hover:border-brand"
+      } text-ink hover:text-brand ${className}`}
     >
+      {row && label}
       <Icon dark={!dark} />
     </button>
   );

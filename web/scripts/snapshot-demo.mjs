@@ -48,13 +48,12 @@ for (const id of await allCars()) {
   const car = await get(`/api/public/cars/${id}/`);
   car.photo = local(car.photo);
   car.photos = car.photos.map(local);
-  cars.push({ ...car, seller: "", offer_companies: [] });
+  cars.push({ ...car, offer_companies: [] });
 }
-// Which company sells each car and which give offers on it (the public API
-// only shows names, the filters use codes).
+// Which companies give offers on each car (the public API only shows names,
+// the filters use codes).
 const byId = new Map(cars.map((c) => [c.id, c]));
 for (const { code } of companies) {
-  for (const id of await allCars(`seller=${code}`)) byId.get(id).seller = code;
   for (const id of await allCars(`company=${code}`)) byId.get(id).offer_companies.push(code);
 }
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { BUDGETS } from "@/lib/site";
 
 
@@ -9,14 +10,56 @@ const label = (v: number) => `${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}
 
 /** Monthly budget buttons. Each is a link (`?monthly=600`), so it works
  * without JavaScript and can be shared; `path` is the page they filter and
- * `anchor` the section to jump to. */
-export function BudgetChips({ path, anchor, tone = "dark" }: { path: string; anchor: string; tone?: "dark" | "light" }) {
+ * `anchor` the section to jump to. With `fillForm` the amount also goes into
+ * the financing form of the same section, and the page stays there. */
+export function BudgetChips({ path, anchor, tone = "dark", fillForm = false }: { path: string; anchor: string; tone?: "dark" | "light"; fillForm?: boolean }) {
   const active = useSearchParams().get("monthly") ?? "";
-  return <Chips path={path} anchor={anchor} tone={tone} active={active} />;
+  const root = useRef<HTMLDivElement>(null);
+
+  // Opened with an amount already in the address: the form starts with it.
+  useEffect(() => {
+    if (fillForm && root.current) startWith(root.current, active);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the page opens; later picks go through onPick
+  }, []);
+
+  return (
+    <div ref={root}>
+      <Chips path={path} anchor={anchor} tone={tone} active={active} onPick={fillForm ? fillBudget : undefined} />
+    </div>
+  );
+}
+
+function startWith(el: HTMLElement, value: string) {
+  const input = budgetInput(el);
+  if (input && !input.value && BUDGETS.includes(Number(value))) input.value = value;
+}
+
+function budgetInput(el: HTMLElement) {
+  return el.closest("section")?.querySelector<HTMLInputElement>('input[name="budget"]');
+}
+
+/** Puts the picked amount into the form and shows where it went. */
+function fillBudget(chip: HTMLElement, value: string) {
+  const input = budgetInput(chip);
+  if (!input) return;
+  // "ნებისმიერი" takes back a picked amount, not one the visitor typed.
+  if (!value && !BUDGETS.includes(Number(input.value))) return;
+  input.value = value;
+  if (!value) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const { top, bottom } = input.getBoundingClientRect();
+  if (top < 0 || bottom > innerHeight - 90) input.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  input.animate([{ outline: "3px solid #2563eb" }, { outline: "3px solid transparent" }], { duration: 1600, easing: "ease-in" });
 }
 
 /** The same buttons before the address is known (no JavaScript yet). */
-export function Chips({ path, anchor, tone = "dark", active = "" }: { path: string; anchor: string; tone?: "dark" | "light"; active?: string }) {
+export function Chips({ path, anchor, tone = "dark", active = "", onPick }: {
+  path: string;
+  anchor: string;
+  tone?: "dark" | "light";
+  active?: string;
+  onPick?: (chip: HTMLElement, value: string) => void;
+}) {
   const items = [...BUDGETS.map((v) => ({ value: String(v), text: label(v) })), { value: "", text: "ნებისმიერი" }];
   const on = tone === "dark" ? "border-white bg-white text-[#14243b] hover:text-[#14243b]" : "border-ink bg-ink text-page hover:text-page";
   const off =
@@ -30,9 +73,11 @@ export function Chips({ path, anchor, tone = "dark", active = "" }: { path: stri
         return (
           <li key={it.text}>
             <Link
-              href={`${path}${it.value ? `?monthly=${it.value}` : ""}#${anchor}`}
+              href={`${path}${it.value ? `?monthly=${it.value}` : ""}${onPick ? "" : `#${anchor}`}`}
+              scroll={!onPick}
+              onClick={onPick && ((e) => onPick(e.currentTarget, it.value))}
               aria-current={current ? "true" : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-bold sm:min-h-12 sm:px-[18px] ${current ? on : off}`}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md border px-4 text-[15px] font-bold sm:min-h-12 sm:px-[18px] ${current ? on : off}`}
             >
               {it.text}
             </Link>

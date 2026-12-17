@@ -19,9 +19,15 @@ function Spec({ k, v }: { k: string; v: string }) {
 export function CarCard({ car, company }: { car: Car; company?: string }) {
   const offer = company ? car.offers.find((o) => o.company === company) : undefined;
   const monthly = offer?.monthly_gel ?? car.monthly_from;
-  const km = car.mileage_km ? `${n(car.mileage_km)} კმ` : "—";
+  const km = car.mileage_km ? `${n(car.mileage_km)} კმ` : "";
+  // A detail the seller left out is skipped, not shown as a dash.
+  const specs = (
+    offer
+      ? [["საწვავი", car.fuel_label], ["გარბენი", km], ["ვადა", `${offer.term_months} თვე`]]
+      : [["წელი", String(car.year)], ["საწვავი", car.fuel_label], ["გარბენი", km]]
+  ).filter(([, v]) => v);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-[0_12px_32px_rgba(20,36,59,.10)] focus-within:shadow-[0_12px_32px_rgba(20,36,59,.10)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-card transition-colors hover:border-field focus-within:border-field">
       <div className="px-5 pt-[18px]">
         <h3 className="text-lg font-bold leading-snug">
           {/* The whole card is clickable through this link's ::after. */}
@@ -33,7 +39,7 @@ export function CarCard({ car, company }: { car: Car; company?: string }) {
         {!offer && <span className="text-sm text-muted">{car.seller}</span>}
       </div>
       <div className="px-3.5 pt-3.5">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-photo">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-photo">
           {car.photo && (
             <Image
               src={car.photo}
@@ -46,9 +52,7 @@ export function CarCard({ car, company }: { car: Car; company?: string }) {
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2 border-b border-line px-5 py-3.5">
-        {offer ? <Spec k="საწვავი" v={car.fuel_label} /> : <Spec k="წელი" v={String(car.year)} />}
-        {offer ? <Spec k="გარბენი" v={km} /> : <Spec k="საწვავი" v={car.fuel_label} />}
-        {offer ? <Spec k="ვადა" v={`${offer.term_months} თვე`} /> : <Spec k="გარბენი" v={km} />}
+        {specs.map(([k, v]) => <Spec key={k} k={k} v={v} />)}
       </div>
       <div className="mt-auto flex items-center justify-between gap-3 px-5 pb-[18px] pt-3.5">
         <span>
@@ -57,7 +61,7 @@ export function CarCard({ car, company }: { car: Car; company?: string }) {
           {offer && <span className="block text-[13.5px] text-muted">შენატანი {gel(offer.down_payment_gel)}</span>}
           <span className="block text-[13.5px] text-muted">ფასი {gel(car.price_gel)}</span>
         </span>
-        <span className="flex-none text-[14.5px] font-semibold text-brand">დეტალურად →</span>
+        <span className="inline-flex min-h-11 flex-none items-center rounded-md border border-brand px-4 text-[14.5px] font-semibold text-brand transition-colors group-hover:bg-brand-soft">დეტალურად →</span>
       </div>
     </article>
   );

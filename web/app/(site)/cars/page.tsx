@@ -5,6 +5,7 @@ import { CarGrid } from "@/components/car-cards";
 import { Select } from "@/components/select";
 import { SortSelect } from "@/components/sort-select";
 import { getCars, getFilters, type Filters } from "@/lib/api";
+import { CONTAINER } from "@/lib/site";
 
 export const metadata: Metadata = { title: "ავტომობილები ლიზინგით" };
 
@@ -28,7 +29,7 @@ function toQuery(sp: Params, overrides: Record<string, string | null> = {}) {
 
 export default function CarsPage({ searchParams }: PageProps<"/cars">) {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-6 sm:px-8 sm:pt-8">
+    <div className={`${CONTAINER} pb-16 pt-6 sm:pt-8`}>
       <nav aria-label="breadcrumb" className="text-sm text-muted">
         <Link href="/" className="text-muted hover:text-brand">მთავარი</Link> / ავტომობილები
       </nav>
@@ -57,7 +58,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
       </div>
       <FilterBar sp={sp} filters={filters} filtered={filtered} />
       {data.count === 0 ? (
-        <div className="rounded-[14px] border border-line bg-card p-8 text-center">
+        <div className="rounded-lg border border-line bg-card p-8 text-center">
           <b>ამ ფილტრით ავტომობილი ვერ მოიძებნა.</b>
           <div className="mt-2"><Link href="/cars" className="font-semibold">ფილტრის გასუფთავება</Link></div>
         </div>
@@ -71,7 +72,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
               key={p}
               href={`/cars?${toQuery(sp, { page: p === 1 ? null : String(p) })}`}
               aria-current={p === page ? "page" : undefined}
-              className={`flex size-11 items-center justify-center rounded-[10px] font-semibold ${
+              className={`flex size-11 items-center justify-center rounded-md font-semibold ${
                 p === page ? "bg-brand text-white hover:text-white" : "border border-line bg-card text-ink"
               }`}
             >
@@ -84,7 +85,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
   );
 }
 
-const field = "mt-1.5 min-h-12 w-full rounded-[10px] border border-field bg-card px-3.5 font-normal placeholder:text-[#8a97a8]";
+const field = "mt-1.5 min-h-12 w-full rounded-md border border-field bg-card px-3.5 font-normal placeholder:text-[#8a97a8]";
 
 /** Short and optional: price, monthly payment and make. */
 function FilterBar({ sp, filters, filtered }: { sp: Params; filters: Filters; filtered: boolean }) {
@@ -93,7 +94,7 @@ function FilterBar({ sp, filters, filtered }: { sp: Params; filters: Filters; fi
     <form
       action="/cars"
       role="search"
-      className="my-6 grid gap-3 rounded-2xl border border-line bg-block p-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
+      className="my-6 grid gap-3 rounded-lg border border-line bg-block p-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
     >
       {sp.sort && <input type="hidden" name="sort" value={str("sort")} />}
       <label className="text-[13.5px] font-semibold">
@@ -113,7 +114,7 @@ function FilterBar({ sp, filters, filtered }: { sp: Params; filters: Filters; fi
         options={[{ value: "", label: "ყველა" }, ...filters.makes.map((m) => ({ value: m, label: m }))]}
       />
       <div className="flex items-center gap-3">
-        <button className="min-h-12 flex-1 rounded-[10px] bg-brand px-8 font-semibold text-white hover:bg-brand-dark">ნახვა</button>
+        <button className="min-h-12 flex-1 rounded-md bg-brand px-8 font-semibold text-white hover:bg-brand-dark">ნახვა</button>
         {filtered && <Link href="/cars" className="whitespace-nowrap text-sm font-semibold">გასუფთავება</Link>}
       </div>
     </form>
@@ -126,7 +127,7 @@ function CatalogSkeleton() {
       <div className="h-10 w-80 animate-pulse rounded bg-block" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }, (_, i) => (
-          <div key={i} className="h-[360px] animate-pulse rounded-[14px] bg-block" />
+          <div key={i} className="h-[360px] animate-pulse rounded-lg bg-block" />
         ))}
       </div>
     </div>

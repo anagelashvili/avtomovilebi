@@ -5,7 +5,7 @@ import type { CarDetail, CarPage, Company, Filters } from "./api";
 // while the site runs without the API. Filters, sorting and pages work the
 // same way as the API's /api/public/cars/.
 
-type DemoCar = CarDetail & { seller: string; offer_companies: string[] };
+type DemoCar = CarDetail & { offer_companies: string[] };
 
 const cars = data.cars as DemoCar[];
 const PAGE_SIZE = 12;
@@ -41,7 +41,7 @@ export function demoCars(query: string): CarPage {
   const company = q.get("company");
   if (company) list = list.filter((c) => c.offer_companies.includes(company));
   const seller = q.get("seller");
-  if (seller) list = list.filter((c) => c.seller === seller);
+  if (seller) list = list.filter((c) => c.seller_code === seller);
   const sort = SORTS[q.get("sort") ?? ""] ?? SORTS.new;
   list = [...list].sort((a, b) => sort(a, b) || a.id - b.id);
 
